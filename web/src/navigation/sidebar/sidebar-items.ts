@@ -147,6 +147,7 @@ export const sidebarItems: NavGroup[] = [
       { id: "gates", title: t("Validation Gates"), url: "/gates", icon: ShieldCheck },
       { id: "voting", title: t("Voting"), url: "/voting", icon: ThumbsUp, badge: "new" },
       { id: "engagement-settings", title: t("Engagement Settings"), url: "/settings/engagement", icon: Settings2 },
+      { id: "deep-mode", title: t("Deep Mode"), url: "/settings/deep-mode", icon: Zap, badge: "new" },
     ],
   },
   {
