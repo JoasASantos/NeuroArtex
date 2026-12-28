@@ -131,49 +131,49 @@ Generate professional PDF pentest reports per target using Typst templates — c
 Set spending limits per engagement — pause or fallback to cheaper models when budget is exhausted.
 <img src="docs/screenshots/16-budget-management.jpg" width="800" alt="Budget Management" />
 
-### AD Attack Path Engine
-Active Directory attack path analysis — BloodHound integration, Dijkstra shortest-path, 35+ techniques (Kerberoast, DCSync, ADCS ESC1-ESC13, Shadow Credentials, RBCD).
-<img src="docs/screenshots/27-ad-attack-path.jpg" width="800" alt="AD Attack Path Engine" />
-
-### Credential Intelligence
-Cross-service credential correlation, lockout-aware smart spraying (9 protocols), ADCS certificate abuse, context-aware wordlist generation.
-<img src="docs/screenshots/17-credential-intelligence.jpg" width="800" alt="Credential Intelligence" />
+### Payload Factory
+Polymorphic payload generation with multi-layer encoding chains (SGN, XOR, AES, RC4) — PE, ELF, DLL, Shellcode, Macro, HTA, MSI, PS1 output formats.
+<img src="docs/screenshots/17-payload-factory.jpg" width="800" alt="Payload Factory" />
 
 ### EDR Evasion Lab
 Test evasion techniques against 6 EDR platforms (CrowdStrike, SentinelOne, Defender, Elastic, Carbon Black, Cortex XDR) with technique scoring matrix.
 <img src="docs/screenshots/18-edr-evasion.jpg" width="800" alt="EDR Evasion Lab" />
 
-### Payload Factory
-Polymorphic payload generation with multi-layer encoding chains (SGN, XOR, AES, RC4) — PE, ELF, DLL, Shellcode, Macro, HTA, MSI, PS1 output formats.
-<img src="docs/screenshots/19-payload-factory.jpg" width="800" alt="Payload Factory" />
+### AD Attack Path Engine
+Active Directory attack path analysis — BloodHound integration, Dijkstra shortest-path, 35+ techniques (Kerberoast, DCSync, ADCS ESC1-ESC13, Shadow Credentials, RBCD).
+<img src="docs/screenshots/19-ad-attack-path.jpg" width="800" alt="AD Attack Path Engine" />
+
+### Credential Intelligence
+Cross-service credential correlation, lockout-aware smart spraying (9 protocols), ADCS certificate abuse, context-aware wordlist generation.
+<img src="docs/screenshots/20-credential-intelligence.jpg" width="800" alt="Credential Intelligence" />
 
 ### Smart API Fuzzer
 Schema-aware API fuzzing with boundary values, type confusion, and mass assignment detection — GraphQL and REST support.
-<img src="docs/screenshots/20-api-fuzzer.jpg" width="800" alt="Smart API Fuzzer" />
+<img src="docs/screenshots/21-api-fuzzer.jpg" width="800" alt="Smart API Fuzzer" />
 
 ### Traffic Manipulation
 Real-time request/response interception and modification — JWT token replay, CSRF bypass, session fixation, API version downgrade.
-<img src="docs/screenshots/21-traffic-manipulation.jpg" width="800" alt="Traffic Manipulation" />
+<img src="docs/screenshots/22-traffic-manipulation.jpg" width="800" alt="Traffic Manipulation" />
 
 ### Autonomous Pivoting
 Automatic network discovery, high-value target identification, and pivot path routing with subnet mapping.
-<img src="docs/screenshots/22-autonomous-pivoting.jpg" width="800" alt="Autonomous Pivoting" />
+<img src="docs/screenshots/23-autonomous-pivoting.jpg" width="800" alt="Autonomous Pivoting" />
 
 ### LOLBins / LOLBas Engine
 Living Off the Land binary catalog with auto-matching by OS and version — MITRE ATT&CK technique mapping.
-<img src="docs/screenshots/23-lolbins-engine.jpg" width="800" alt="LOLBins Engine" />
+<img src="docs/screenshots/24-lolbins-catalog.jpg" width="800" alt="LOLBins Engine" />
 
 ### Container & Kubernetes Attack Surface
 Container escape vectors (CVEs, privileged mounts, cgroup abuse), K8s RBAC enumeration, pod-to-node pivoting.
-<img src="docs/screenshots/24-container-k8s.jpg" width="800" alt="Container & K8s" />
+<img src="docs/screenshots/25-container-k8s.jpg" width="800" alt="Container & K8s" />
 
 ### Cloud Privilege Escalation
 Automated attack chains for AWS, Azure, and GCP — S3→Lambda→IAM takeover, SSRF→IMDSv1→cred theft, Cognito misconfiguration.
-<img src="docs/screenshots/25-cloud-privesc.jpg" width="800" alt="Cloud Privilege Escalation" />
+<img src="docs/screenshots/26-cloud-privesc.jpg" width="800" alt="Cloud Privilege Escalation" />
 
 ### Out-of-Band Testing & Burp Suite MCP
 OOB callback server for blind injection detection (HTTP, DNS, LDAP, SMTP) with Burp Suite MCP integration.
-<img src="docs/screenshots/26-oob-burp.jpg" width="800" alt="OOB & Burp Suite" />
+<img src="docs/screenshots/27-oob-burp.jpg" width="800" alt="OOB & Burp Suite" />
 
 ---
 
