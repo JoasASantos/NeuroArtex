@@ -43,10 +43,12 @@ NeuroArtex e uma plataforma autonoma de pentest e red team de proxima geracao, e
 | **Deteccao de Honeypot** | — | — | 8 tipos de honeypot, canary tokens, deteccao de tarpit |
 | **Automacao de Browser** | — | — | Playwright + Chrome DevTools Protocol |
 | **Bridge ADB** | — | — | 35 metodos para pentest de dispositivos Android |
-| **Fabrica de Payloads** | — | — | Geracao polimorfica, encoding multi-camada (SGN/XOR/AES/RC4), 8 formatos |
 | **Caminhos de Ataque AD** | — | — | Integracao BloodHound, caminho mais curto Dijkstra, 35+ tecnicas (ADCS ESC1-ESC13) |
 | **Lab de Evasao EDR** | — | — | 6 perfis EDR, matriz de pontuacao, syscalls diretas/indiretas, ofuscacao de sleep |
-| **Fuzzing de API** | — | — | Fuzzing consciente de schema, valores limites, confusao de tipos, mass assignment |
+| **Stealth Engine** | — | — | Payloads evasivos para 8 WAFs, rotacao de fingerprint TLS |
+| **Prompt Shield** | — | — | Protecao contra prompt injection de alvos hostis |
+| **Emulacao de Adversario** | — | — | 15 perfis APT (APT28/29/41, Lazarus, Volt Typhoon, etc.) |
+| **Skills ICS/OT** | — | — | 10 skills de protocolos industriais (Modbus, OPC-UA, S7comm, etc.) |
 | **Intel de Credenciais** | — | — | Correlacao cross-service, spray inteligente (9 protocolos), abuso de cert ADCS |
 | **Manipulacao de Trafego** | — | — | Interceptacao/modificacao em tempo real, replay JWT, bypass CSRF |
 | **Pivoting Autonomo** | — | — | Descoberta de rede, alvos de alto valor, roteamento de pivot |

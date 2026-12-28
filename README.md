@@ -50,17 +50,18 @@ NeuroArtex is a next-generation autonomous penetration testing and red team plat
 | **Themes** | 4 | — | 7 (+ NeuroArtex, Cyber Dark, Red Team) |
 | **Budget Management** | — | — | Per-engagement spending limits, pause/fallback on exhaustion, model pricing |
 | **PDF Reports** | — | — | Typst-based per-target reports, TCM Security template, bilingual (EN/PT-BR) |
-| **Payload Factory** | — | — | Polymorphic generation, multi-layer encoding (SGN/XOR/AES/RC4), 8 output formats |
-| **AD Attack Paths** | — | — | BloodHound integration, Dijkstra shortest-path, 35+ techniques (ADCS ESC1-ESC13) |
 | **EDR Evasion Lab** | — | — | 6 EDR profiles, scoring matrix, direct/indirect syscalls, sleep obfuscation |
-| **API Fuzzing** | — | — | Schema-aware fuzzing, boundary values, type confusion, mass assignment |
+| **AD Attack Paths** | — | — | BloodHound integration, Dijkstra shortest-path, 35+ techniques (ADCS ESC1-ESC13) |
 | **Credential Intel** | — | — | Cross-service correlation, smart spray (9 protocols), ADCS cert abuse |
-| **Traffic Manipulation** | — | — | Real-time intercept/modify, JWT replay, CSRF bypass, session fixation |
-| **Autonomous Pivoting** | — | — | Network discovery, high-value targeting, pivot path routing |
 | **LOLBins Engine** | — | — | Full LOLBins/LOLBas catalog, OS matching, MITRE mapping |
-| **Container/K8s** | — | — | Container escape, K8s RBAC, pod-to-node pivoting |
-| **Cloud Privesc** | — | — | AWS/Azure/GCP automated attack chains |
+| **Cloud Privesc** | — | — | AWS/Azure/GCP automated attack chains (real CLI execution) |
 | **OOB + Burp Suite** | — | — | Multi-protocol OOB server + Burp Suite MCP bridge |
+| **Stealth Engine** | — | — | WAF-evasive payloads for 8 WAFs, TLS fingerprint rotation |
+| **Prompt Shield** | — | — | Protection against prompt injection from hostile targets |
+| **OPPLAN Planner** | — | — | Operational plan with dependency graphs, critical path, CONOPS |
+| **Adversary Emulation** | — | — | 15 APT profiles (APT28/29/41, Lazarus, Volt Typhoon, etc.) |
+| **ICS/OT Skills** | — | — | 10 industrial protocol skills (Modbus, OPC-UA, S7comm, BACnet, etc.) |
+| **Skills-based Ops** | — | — | Cloud assessment, container escape, multi-pivot, exfiltration, defense evasion, cleanup — all via real commands |
 | **Setup** | Manual | Manual | Automated installer + Docker + auto-error correction |
 
 ---
@@ -75,105 +76,33 @@ System-wide overview with active tasks, confirmed findings, asset nodes, traffic
 Manage engagements — create tasks, track progress, and view findings per target.
 <img src="docs/screenshots/02-tasks.jpg" width="800" alt="Tasks" />
 
-### Engagement Settings
-Configure validation gates, multi-agent voting, kill chain planner, and tool integration for each engagement.
-<img src="docs/screenshots/03-engagement-settings.jpg" width="800" alt="Engagement Settings" />
+### Findings
+Cross-task vulnerability overview with severity breakdown, verification states, and evidence tracking.
+<img src="docs/screenshots/03-findings.jpg" width="800" alt="Findings" />
 
-### Validation Gates
-Review and manage finding validation — false positive detection, exploit verification, severity confirmation.
-<img src="docs/screenshots/04-validation-gates.jpg" width="800" alt="Validation Gates" />
+### C2 Command & Control Hub
+Manage and orchestrate multiple C2 frameworks from a unified interface — 8 framework types supported.
+<img src="docs/screenshots/04-c2-hub.jpg" width="800" alt="C2 Hub" />
 
-### Kill Chain Planner
-Plan and execute full cyber kill chain engagements autonomously — 8 phases from reconnaissance to cleanup.
-<img src="docs/screenshots/05-kill-chain-planner.jpg" width="800" alt="Kill Chain Planner" />
+### Chat
+Conversational interface for directing the LLM agent — select agents, reference records, and control model in real time.
+<img src="docs/screenshots/05-chat.jpg" width="800" alt="Chat" />
 
-### Deep Execution Mode
-Iterative deep testing with memory — 5 modes (Quick/Standard/Deep/Exhaustive/Custom) and 6 strategies.
-<img src="docs/screenshots/06-deep-mode.jpg" width="800" alt="Deep Execution Mode" />
-
-### Custom Arsenal
-Import your own artifacts, executables, TTPs and techniques — Atomic Red Team / CALDERA compatible.
-<img src="docs/screenshots/07-custom-arsenal.jpg" width="800" alt="Custom Arsenal" />
-
-### Attack Chains
-Pre-built multi-step attack chains with card and graph visualization.
-<img src="docs/screenshots/08-attack-chains.jpg" width="800" alt="Attack Chains" />
-
-### Browser Automation & DevTools
-Playwright browser automation and Chrome DevTools Protocol integration for web pentesting.
-<img src="docs/screenshots/09-browser-automation.jpg" width="800" alt="Browser Automation" />
-
-### Model Configuration & Routing
-Multi-model selection, routing strategies, fallback chains, and provider management.
-<img src="docs/screenshots/10-model-routing.jpg" width="800" alt="Model Routing" />
-
-### Smart Model Intelligence
-AI-powered model selection with runtime override — context-aware, quality tracking, cost optimization.
-<img src="docs/screenshots/11-model-intelligence.jpg" width="800" alt="Model Intelligence" />
-
-### Worker Sessions
-Active work sessions with checkpoints, history, and resume capability.
-<img src="docs/screenshots/12-worker-sessions.jpg" width="800" alt="Worker Sessions" />
-
-### Binary Analysis
-Reverse engineering with Radare2 console, IDA Pro, Ghidra, Binary Ninja, Hopper, and objection.
-<img src="docs/screenshots/13-binary-analysis.jpg" width="800" alt="Binary Analysis" />
-
-### Frida Instrumentation
-Dynamic instrumentation for Android and iOS — SSL pinning bypass, root detection bypass, crypto extraction, and more.
-<img src="docs/screenshots/14-frida-hooks.jpg" width="800" alt="Frida Hooks" />
-
-### Report Generator
-Generate professional PDF pentest reports per target using Typst templates — customizable branding, bilingual (EN/PT-BR).
-<img src="docs/screenshots/15-report-generator.jpg" width="800" alt="Report Generator" />
-
-### Budget Management
-Set spending limits per engagement — pause or fallback to cheaper models when budget is exhausted.
-<img src="docs/screenshots/16-budget-management.jpg" width="800" alt="Budget Management" />
-
-### Payload Factory
-Polymorphic payload generation with multi-layer encoding chains (SGN, XOR, AES, RC4) — PE, ELF, DLL, Shellcode, Macro, HTA, MSI, PS1 output formats.
-<img src="docs/screenshots/17-payload-factory.jpg" width="800" alt="Payload Factory" />
+### Out-of-Band Testing
+OOB callback server for blind injection detection (HTTP, DNS, LDAP, SMTP) with Burp Suite MCP integration.
+<img src="docs/screenshots/06-oob-testing.jpg" width="800" alt="OOB Testing" />
 
 ### EDR Evasion Lab
-Test evasion techniques against 6 EDR platforms (CrowdStrike, SentinelOne, Defender, Elastic, Carbon Black, Cortex XDR) with technique scoring matrix.
-<img src="docs/screenshots/18-edr-evasion.jpg" width="800" alt="EDR Evasion Lab" />
+Test and score evasion techniques against 6 EDR platforms with technique scoring matrix — CrowdStrike, SentinelOne, Defender, Elastic, Carbon Black, Cortex XDR.
+<img src="docs/screenshots/07-edr-evasion.jpg" width="800" alt="EDR Evasion Lab" />
 
-### AD Attack Path Engine
-Active Directory attack path analysis — BloodHound integration, Dijkstra shortest-path, 35+ techniques (Kerberoast, DCSync, ADCS ESC1-ESC13, Shadow Credentials, RBCD).
-<img src="docs/screenshots/19-ad-attack-path.jpg" width="800" alt="AD Attack Path Engine" />
+### LOLBins Catalog
+Living Off the Land binary catalog with MITRE ATT&CK technique mapping — Windows, Linux, macOS.
+<img src="docs/screenshots/08-lolbins.jpg" width="800" alt="LOLBins Catalog" />
 
-### Credential Intelligence
-Cross-service credential correlation, lockout-aware smart spraying (9 protocols), ADCS certificate abuse, context-aware wordlist generation.
-<img src="docs/screenshots/20-credential-intelligence.jpg" width="800" alt="Credential Intelligence" />
-
-### Smart API Fuzzer
-Schema-aware API fuzzing with boundary values, type confusion, and mass assignment detection — GraphQL and REST support.
-<img src="docs/screenshots/21-api-fuzzer.jpg" width="800" alt="Smart API Fuzzer" />
-
-### Traffic Manipulation
-Real-time request/response interception and modification — JWT token replay, CSRF bypass, session fixation, API version downgrade.
-<img src="docs/screenshots/22-traffic-manipulation.jpg" width="800" alt="Traffic Manipulation" />
-
-### Autonomous Pivoting
-Automatic network discovery, high-value target identification, and pivot path routing with subnet mapping.
-<img src="docs/screenshots/23-autonomous-pivoting.jpg" width="800" alt="Autonomous Pivoting" />
-
-### LOLBins / LOLBas Engine
-Living Off the Land binary catalog with auto-matching by OS and version — MITRE ATT&CK technique mapping.
-<img src="docs/screenshots/24-lolbins-catalog.jpg" width="800" alt="LOLBins Engine" />
-
-### Container & Kubernetes Attack Surface
-Container escape vectors (CVEs, privileged mounts, cgroup abuse), K8s RBAC enumeration, pod-to-node pivoting.
-<img src="docs/screenshots/25-container-k8s.jpg" width="800" alt="Container & K8s" />
-
-### Cloud Privilege Escalation
-Automated attack chains for AWS, Azure, and GCP — S3→Lambda→IAM takeover, SSRF→IMDSv1→cred theft, Cognito misconfiguration.
-<img src="docs/screenshots/26-cloud-privesc.jpg" width="800" alt="Cloud Privilege Escalation" />
-
-### Out-of-Band Testing & Burp Suite MCP
-OOB callback server for blind injection detection (HTTP, DNS, LDAP, SMTP) with Burp Suite MCP integration.
-<img src="docs/screenshots/27-oob-burp.jpg" width="800" alt="OOB & Burp Suite" />
+### Skills Library
+Skill management with usage analytics — create, upload, and track which skills are called by agents during engagements.
+<img src="docs/screenshots/09-skills.jpg" width="800" alt="Skills Library" />
 
 ---
 
@@ -301,17 +230,6 @@ Distribute tasks across AI-powered workers with smart model routing:
 - **Honeypot detection**: 8 types (web, SSH, Telnet, RDP, SMB, DNS, SMTP, FTP)
 - **Canary token scanning**: 7 patterns (AWS keys, URLs, DNS, documents, emails, QR codes, executables)
 
-## Payload Factory
-
-Polymorphic payload generation with multi-layer encoding chains:
-
-- **8 output formats**: PE, ELF, DLL, Shellcode, Office Macro, HTA, MSI, PowerShell
-- **6 encoding chains**: SGN, XOR, AES, RC4, XOR Rolling, Custom
-- **Target OS**: Windows 10/11/Server 2022, Ubuntu 22.04, macOS Sonoma
-- **Architectures**: x64, x86, ARM64
-- **Polymorphic iterations**: configurable per payload (default 5)
-- **AV/EDR testing**: test generated payloads against detection engines
-
 ## AD Attack Path Engine
 
 Active Directory attack path analysis with BloodHound integration:
@@ -347,24 +265,15 @@ Cross-service credential analysis and smart spraying:
 - **ADCS abuse**: ESC1-ESC13 attack identification with certipy commands
 - **Context-aware wordlist** generation from collected intelligence
 
-## Container & Kubernetes Exploitation
+## Cloud Assessment (via Skills)
 
-- **Container escape vectors**: privileged mount, CVE-2024-21626, cgroup v1 release agent, host PID namespace, Docker socket mount
-- **K8s resource enumeration**: pods, services, secrets, configmaps, RBAC
-- **RBAC abuse**: overprivileged service accounts, cluster-admin bindings
-- **Pod-to-node pivoting**: service account token theft, etcd dumping
+Workers execute real CLI commands for cloud assessment — no stubs:
 
-## Cloud Privilege Escalation
-
-Automated attack chains for major cloud providers:
-
-| Provider | Chain Example | Severity |
-|----------|--------------|----------|
-| AWS | S3 public → Lambda code injection → IAM role assumption → Account takeover | Critical |
-| AWS | SSRF → IMDSv1 access → Temporary credential theft → Lateral movement | Critical |
-| AWS | Cognito misconfiguration → Unauthenticated identity pool → Assume role | High |
-| Azure | Managed Identity → Key Vault access → Subscription takeover | Critical |
-| GCP | Service account key leak → Org-level escalation | Critical |
+- **AWS**: `aws sts get-caller-identity`, IAM policy enumeration, S3 bucket audit, Lambda listing, EC2/RDS discovery, privilege escalation paths
+- **Azure**: `az account list`, role assignments, Key Vault access, storage enumeration, managed identity abuse
+- **GCP**: `gcloud projects list`, IAM policy binding, service account key discovery, compute/storage enumeration
+- **Container Escape**: detection via `/proc/1/cgroup`, Docker socket check, namespace escapes, capability abuse (via skills)
+- **Multi-Pivot**: SSH tunnels, Chisel, Ligolo-ng, Socat, plink — workers manage active tunnels across subnets
 
 ## Out-of-Band Testing
 
@@ -374,6 +283,36 @@ Multi-protocol OOB callback server for blind injection detection:
 - **Use cases**: blind SQLi, SSRF verification, XXE exfiltration, Log4j (JNDI/LDAP)
 - **Burp Suite MCP bridge**: connect Burp Collaborator for professional OOB testing
 - **Payload templates**: auto-generated per protocol and injection type
+
+## Prompt Injection Shield
+
+Protection against hostile targets injecting instructions into LLM tool output:
+
+- **12 dangerous patterns** detected: role assumption, ignore instructions, system prompt, base64 payloads, etc.
+- **Automatic sanitization** of tool output before it reaches the LLM agent
+- **Risk scoring** per output — high/medium/low with configurable thresholds
+- **15 tests** passing — verified against real-world injection patterns
+
+## Stealth Engine
+
+WAF-evasive payload generation and request stealth:
+
+- **8 WAF profiles**: Cloudflare, Akamai, AWS WAF, Imperva, F5, ModSecurity, Sucuri, Barracuda
+- **7 payload categories**: XSS, SQLi, command injection, path traversal, SSTI, SSRF, XXE
+- **TLS fingerprint rotation** to avoid bot detection
+- **25 tests** passing
+
+## Adversary Emulation
+
+15 APT profiles as skill files — real TTPs from real threat actors:
+
+APT28 (Fancy Bear), APT29 (Cozy Bear), APT41 (Winnti), Lazarus Group, Volt Typhoon, FIN7, Sandworm, Turla, Kimsuky, MuddyWater, OilRig, Charming Kitten, TA505, BlackCat/ALPHV, LockBit
+
+## ICS/OT Skills
+
+10 industrial protocol security assessment skills:
+
+Modbus TCP, OPC-UA, S7comm (Siemens), BACnet (Building Automation), EtherNet/IP, PROFINET, DNP3, HART-IP, IEC 61850 (Electrical Grid), Zigbee/BLE/LoRa (Wireless IoT)
 
 ## MCP Server Integration
 
@@ -479,18 +418,16 @@ NeuroArtex/
 ├── voting/                     # Multi-agent consensus
 ├── planner/                    # Kill chain planner
 ├── deep/                       # Deep execution engine
-├── payload/                    # Polymorphic payload factory
 ├── evasion/                    # EDR evasion scoring engine
 ├── adpath/                     # AD attack path engine (BloodHound)
 ├── credint/                    # Credential intelligence engine
-├── fuzzer/                     # Schema-aware API fuzzer
-├── trafficmod/                 # Traffic manipulation proxy
-├── pivot/                      # Autonomous pivoting engine
 ├── lolbins/                    # LOLBins/LOLBas catalog
-├── container/                  # Container & K8s exploitation
 ├── cloudattack/                # Cloud privesc chains (AWS/Azure/GCP)
 ├── oob/                        # OOB callback server
 ├── burp/                       # Burp Suite MCP bridge
+├── shield/                     # Prompt injection shield
+├── stealth/                    # Stealth engine (WAF-evasive payloads)
+├── integration/                # Worker tools bridge + capability registry
 ├── memory/                     # Persistent shared memory
 ├── learning/                   # Self-learning engine
 ├── reports/                    # Typst PDF report generator + templates

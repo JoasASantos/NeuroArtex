@@ -13,11 +13,92 @@ import (
 	"github.com/BaaRai/NeuroArtex/credint"
 	"github.com/BaaRai/NeuroArtex/evasion"
 	"github.com/BaaRai/NeuroArtex/lolbins"
-	"github.com/BaaRai/NeuroArtex/memory"
 	"github.com/BaaRai/NeuroArtex/oob"
-	"github.com/BaaRai/NeuroArtex/planner"
-	"github.com/BaaRai/NeuroArtex/workers"
 )
+
+// Phase identifies a kill chain phase.
+type Phase string
+
+const (
+	PhaseReconnaissance Phase = "reconnaissance"
+	PhaseWeaponization  Phase = "weaponization"
+	PhaseDelivery       Phase = "delivery"
+	PhaseExploitation   Phase = "exploitation"
+	PhaseInstallation   Phase = "installation"
+	PhaseC2             Phase = "c2"
+	PhaseActions        Phase = "actions_on_objectives"
+	PhaseCleanup        Phase = "cleanup"
+)
+
+// WorkerType identifies the type of worker executing a task.
+type WorkerType string
+
+const (
+	WorkerExploit     WorkerType = "exploit"
+	WorkerC2          WorkerType = "c2"
+	WorkerEvasion     WorkerType = "evasion"
+	WorkerPersistence WorkerType = "persistence"
+	WorkerRecon       WorkerType = "recon"
+	WorkerADAttack    WorkerType = "ad_attack"
+	WorkerInfra       WorkerType = "infra"
+	WorkerWebExploit  WorkerType = "web_exploit"
+	WorkerPivot       WorkerType = "pivot"
+	WorkerCloud       WorkerType = "cloud"
+)
+
+// MemoryManager is a minimal in-process memory store.
+type MemoryManager struct {
+	mu      sync.RWMutex
+	entries map[string]MemoryEntry
+}
+
+type MemType string
+
+const MemFinding MemType = "finding"
+
+type MemoryEntry struct {
+	ID           string      `json:"id"`
+	EngagementID string      `json:"engagement_id"`
+	Type         MemType     `json:"type"`
+	Tags         []string    `json:"tags"`
+	Key          string      `json:"key"`
+	Value        interface{} `json:"value"`
+	UpdatedAt    time.Time   `json:"updated_at"`
+}
+
+type MemoryQuery struct {
+	EngagementID string   `json:"engagement_id"`
+	Tags         []string `json:"tags"`
+	Limit        int      `json:"limit"`
+}
+
+func NewMemoryManager() *MemoryManager {
+	return &MemoryManager{entries: make(map[string]MemoryEntry)}
+}
+
+func (m *MemoryManager) Remember(e MemoryEntry) (string, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	e.UpdatedAt = time.Now()
+	m.entries[e.ID] = e
+	return e.ID, nil
+}
+
+func (m *MemoryManager) Recall(q MemoryQuery) ([]MemoryEntry, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	var out []MemoryEntry
+	for _, e := range m.entries {
+		if q.EngagementID != "" && e.EngagementID != q.EngagementID {
+			continue
+		}
+		out = append(out, e)
+		if q.Limit > 0 && len(out) >= q.Limit {
+			break
+		}
+	}
+	return out, nil
+}
 
 // CapabilityName identifies a registered offensive capability.
 type CapabilityName string
@@ -129,85 +210,85 @@ var capabilityMeta = map[CapabilityName]Capability{
 	CapPayloadFactory: {
 		Name:        CapPayloadFactory,
 		Description: "Polymorphic payload generation with encoding chains and format packing",
-		Phases:      []string{string(planner.PhaseWeaponization), string(planner.PhaseDelivery), string(planner.PhaseInstallation)},
-		WorkerTypes: []string{string(workers.WorkerExploit), string(workers.WorkerC2), string(workers.WorkerEvasion)},
+		Phases:      []string{string(PhaseWeaponization), string(PhaseDelivery), string(PhaseInstallation)},
+		WorkerTypes: []string{string(WorkerExploit), string(WorkerC2), string(WorkerEvasion)},
 		Tags:        []string{"payload", "shellcode", "evasion", "encoding"},
 	},
 	CapEDREvasion: {
 		Name:        CapEDREvasion,
 		Description: "EDR evasion scoring with technique matching against 8 vendor profiles",
-		Phases:      []string{string(planner.PhaseExploitation), string(planner.PhaseInstallation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerExploit), string(workers.WorkerEvasion), string(workers.WorkerPersistence)},
+		Phases:      []string{string(PhaseExploitation), string(PhaseInstallation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerExploit), string(WorkerEvasion), string(WorkerPersistence)},
 		Tags:        []string{"edr", "evasion", "stealth", "syscall"},
 	},
 	CapADPath: {
 		Name:        CapADPath,
 		Description: "Active Directory attack path analysis with BloodHound integration",
-		Phases:      []string{string(planner.PhaseReconnaissance), string(planner.PhaseExploitation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerRecon), string(workers.WorkerADAttack), string(workers.WorkerExploit)},
+		Phases:      []string{string(PhaseReconnaissance), string(PhaseExploitation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerRecon), string(WorkerADAttack), string(WorkerExploit)},
 		Tags:        []string{"ad", "bloodhound", "kerberos", "adcs", "domain"},
 	},
 	CapCredentialIntel: {
 		Name:        CapCredentialIntel,
 		Description: "Credential correlation, smart spray with lockout awareness, certificate abuse",
-		Phases:      []string{string(planner.PhaseExploitation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerExploit), string(workers.WorkerADAttack), string(workers.WorkerInfra)},
+		Phases:      []string{string(PhaseExploitation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerExploit), string(WorkerADAttack), string(WorkerInfra)},
 		Tags:        []string{"credentials", "spray", "adcs", "tokens", "correlation"},
 	},
 	CapAPIFuzzer: {
 		Name:        CapAPIFuzzer,
 		Description: "Schema-aware API fuzzing with mutation engine and anomaly detection",
-		Phases:      []string{string(planner.PhaseReconnaissance), string(planner.PhaseExploitation)},
-		WorkerTypes: []string{string(workers.WorkerWebExploit), string(workers.WorkerExploit), string(workers.WorkerRecon)},
+		Phases:      []string{string(PhaseReconnaissance), string(PhaseExploitation)},
+		WorkerTypes: []string{string(WorkerWebExploit), string(WorkerExploit), string(WorkerRecon)},
 		Tags:        []string{"api", "fuzzing", "openapi", "graphql", "mutation"},
 	},
 	CapTrafficMod: {
 		Name:        CapTrafficMod,
 		Description: "Real-time traffic interception and modification for exploitation",
-		Phases:      []string{string(planner.PhaseExploitation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerWebExploit), string(workers.WorkerExploit)},
+		Phases:      []string{string(PhaseExploitation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerWebExploit), string(WorkerExploit)},
 		Tags:        []string{"proxy", "intercept", "jwt", "session", "smuggling"},
 	},
 	CapAutoPivot: {
 		Name:        CapAutoPivot,
 		Description: "Autonomous network pivoting with route planning and tunnel management",
-		Phases:      []string{string(planner.PhaseReconnaissance), string(planner.PhaseExploitation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerPivot), string(workers.WorkerInfra), string(workers.WorkerC2)},
+		Phases:      []string{string(PhaseReconnaissance), string(PhaseExploitation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerPivot), string(WorkerInfra), string(WorkerC2)},
 		Tags:        []string{"pivot", "lateral", "tunnel", "socks", "network"},
 	},
 	CapLOLBins: {
 		Name:        CapLOLBins,
 		Description: "Living off the Land binary catalog with stealth-first execution",
-		Phases:      []string{string(planner.PhaseExploitation), string(planner.PhaseInstallation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerExploit), string(workers.WorkerPersistence), string(workers.WorkerEvasion)},
+		Phases:      []string{string(PhaseExploitation), string(PhaseInstallation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerExploit), string(WorkerPersistence), string(WorkerEvasion)},
 		Tags:        []string{"lolbin", "stealth", "living-off-the-land", "bypass"},
 	},
 	CapContainerExploit: {
 		Name:        CapContainerExploit,
 		Description: "Container escape vectors and Kubernetes cluster exploitation",
-		Phases:      []string{string(planner.PhaseExploitation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerInfra), string(workers.WorkerExploit), string(workers.WorkerCloud)},
+		Phases:      []string{string(PhaseExploitation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerInfra), string(WorkerExploit), string(WorkerCloud)},
 		Tags:        []string{"container", "k8s", "docker", "escape", "rbac"},
 	},
 	CapCloudPrivesc: {
 		Name:        CapCloudPrivesc,
 		Description: "Automated cloud privilege escalation chains for AWS, Azure, GCP",
-		Phases:      []string{string(planner.PhaseReconnaissance), string(planner.PhaseExploitation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerCloud), string(workers.WorkerExploit), string(workers.WorkerRecon)},
+		Phases:      []string{string(PhaseReconnaissance), string(PhaseExploitation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerCloud), string(WorkerExploit), string(WorkerRecon)},
 		Tags:        []string{"aws", "azure", "gcp", "privesc", "cloud", "iam"},
 	},
 	CapOOB: {
 		Name:        CapOOB,
 		Description: "Out-of-band interaction server for blind vulnerability confirmation",
-		Phases:      []string{string(planner.PhaseExploitation), string(planner.PhaseActions)},
-		WorkerTypes: []string{string(workers.WorkerExploit), string(workers.WorkerWebExploit), string(workers.WorkerRecon)},
+		Phases:      []string{string(PhaseExploitation), string(PhaseActions)},
+		WorkerTypes: []string{string(WorkerExploit), string(WorkerWebExploit), string(WorkerRecon)},
 		Tags:        []string{"oob", "blind", "ssrf", "xxe", "callback"},
 	},
 	CapBurpBridge: {
 		Name:        CapBurpBridge,
 		Description: "Burp Suite Professional integration via REST API",
-		Phases:      []string{string(planner.PhaseReconnaissance), string(planner.PhaseExploitation)},
-		WorkerTypes: []string{string(workers.WorkerWebExploit), string(workers.WorkerRecon)},
+		Phases:      []string{string(PhaseReconnaissance), string(PhaseExploitation)},
+		WorkerTypes: []string{string(WorkerWebExploit), string(WorkerRecon)},
 		Tags:        []string{"burp", "scanner", "proxy", "intruder"},
 	},
 }
@@ -253,7 +334,7 @@ func (r *CapabilityRegistry) IsAvailable(name CapabilityName) bool {
 
 // ForWorkerType returns every enabled capability that is relevant to the
 // given worker type.
-func (r *CapabilityRegistry) ForWorkerType(wt workers.WorkerType) []Capability {
+func (r *CapabilityRegistry) ForWorkerType(wt WorkerType) []Capability {
 	r.mu.RLock()
 	cfg := r.config
 	r.mu.RUnlock()
@@ -280,7 +361,7 @@ func (r *CapabilityRegistry) ForWorkerType(wt workers.WorkerType) []Capability {
 
 // ForPhase returns every enabled capability that participates in the given
 // kill-chain phase.
-func (r *CapabilityRegistry) ForPhase(phase planner.Phase) []Capability {
+func (r *CapabilityRegistry) ForPhase(phase Phase) []Capability {
 	r.mu.RLock()
 	cfg := r.config
 	r.mu.RUnlock()
@@ -339,12 +420,12 @@ type OffensiveCapabilities struct {
 	Burp    *burp.BurpBridge
 
 	Registry *CapabilityRegistry
-	Memory   *memory.MemoryManager
+	Memory   *MemoryManager
 	Logger   *slog.Logger
 }
 
 // NewOffensiveCapabilities initialises every engine and returns the umbrella.
-func NewOffensiveCapabilities(cfg CapabilityConfig, mem *memory.MemoryManager, logger *slog.Logger) *OffensiveCapabilities {
+func NewOffensiveCapabilities(cfg CapabilityConfig, mem *MemoryManager, logger *slog.Logger) *OffensiveCapabilities {
 	return &OffensiveCapabilities{
 		EDR:      evasion.NewEDREngine(),
 		ADPath:   adpath.New(),
@@ -401,10 +482,10 @@ type SuggestedAction struct {
 type TaskContext struct {
 	EngagementID string              `json:"engagement_id"`
 	TaskID       string              `json:"task_id"`
-	WorkerType   workers.WorkerType  `json:"worker_type"`
+	WorkerType   WorkerType  `json:"worker_type"`
 	TargetHost   string              `json:"target_host"`
 	TargetOS     string              `json:"target_os"`
-	Phase        planner.Phase       `json:"phase"`
+	Phase        Phase       `json:"phase"`
 	Tags         []string            `json:"tags"`
 	Params       map[string]interface{} `json:"params"`
 }
@@ -412,7 +493,7 @@ type TaskContext struct {
 // Action describes a concrete action a worker is about to take.
 type Action struct {
 	Name       string                 `json:"name"`
-	WorkerType workers.WorkerType     `json:"worker_type"`
+	WorkerType WorkerType     `json:"worker_type"`
 	TargetHost string                 `json:"target_host"`
 	Technique  string                 `json:"technique"`
 	Params     map[string]interface{} `json:"params"`
@@ -430,7 +511,7 @@ type ValidationResult struct {
 // WorkerCapabilityBridge is the interface that every worker can use to
 // query and invoke offensive capabilities during task execution.
 type WorkerCapabilityBridge interface {
-	GetAvailableCapabilities(workerType workers.WorkerType) []Capability
+	GetAvailableCapabilities(workerType WorkerType) []Capability
 	ExecuteCapability(name CapabilityName, ctx TaskContext) (*CapabilityResult, error)
 	SuggestCapabilities(ctx TaskContext) []SuggestedAction
 	ValidatePreExecution(action Action) (*ValidationResult, error)
@@ -440,7 +521,7 @@ type WorkerCapabilityBridge interface {
 var _ WorkerCapabilityBridge = (*OffensiveCapabilities)(nil)
 
 // GetAvailableCapabilities returns capabilities relevant to the worker type.
-func (oc *OffensiveCapabilities) GetAvailableCapabilities(wt workers.WorkerType) []Capability {
+func (oc *OffensiveCapabilities) GetAvailableCapabilities(wt WorkerType) []Capability {
 	return oc.Registry.ForWorkerType(wt)
 }
 
@@ -455,7 +536,7 @@ func (oc *OffensiveCapabilities) ExecuteCapability(name CapabilityName, ctx Task
 
 	memKey := fmt.Sprintf("cap:%s:%s:%s", name, ctx.EngagementID, ctx.TargetHost)
 	if oc.Memory != nil {
-		existing, err := oc.Memory.Recall(memory.MemoryQuery{
+		existing, err := oc.Memory.Recall(MemoryQuery{
 			EngagementID: ctx.EngagementID,
 			Tags:         []string{string(name), ctx.TargetHost},
 			Limit:        1,
@@ -505,10 +586,10 @@ func (oc *OffensiveCapabilities) ExecuteCapability(name CapabilityName, ctx Task
 	result.Duration = time.Since(start)
 
 	if oc.Memory != nil && result.Success {
-		_, _ = oc.Memory.Remember(memory.MemoryEntry{
+		_, _ = oc.Memory.Remember(MemoryEntry{
 			ID:           memKey,
 			EngagementID: ctx.EngagementID,
-			Type:         memory.MemFinding,
+			Type:         MemFinding,
 			Tags:         []string{string(name), ctx.TargetHost},
 			Key:          fmt.Sprintf("capability=%s findings=%d", name, len(result.Findings)),
 			Value:        result.Findings,
@@ -616,22 +697,22 @@ type PhaseHookResult struct {
 }
 
 // OnPhase dispatches to the appropriate phase hook.
-func (oc *OffensiveCapabilities) OnPhase(phase planner.Phase, ctx TaskContext) *PhaseHookResult {
+func (oc *OffensiveCapabilities) OnPhase(phase Phase, ctx TaskContext) *PhaseHookResult {
 	ctx.Phase = phase
 	switch phase {
-	case planner.PhaseReconnaissance:
+	case PhaseReconnaissance:
 		return oc.onReconnaissance(ctx)
-	case planner.PhaseWeaponization:
+	case PhaseWeaponization:
 		return oc.onWeaponization(ctx)
-	case planner.PhaseDelivery:
+	case PhaseDelivery:
 		return oc.onDelivery(ctx)
-	case planner.PhaseExploitation:
+	case PhaseExploitation:
 		return oc.onExploitation(ctx)
-	case planner.PhaseInstallation:
+	case PhaseInstallation:
 		return oc.onInstallation(ctx)
-	case planner.PhaseC2:
+	case PhaseC2:
 		return oc.onC2(ctx)
-	case planner.PhaseActions:
+	case PhaseActions:
 		return oc.onActions(ctx)
 	default:
 		return &PhaseHookResult{}
@@ -1196,7 +1277,7 @@ func (oc *OffensiveCapabilities) scoreSuggestion(cap Capability, ctx TaskContext
 	priority := 5
 
 	if oc.Memory != nil {
-		existing, _ := oc.Memory.Recall(memory.MemoryQuery{
+		existing, _ := oc.Memory.Recall(MemoryQuery{
 			EngagementID: ctx.EngagementID,
 			Tags:         []string{string(cap.Name), ctx.TargetHost},
 			Limit:        1,

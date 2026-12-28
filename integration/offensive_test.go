@@ -5,9 +5,6 @@ import (
 	"os"
 	"testing"
 
-	"github.com/BaaRai/NeuroArtex/memory"
-	"github.com/BaaRai/NeuroArtex/planner"
-	"github.com/BaaRai/NeuroArtex/workers"
 )
 
 func testLogger() *slog.Logger {
@@ -92,16 +89,16 @@ func TestPhaseHookMapping(t *testing.T) {
 	reg := NewRegistry(cfg, testLogger())
 
 	tests := []struct {
-		phase    planner.Phase
+		phase    Phase
 		minCaps  int
 	}{
-		{planner.PhaseReconnaissance, 4},
-		{planner.PhaseWeaponization, 1},
-		{planner.PhaseDelivery, 1},
-		{planner.PhaseExploitation, 5},
-		{planner.PhaseInstallation, 2},
-		{planner.PhaseC2, 0},
-		{planner.PhaseActions, 5},
+		{PhaseReconnaissance, 4},
+		{PhaseWeaponization, 1},
+		{PhaseDelivery, 1},
+		{PhaseExploitation, 5},
+		{PhaseInstallation, 2},
+		{PhaseC2, 0},
+		{PhaseActions, 5},
 	}
 
 	for _, tt := range tests {
@@ -121,12 +118,12 @@ func TestForWorkerType(t *testing.T) {
 	}
 	reg := NewRegistry(cfg, testLogger())
 
-	exploitCaps := reg.ForWorkerType(workers.WorkerExploit)
+	exploitCaps := reg.ForWorkerType(WorkerExploit)
 	if len(exploitCaps) < 3 {
 		t.Errorf("exploit worker should have at least 3 caps, got %d", len(exploitCaps))
 	}
 
-	reconCaps := reg.ForWorkerType(workers.WorkerRecon)
+	reconCaps := reg.ForWorkerType(WorkerRecon)
 	if len(reconCaps) < 2 {
 		t.Errorf("recon worker should have at least 2 caps, got %d", len(reconCaps))
 	}
@@ -143,9 +140,9 @@ func TestConfigValidation(t *testing.T) {
 }
 
 func TestNewOffensiveCapabilities(t *testing.T) {
-	store := memory.NewInMemoryStore()
+	mem := NewMemoryManager()
 	logger := testLogger()
-	mem := memory.NewMemoryManager(store, logger)
+	_ = mem
 
 	oc := NewOffensiveCapabilities(DefaultConfig(), mem, logger)
 	if oc == nil {
@@ -166,9 +163,9 @@ func TestNewOffensiveCapabilities(t *testing.T) {
 }
 
 func TestExecuteDisabledCapability(t *testing.T) {
-	store := memory.NewInMemoryStore()
+	mem := NewMemoryManager()
 	logger := testLogger()
-	mem := memory.NewMemoryManager(store, logger)
+	_ = mem
 	oc := NewOffensiveCapabilities(DefaultConfig(), mem, logger)
 
 	_, err := oc.ExecuteCapability(CapPayloadFactory, TaskContext{})
@@ -178,9 +175,9 @@ func TestExecuteDisabledCapability(t *testing.T) {
 }
 
 func TestSuggestCapabilities(t *testing.T) {
-	store := memory.NewInMemoryStore()
+	mem := NewMemoryManager()
 	logger := testLogger()
-	mem := memory.NewMemoryManager(store, logger)
+	_ = mem
 
 	cfg := CapabilityConfig{
 		EnableAPIFuzzer: true,
@@ -189,8 +186,8 @@ func TestSuggestCapabilities(t *testing.T) {
 	oc := NewOffensiveCapabilities(cfg, mem, logger)
 
 	ctx := TaskContext{
-		WorkerType: workers.WorkerWebExploit,
-		Phase:      planner.PhaseExploitation,
+		WorkerType: WorkerWebExploit,
+		Phase:      PhaseExploitation,
 	}
 
 	suggestions := oc.SuggestCapabilities(ctx)
@@ -200,9 +197,9 @@ func TestSuggestCapabilities(t *testing.T) {
 }
 
 func TestOnPhaseHooks(t *testing.T) {
-	store := memory.NewInMemoryStore()
+	mem := NewMemoryManager()
 	logger := testLogger()
-	mem := memory.NewMemoryManager(store, logger)
+	_ = mem
 
 	cfg := CapabilityConfig{
 		EnablePayloadFactory: true,
@@ -213,7 +210,7 @@ func TestOnPhaseHooks(t *testing.T) {
 
 	ctx := TaskContext{EngagementID: "test-eng", TargetHost: "10.0.0.1"}
 
-	result := oc.OnPhase(planner.PhaseWeaponization, ctx)
+	result := oc.OnPhase(PhaseWeaponization, ctx)
 	if result == nil {
 		t.Fatal("OnPhase returned nil")
 	}
@@ -223,9 +220,9 @@ func TestOnPhaseHooks(t *testing.T) {
 }
 
 func TestTaskEnhancer(t *testing.T) {
-	store := memory.NewInMemoryStore()
+	mem := NewMemoryManager()
 	logger := testLogger()
-	mem := memory.NewMemoryManager(store, logger)
+	_ = mem
 
 	cfg := CapabilityConfig{
 		EnableAutoPivot:        true,
@@ -247,14 +244,14 @@ func TestTaskEnhancer(t *testing.T) {
 }
 
 func TestValidatePreExecutionNoEDR(t *testing.T) {
-	store := memory.NewInMemoryStore()
+	mem := NewMemoryManager()
 	logger := testLogger()
-	mem := memory.NewMemoryManager(store, logger)
+	_ = mem
 	oc := NewOffensiveCapabilities(DefaultConfig(), mem, logger)
 
 	action := Action{
 		Name:       "test_exploit",
-		WorkerType: workers.WorkerExploit,
+		WorkerType: WorkerExploit,
 		TargetHost: "10.0.0.1",
 		Technique:  "process_injection",
 	}
