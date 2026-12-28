@@ -8,7 +8,6 @@ import (
 	"github.com/BaaRai/NeuroArtex/credint"
 	"github.com/BaaRai/NeuroArtex/evasion"
 	"github.com/BaaRai/NeuroArtex/lolbins"
-	"github.com/BaaRai/NeuroArtex/payload"
 	"github.com/BaaRai/NeuroArtex/shield"
 	"github.com/BaaRai/NeuroArtex/stealth"
 
@@ -18,7 +17,6 @@ import (
 func testBridge(t *testing.T) *ToolsBridge {
 	t.Helper()
 	oc := &OffensiveCapabilities{
-		Payload: payload.NewPayloadFactory(),
 		EDR:     evasion.NewEDREngine(),
 		LOLBins: lolbins.NewCatalog(),
 		CredInt: credint.New(),
@@ -36,8 +34,8 @@ func testBridge(t *testing.T) *ToolsBridge {
 func TestExtraToolsCount(t *testing.T) {
 	tb := testBridge(t)
 	tools := tb.ExtraTools()
-	if len(tools) != 20 {
-		t.Fatalf("expected 20 tools (10 capability + 10 C2/ops), got %d", len(tools))
+	if len(tools) != 19 {
+		t.Fatalf("expected 19 tools (9 capability + 10 C2), got %d", len(tools))
 	}
 }
 
@@ -45,8 +43,8 @@ func TestExtraToolsDisabled(t *testing.T) {
 	tb := testBridge(t)
 	tb.SetEnabled("shield_scan", false)
 	tools := tb.ExtraTools()
-	if len(tools) != 19 {
-		t.Fatalf("expected 19 tools after disabling shield_scan, got %d", len(tools))
+	if len(tools) != 18 {
+		t.Fatalf("expected 18 tools after disabling shield_scan, got %d", len(tools))
 	}
 }
 
@@ -54,8 +52,8 @@ func TestC2ToolsDisabled(t *testing.T) {
 	tb := testBridge(t)
 	tb.SetEnabled("c2_ops", false)
 	tools := tb.ExtraTools()
-	if len(tools) != 10 {
-		t.Fatalf("expected 10 tools after disabling c2_ops, got %d", len(tools))
+	if len(tools) != 9 {
+		t.Fatalf("expected 9 tools after disabling c2_ops, got %d", len(tools))
 	}
 }
 
@@ -68,7 +66,7 @@ func TestToolNames(t *testing.T) {
 	}
 	expected := []string{
 		"neuroartex_shield_scan", "neuroartex_stealth_request",
-		"neuroartex_evasive_payloads", "neuroartex_generate_payload",
+		"neuroartex_evasive_payloads",
 		"neuroartex_edr_check", "neuroartex_oob_listener",
 		"neuroartex_adversary_profile", "neuroartex_ics_skill",
 		"neuroartex_lolbin_lookup", "neuroartex_credential_correlate",

@@ -151,9 +151,6 @@ func TestNewOffensiveCapabilities(t *testing.T) {
 	if oc == nil {
 		t.Fatal("NewOffensiveCapabilities returned nil")
 	}
-	if oc.Payload == nil {
-		t.Error("Payload engine should be initialized")
-	}
 	if oc.EDR == nil {
 		t.Error("EDR engine should be initialized")
 	}

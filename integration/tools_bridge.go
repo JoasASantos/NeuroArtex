@@ -12,7 +12,6 @@ import (
 	"github.com/BaaRai/NeuroArtex/evasion"
 	"github.com/BaaRai/NeuroArtex/lolbins"
 	"github.com/BaaRai/NeuroArtex/oob"
-	"github.com/BaaRai/NeuroArtex/payload"
 
 	actool "github.com/Autumn-27/norma/tool"
 )
@@ -21,7 +20,7 @@ import (
 // can be injected into the ARTEX worker via extraTools. The worker's LLM agent
 // then decides when to call them based on the task context.
 type ToolsBridge struct {
-	mu           sync.RWMutex
+	mu            sync.RWMutex
 	offensive    *OffensiveCapabilities
 	enhanced     *EnhancedCapabilities
 	c2Bridge     *C2ToolsBridge
@@ -66,7 +65,7 @@ func (tb *ToolsBridge) EnableAll() {
 
 var allToolNames = []string{
 	"shield_scan", "stealth_request", "evasive_payloads",
-	"generate_payload", "edr_check", "oob_listener",
+	"edr_check", "oob_listener",
 	"adversary_profile", "ics_skill", "lolbin_lookup",
 	"credential_correlate",
 	"c2_ops", "tool_install",
@@ -84,7 +83,6 @@ func (tb *ToolsBridge) ExtraTools() []actool.CoreTool {
 		{"shield_scan", tb.shieldScanTool, tb.enhanced},
 		{"stealth_request", tb.stealthRequestTool, tb.enhanced},
 		{"evasive_payloads", tb.evasivePayloadsTool, tb.enhanced},
-		{"generate_payload", tb.generatePayloadTool, tb.offensive},
 		{"edr_check", tb.edrCheckTool, tb.offensive},
 		{"oob_listener", tb.oobListenerTool, tb.offensive},
 		{"adversary_profile", tb.adversaryProfileTool, nil},
@@ -268,57 +266,6 @@ func (tb *ToolsBridge) evasivePayloadsTool() actool.CoreTool {
 				payloads = payloads[:20]
 			}
 			b, _ := json.MarshalIndent(map[string]any{"vuln_type": args.VulnType, "count": len(payloads), "payloads": payloads}, "", "  ")
-			return actool.Text(string(b)), nil
-		},
-	})
-}
-
-func (tb *ToolsBridge) generatePayloadTool() actool.CoreTool {
-	return actool.Build(actool.Spec{
-		Name:        "neuroartex_generate_payload",
-		Description: "Generate a polymorphic payload with encoding chains for C2 delivery or exploitation.",
-		Schema: map[string]any{
-			"type": "object",
-			"properties": map[string]any{
-				"payload_type": map[string]any{"type": "string", "enum": []string{"reverse_shell", "bind_shell", "meterpreter", "beacon", "shellcode", "loader", "dropper", "stager"}},
-				"target_os":    map[string]any{"type": "string", "enum": []string{"windows", "linux", "macos"}},
-				"target_arch":  map[string]any{"type": "string", "enum": []string{"x64", "x86", "arm64"}},
-				"format":       map[string]any{"type": "string", "enum": []string{"raw", "exe", "dll", "ps1", "py", "elf", "macho", "shellcode", "base64"}},
-				"lhost":        map[string]any{"type": "string"},
-				"lport":        map[string]any{"type": "integer"},
-			},
-			"required": []string{"payload_type", "target_os", "format"},
-		},
-		ReadOnly:   func(_ json.RawMessage) bool { return false },
-		Concurrent: func(_ json.RawMessage) bool { return false },
-		Run: func(_ context.Context, input json.RawMessage, _ *actool.ToolContext) (actool.Result, error) {
-			var args struct {
-				PayloadType string `json:"payload_type"`
-				TargetOS    string `json:"target_os"`
-				TargetArch  string `json:"target_arch"`
-				Format      string `json:"format"`
-				LHost       string `json:"lhost"`
-				LPort       int    `json:"lport"`
-			}
-			if err := json.Unmarshal(input, &args); err != nil {
-				return actool.Errorf("invalid input"), nil
-			}
-			factory := tb.offensive.Payload
-			config := payload.PayloadConfig{
-				Type:   payload.PayloadType(args.PayloadType),
-				OS:     payload.TargetOS(args.TargetOS),
-				Arch:   payload.Arch(args.TargetArch),
-				Format: payload.OutputFormat(args.Format),
-			}
-			result, err := factory.Generate(config)
-			if err != nil {
-				return actool.Errorf("generation error"), nil
-			}
-			out := map[string]any{
-				"type": args.PayloadType, "os": args.TargetOS, "format": args.Format,
-				"size": len(result.Data), "hash": result.Hash,
-			}
-			b, _ := json.MarshalIndent(out, "", "  ")
 			return actool.Text(string(b)), nil
 		},
 	})
@@ -587,10 +534,8 @@ func loadSkillFile(dir, name string) (actool.Result, error) {
 	return actool.Text(string(data)), nil
 }
 
-// suppress unused import warnings
 var (
 	_ = oob.MultiOOBConfig{}
 	_ = evasion.EDRProfile{}
-	_ = payload.PayloadConfig{}
 	_ lolbins.Platform = ""
 )

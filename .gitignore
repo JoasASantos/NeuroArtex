@@ -84,3 +84,10 @@ benchmark-results/
 /docker-compose.override.yml
 PROMPT.md
 MEMORY.md
+
+# removed stub packages (not functional, replaced by skills)
+/payload/
+/pivot/
+/fuzzer/
+/container/
+/trafficmod/

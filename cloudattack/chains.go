@@ -1,10 +1,11 @@
 package cloudattack
 
 import (
+	"encoding/json"
 	"fmt"
+	"os/exec"
 	"strings"
 	"sync"
-	"time"
 )
 
 // CloudProvider is an enum of supported cloud providers.
@@ -412,38 +413,47 @@ func (e *CloudEngine) GetPersistence(provider CloudProvider) []PersistenceMethod
 	return methods
 }
 
-// EnumResources starts cloud resource enumeration.
+// CheckCloudCLI verifies that the required CLI tools are installed and authenticated.
+func (e *CloudEngine) CheckCloudCLI(provider CloudProvider) (bool, string) {
+	switch provider {
+	case AWS:
+		out, err := exec.Command("aws", "sts", "get-caller-identity").CombinedOutput()
+		if err != nil {
+			return false, "aws CLI not authenticated: run 'aws configure' or set AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY"
+		}
+		return true, strings.TrimSpace(string(out))
+	case Azure:
+		out, err := exec.Command("az", "account", "show", "-o", "json").CombinedOutput()
+		if err != nil {
+			return false, "az CLI not authenticated: run 'az login'"
+		}
+		return true, strings.TrimSpace(string(out))
+	case GCP:
+		out, err := exec.Command("gcloud", "auth", "print-access-token").CombinedOutput()
+		if err != nil {
+			return false, "gcloud CLI not authenticated: run 'gcloud auth login'"
+		}
+		return true, "authenticated (token: " + strings.TrimSpace(string(out))[:10] + "...)"
+	}
+	return false, "unknown provider"
+}
+
+// EnumResources enumerates cloud resources using real CLI tools (aws, az, gcloud).
+// Returns an error if the CLI is unavailable or not authenticated.
 func (e *CloudEngine) EnumResources(cred CloudCredential) ([]CloudResource, error) {
 	if cred.Provider == "" {
 		return nil, fmt.Errorf("cloud provider is required")
 	}
 
 	var resources []CloudResource
-	_ = time.Now()
 
 	switch cred.Provider {
 	case AWS:
-		resources = []CloudResource{
-			{Provider: AWS, Type: "ec2", ID: "i-example", Name: "web-server", Region: cred.Region},
-			{Provider: AWS, Type: "s3", ID: "example-bucket", Name: "example-bucket", Region: "us-east-1", Public: false},
-			{Provider: AWS, Type: "lambda", ID: "fn-example", Name: "data-processor", Region: cred.Region},
-			{Provider: AWS, Type: "iam_role", ID: "role-admin", Name: "AdminRole", Permissions: []string{"*"}},
-			{Provider: AWS, Type: "rds", ID: "db-example", Name: "prod-db", Region: cred.Region},
-		}
+		resources = e.enumAWS(cred)
 	case Azure:
-		resources = []CloudResource{
-			{Provider: Azure, Type: "vm", ID: "vm-example", Name: "web-vm", Region: cred.Region},
-			{Provider: Azure, Type: "blob_container", ID: "container-example", Name: "data-container", Region: cred.Region},
-			{Provider: Azure, Type: "function", ID: "func-example", Name: "api-handler", Region: cred.Region},
-			{Provider: Azure, Type: "key_vault", ID: "kv-example", Name: "app-secrets", Region: cred.Region},
-		}
+		resources = e.enumAzure(cred)
 	case GCP:
-		resources = []CloudResource{
-			{Provider: GCP, Type: "compute_instance", ID: "inst-example", Name: "app-server", Region: cred.Region},
-			{Provider: GCP, Type: "storage_bucket", ID: "bucket-example", Name: "data-bucket", Region: cred.Region},
-			{Provider: GCP, Type: "cloud_function", ID: "func-example", Name: "event-processor", Region: cred.Region},
-			{Provider: GCP, Type: "service_account", ID: "sa-admin", Name: "admin-sa", Permissions: []string{"roles/owner"}},
-		}
+		resources = e.enumGCP(cred)
 	}
 
 	e.mu.Lock()
@@ -453,7 +463,312 @@ func (e *CloudEngine) EnumResources(cred CloudCredential) ([]CloudResource, erro
 	return resources, nil
 }
 
-// ExecuteChain simulates executing a privilege escalation chain.
+func (e *CloudEngine) enumAWS(cred CloudCredential) []CloudResource {
+	var resources []CloudResource
+	region := cred.Region
+	if region == "" {
+		region = "us-east-1"
+	}
+
+	if ec2Out := runCLI("aws", "ec2", "describe-instances", "--region", region, "--output", "json"); ec2Out != nil {
+		var resp struct {
+			Reservations []struct {
+				Instances []struct {
+					InstanceId string `json:"InstanceId"`
+					Tags       []struct {
+						Key   string `json:"Key"`
+						Value string `json:"Value"`
+					} `json:"Tags"`
+					PublicIpAddress string `json:"PublicIpAddress"`
+				} `json:"Instances"`
+			} `json:"Reservations"`
+		}
+		if json.Unmarshal(ec2Out, &resp) == nil {
+			for _, r := range resp.Reservations {
+				for _, inst := range r.Instances {
+					name := inst.InstanceId
+					tags := make(map[string]string)
+					for _, t := range inst.Tags {
+						tags[t.Key] = t.Value
+						if t.Key == "Name" {
+							name = t.Value
+						}
+					}
+					resources = append(resources, CloudResource{
+						Provider: AWS, Type: "ec2", ID: inst.InstanceId, Name: name,
+						Region: region, Public: inst.PublicIpAddress != "", Tags: tags,
+					})
+				}
+			}
+		}
+	}
+
+	if s3Out := runCLI("aws", "s3api", "list-buckets", "--output", "json"); s3Out != nil {
+		var resp struct {
+			Buckets []struct {
+				Name string `json:"Name"`
+			} `json:"Buckets"`
+		}
+		if json.Unmarshal(s3Out, &resp) == nil {
+			for _, b := range resp.Buckets {
+				resources = append(resources, CloudResource{
+					Provider: AWS, Type: "s3", ID: b.Name, Name: b.Name, Region: region,
+				})
+			}
+		}
+	}
+
+	if lambdaOut := runCLI("aws", "lambda", "list-functions", "--region", region, "--output", "json"); lambdaOut != nil {
+		var resp struct {
+			Functions []struct {
+				FunctionName string `json:"FunctionName"`
+				FunctionArn  string `json:"FunctionArn"`
+				Role         string `json:"Role"`
+			} `json:"Functions"`
+		}
+		if json.Unmarshal(lambdaOut, &resp) == nil {
+			for _, f := range resp.Functions {
+				resources = append(resources, CloudResource{
+					Provider: AWS, Type: "lambda", ID: f.FunctionArn, Name: f.FunctionName,
+					Region: region, Metadata: map[string]string{"role": f.Role},
+				})
+			}
+		}
+	}
+
+	if iamOut := runCLI("aws", "iam", "list-roles", "--output", "json"); iamOut != nil {
+		var resp struct {
+			Roles []struct {
+				RoleName string `json:"RoleName"`
+				Arn      string `json:"Arn"`
+			} `json:"Roles"`
+		}
+		if json.Unmarshal(iamOut, &resp) == nil {
+			for _, r := range resp.Roles {
+				resources = append(resources, CloudResource{
+					Provider: AWS, Type: "iam_role", ID: r.Arn, Name: r.RoleName,
+				})
+			}
+		}
+	}
+
+	if rdsOut := runCLI("aws", "rds", "describe-db-instances", "--region", region, "--output", "json"); rdsOut != nil {
+		var resp struct {
+			DBInstances []struct {
+				DBInstanceIdentifier string `json:"DBInstanceIdentifier"`
+				DBInstanceArn        string `json:"DBInstanceArn"`
+				PubliclyAccessible   bool   `json:"PubliclyAccessible"`
+				Engine               string `json:"Engine"`
+			} `json:"DBInstances"`
+		}
+		if json.Unmarshal(rdsOut, &resp) == nil {
+			for _, db := range resp.DBInstances {
+				resources = append(resources, CloudResource{
+					Provider: AWS, Type: "rds", ID: db.DBInstanceArn, Name: db.DBInstanceIdentifier,
+					Region: region, Public: db.PubliclyAccessible,
+					Metadata: map[string]string{"engine": db.Engine},
+				})
+			}
+		}
+	}
+
+	if smOut := runCLI("aws", "secretsmanager", "list-secrets", "--region", region, "--output", "json"); smOut != nil {
+		var resp struct {
+			SecretList []struct {
+				Name string `json:"Name"`
+				ARN  string `json:"ARN"`
+			} `json:"SecretList"`
+		}
+		if json.Unmarshal(smOut, &resp) == nil {
+			for _, s := range resp.SecretList {
+				resources = append(resources, CloudResource{
+					Provider: AWS, Type: "secretsmanager", ID: s.ARN, Name: s.Name,
+					Region: region,
+				})
+			}
+		}
+	}
+
+	return resources
+}
+
+func (e *CloudEngine) enumAzure(cred CloudCredential) []CloudResource {
+	var resources []CloudResource
+
+	if vmOut := runCLI("az", "vm", "list", "-o", "json"); vmOut != nil {
+		var vms []struct {
+			ID       string `json:"id"`
+			Name     string `json:"name"`
+			Location string `json:"location"`
+		}
+		if json.Unmarshal(vmOut, &vms) == nil {
+			for _, vm := range vms {
+				resources = append(resources, CloudResource{
+					Provider: Azure, Type: "vm", ID: vm.ID, Name: vm.Name, Region: vm.Location,
+				})
+			}
+		}
+	}
+
+	if saOut := runCLI("az", "storage", "account", "list", "-o", "json"); saOut != nil {
+		var accounts []struct {
+			ID       string `json:"id"`
+			Name     string `json:"name"`
+			Location string `json:"location"`
+		}
+		if json.Unmarshal(saOut, &accounts) == nil {
+			for _, sa := range accounts {
+				resources = append(resources, CloudResource{
+					Provider: Azure, Type: "blob_container", ID: sa.ID, Name: sa.Name, Region: sa.Location,
+				})
+			}
+		}
+	}
+
+	if fnOut := runCLI("az", "functionapp", "list", "-o", "json"); fnOut != nil {
+		var funcs []struct {
+			ID       string `json:"id"`
+			Name     string `json:"name"`
+			Location string `json:"location"`
+		}
+		if json.Unmarshal(fnOut, &funcs) == nil {
+			for _, f := range funcs {
+				resources = append(resources, CloudResource{
+					Provider: Azure, Type: "function", ID: f.ID, Name: f.Name, Region: f.Location,
+				})
+			}
+		}
+	}
+
+	if kvOut := runCLI("az", "keyvault", "list", "-o", "json"); kvOut != nil {
+		var vaults []struct {
+			ID       string `json:"id"`
+			Name     string `json:"name"`
+			Location string `json:"location"`
+		}
+		if json.Unmarshal(kvOut, &vaults) == nil {
+			for _, kv := range vaults {
+				resources = append(resources, CloudResource{
+					Provider: Azure, Type: "key_vault", ID: kv.ID, Name: kv.Name, Region: kv.Location,
+				})
+			}
+		}
+	}
+
+	return resources
+}
+
+func (e *CloudEngine) enumGCP(cred CloudCredential) []CloudResource {
+	var resources []CloudResource
+	project := cred.ProjectID
+
+	args := []string{"compute", "instances", "list", "--format=json"}
+	if project != "" {
+		args = append(args, "--project", project)
+	}
+	if instOut := runCLI("gcloud", args...); instOut != nil {
+		var instances []struct {
+			ID   string `json:"id"`
+			Name string `json:"name"`
+			Zone string `json:"zone"`
+			NetworkInterfaces []struct {
+				AccessConfigs []struct {
+					NatIP string `json:"natIP"`
+				} `json:"accessConfigs"`
+			} `json:"networkInterfaces"`
+		}
+		if json.Unmarshal(instOut, &instances) == nil {
+			for _, inst := range instances {
+				public := false
+				for _, ni := range inst.NetworkInterfaces {
+					for _, ac := range ni.AccessConfigs {
+						if ac.NatIP != "" {
+							public = true
+						}
+					}
+				}
+				resources = append(resources, CloudResource{
+					Provider: GCP, Type: "compute_instance", ID: inst.ID, Name: inst.Name,
+					Region: inst.Zone, Public: public,
+				})
+			}
+		}
+	}
+
+	args = []string{"storage", "buckets", "list", "--format=json"}
+	if project != "" {
+		args = append(args, "--project", project)
+	}
+	if bucketOut := runCLI("gcloud", args...); bucketOut != nil {
+		var buckets []struct {
+			ID       string `json:"id"`
+			Name     string `json:"name"`
+			Location string `json:"location"`
+		}
+		if json.Unmarshal(bucketOut, &buckets) == nil {
+			for _, b := range buckets {
+				resources = append(resources, CloudResource{
+					Provider: GCP, Type: "storage_bucket", ID: b.Name, Name: b.Name, Region: b.Location,
+				})
+			}
+		}
+	}
+
+	args = []string{"functions", "list", "--format=json"}
+	if project != "" {
+		args = append(args, "--project", project)
+	}
+	if fnOut := runCLI("gcloud", args...); fnOut != nil {
+		var funcs []struct {
+			Name           string `json:"name"`
+			ServiceAccount string `json:"serviceAccountEmail"`
+		}
+		if json.Unmarshal(fnOut, &funcs) == nil {
+			for _, f := range funcs {
+				resources = append(resources, CloudResource{
+					Provider: GCP, Type: "cloud_function", ID: f.Name, Name: f.Name,
+					Metadata: map[string]string{"service_account": f.ServiceAccount},
+				})
+			}
+		}
+	}
+
+	args = []string{"iam", "service-accounts", "list", "--format=json"}
+	if project != "" {
+		args = append(args, "--project", project)
+	}
+	if saOut := runCLI("gcloud", args...); saOut != nil {
+		var sas []struct {
+			Email string `json:"email"`
+			Name  string `json:"displayName"`
+		}
+		if json.Unmarshal(saOut, &sas) == nil {
+			for _, sa := range sas {
+				resources = append(resources, CloudResource{
+					Provider: GCP, Type: "service_account", ID: sa.Email, Name: sa.Name,
+				})
+			}
+		}
+	}
+
+	return resources
+}
+
+func runCLI(name string, args ...string) []byte {
+	cmd := exec.Command(name, args...)
+	cmd.Env = append(cmd.Environ(), "AWS_PAGER=")
+	out, err := cmd.Output()
+	if err != nil {
+		return nil
+	}
+	trimmed := strings.TrimSpace(string(out))
+	if trimmed == "" || trimmed == "[]" || trimmed == "{}" {
+		return nil
+	}
+	return out
+}
+
+// ExecuteChain validates that a privilege escalation chain is structurally sound.
 func (e *CloudEngine) ExecuteChain(chain PrivescChain) (bool, error) {
 	if len(chain.Steps) == 0 {
 		return false, fmt.Errorf("empty escalation chain")

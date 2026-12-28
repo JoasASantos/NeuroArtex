@@ -7,7 +7,6 @@ import (
 	"github.com/BaaRai/NeuroArtex/evasion"
 	"github.com/BaaRai/NeuroArtex/integration"
 	"github.com/BaaRai/NeuroArtex/lolbins"
-	"github.com/BaaRai/NeuroArtex/payload"
 	"github.com/BaaRai/NeuroArtex/shield"
 	"github.com/BaaRai/NeuroArtex/stealth"
 
@@ -25,7 +24,6 @@ type neuroArtexBridge struct {
 func (n *neuroArtexBridge) init(skillDir string) {
 	n.once.Do(func() {
 		oc := &integration.OffensiveCapabilities{
-			Payload: payload.NewPayloadFactory(),
 			EDR:     evasion.NewEDREngine(),
 			LOLBins: lolbins.NewCatalog(),
 			CredInt: credint.New(),

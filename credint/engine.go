@@ -687,12 +687,12 @@ func (e *CredIntelEngine) CertAbuse(certs []CertInfo) []CertAttack {
 			"certipy template -u USER@DOMAIN -p PASS -template TEMPLATE -save-old"},
 
 		{CertESC6, func(c CertInfo) bool {
-			return false // requires CA config flag check, placeholder
+			return false // detection requires CA config flag — run certipy find to check
 		}, "CA has EDITF_ATTRIBUTESUBJECTALTNAME2 flag — supply SAN on any template",
 			"certipy req -u USER@DOMAIN -p PASS -ca CA -template User -upn admin@DOMAIN"},
 
 		{CertESC8, func(c CertInfo) bool {
-			return false // requires HTTP enrollment check, placeholder
+			return false // detection requires HTTP enrollment probe — run certipy find to check
 		}, "CA HTTP enrollment endpoint exposed — relay NTLM to enroll certificates",
 			"certipy relay -ca CA -template DomainController"},
 	}
