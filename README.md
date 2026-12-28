@@ -6,11 +6,13 @@
 
 **Autonomous Red Team & Penetration Testing Platform**
 
-*Next-gen evolution of ARTEX with C2 orchestration, mobile pentest, worker AI, and multi-agent integration*
+*Next-gen evolution of ARTEX — C2 orchestration, custom arsenal, smart AI workers, kill chain automation, and multi-agent integration*
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](https://go.dev)
-[![Next.js](https://img.shields.io/badge/Next.js-15-000000.svg)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-000000.svg)](https://nextjs.org)
+
+[README em Portugues](README-pt-BR.md)
 
 </div>
 
@@ -18,26 +20,111 @@
 
 ## Overview
 
-NeuroArtex is a next-generation autonomous penetration testing and red team platform, evolved from [ARTEX](https://github.com/BaaRai/ARTEX). It combines an LLM-driven autonomous testing engine with C2 framework orchestration, mobile security testing, worker-based task distribution, and integration with modern AI coding agents.
+NeuroArtex is a next-generation autonomous penetration testing and red team platform, evolved from [ARTEX](https://github.com/BaaRai/ARTEX). It combines an LLM-driven autonomous testing engine with C2 framework orchestration, custom arsenal management, mobile security testing, smart model intelligence, and integration with modern AI coding agents.
 
-### Key Differentiators
+## Platform Comparison
 
-| Feature | ARTEX | NeuroArtex |
-|---------|-------|-----------|
-| C2 Frameworks | — | 8 frameworks (CS, Sliver, Havoc, Mythic, BRC4, MSF, Empire, Adaptix) |
-| Mobile Pentest | Basic | MobSF + vPhone + APKSim + REA + Frida + IDA Pro |
-| Worker System | Single agent | Multi-worker pool with per-type AI models |
-| Agent Integration | MCP bridge | Full MCP server for Claude Code, OpenCode, Codex, Gemini CLI |
-| Skills | 15+ | 52+ skills + 533 offensive agents |
-| Attack Chains | — | 22 pre-built multi-step chains |
-| Themes | 4 | 7 (+ NeuroArtex, Cyber Dark, Red Team) |
-| Binary Analysis | Ghidra | Ghidra + IDA Pro + Radare2 + objection |
+| Feature | ARTEX | NeuroSploit | NeuroArtex |
+|---------|-------|-------------|------------|
+| **Core Engine** | LLM-driven pentest | Agent-based offensive framework | Full autonomous red team platform |
+| **C2 Frameworks** | — | — | 8 frameworks (CS, Sliver, Havoc, Mythic, BRC4, MSF, Empire, Adaptix) |
+| **C2 Autonomous Ops** | — | — | Beacon gen, shellcode, cred dump, privesc, lateral movement (25 MITRE techniques) |
+| **Custom Arsenal** | — | — | Import your own artifacts, executables, TTPs (Atomic Red Team / CALDERA format) |
+| **Mobile Pentest** | Basic | — | MobSF + vPhone + APKSim + REA + Frida (19 methods) + IDA Pro |
+| **Binary Analysis** | Ghidra | — | Radare2 (18 methods) + IDA Pro + Ghidra + objection |
+| **Worker System** | Single agent | Static agents | Multi-worker pool with per-type AI models + smart intelligence |
+| **Model Routing** | — | — | 6 strategies + fallback chains + runtime override + cost optimization |
+| **Model Intelligence** | — | — | Context-aware model selection, quality tracking, auto-suggestions |
+| **Kill Chain Planner** | — | — | 8 phases, 7 templates, autonomous execution |
+| **Deep Mode** | — | — | Iterative attack rounds (5 modes), memory-aware, auto path discovery |
+| **Validation Gates** | — | — | 6 gate types, false positive detection, multi-agent voting |
+| **Persistent Memory** | — | — | PostgreSQL-backed shared memory + self-learning engine |
+| **WAF Evasion** | — | — | 10 WAFs (Cloudflare, Akamai, etc.), 12 techniques, 10 encodings |
+| **Honeypot Detection** | — | — | 8 honeypot types, canary tokens, tarpit detection |
+| **Browser Automation** | — | — | Playwright + Chrome DevTools Protocol |
+| **ADB Bridge** | — | — | 35 methods for Android device pentest |
+| **Network Tools** | — | — | Nmap, Masscan, Nuclei integration |
+| **Agent Integration** | MCP bridge | Markdown agents | Full MCP server + 14 pre-configured tool MCPs |
+| **Skills** | 15+ | 533 agent definitions | 52+ skills + 533 offensive agents |
+| **Attack Chains** | — | 22 chains | 22 pre-built multi-step chains with graph visualization |
+| **Themes** | 4 | — | 7 (+ NeuroArtex, Cyber Dark, Red Team) |
+| **Budget Management** | — | — | Per-engagement spending limits, pause/fallback on exhaustion, model pricing |
+| **PDF Reports** | — | — | Typst-based per-target reports, TCM Security template, bilingual (EN/PT-BR) |
+| **Setup** | Manual | Manual | Automated installer + Docker + auto-error correction |
+
+---
+
+## Screenshots
+
+### Dashboard
+System-wide overview with active tasks, confirmed findings, asset nodes, traffic exchanges, and LLM token usage.
+<img src="docs/screenshots/01-dashboard.jpg" width="800" alt="Dashboard" />
+
+### Tasks
+Manage engagements — create tasks, track progress, and view findings per target.
+<img src="docs/screenshots/02-tasks.jpg" width="800" alt="Tasks" />
+
+### Engagement Settings
+Configure validation gates, multi-agent voting, kill chain planner, and tool integration for each engagement.
+<img src="docs/screenshots/03-engagement-settings.jpg" width="800" alt="Engagement Settings" />
+
+### Validation Gates
+Review and manage finding validation — false positive detection, exploit verification, severity confirmation.
+<img src="docs/screenshots/04-validation-gates.jpg" width="800" alt="Validation Gates" />
+
+### Kill Chain Planner
+Plan and execute full cyber kill chain engagements autonomously — 8 phases from reconnaissance to cleanup.
+<img src="docs/screenshots/05-kill-chain-planner.jpg" width="800" alt="Kill Chain Planner" />
+
+### Deep Execution Mode
+Iterative deep testing with memory — 5 modes (Quick/Standard/Deep/Exhaustive/Custom) and 6 strategies.
+<img src="docs/screenshots/06-deep-mode.jpg" width="800" alt="Deep Execution Mode" />
+
+### Custom Arsenal
+Import your own artifacts, executables, TTPs and techniques — Atomic Red Team / CALDERA compatible.
+<img src="docs/screenshots/07-custom-arsenal.jpg" width="800" alt="Custom Arsenal" />
+
+### Attack Chains
+Pre-built multi-step attack chains with card and graph visualization.
+<img src="docs/screenshots/08-attack-chains.jpg" width="800" alt="Attack Chains" />
+
+### Browser Automation & DevTools
+Playwright browser automation and Chrome DevTools Protocol integration for web pentesting.
+<img src="docs/screenshots/09-browser-automation.jpg" width="800" alt="Browser Automation" />
+
+### Model Configuration & Routing
+Multi-model selection, routing strategies, fallback chains, and provider management.
+<img src="docs/screenshots/10-model-routing.jpg" width="800" alt="Model Routing" />
+
+### Smart Model Intelligence
+AI-powered model selection with runtime override — context-aware, quality tracking, cost optimization.
+<img src="docs/screenshots/11-model-intelligence.jpg" width="800" alt="Model Intelligence" />
+
+### Worker Sessions
+Active work sessions with checkpoints, history, and resume capability.
+<img src="docs/screenshots/12-worker-sessions.jpg" width="800" alt="Worker Sessions" />
+
+### Binary Analysis
+Reverse engineering with Radare2 console, IDA Pro, Ghidra, Binary Ninja, Hopper, and objection.
+<img src="docs/screenshots/13-binary-analysis.jpg" width="800" alt="Binary Analysis" />
+
+### Frida Instrumentation
+Dynamic instrumentation for Android and iOS — SSL pinning bypass, root detection bypass, crypto extraction, and more.
+<img src="docs/screenshots/14-frida-hooks.jpg" width="800" alt="Frida Hooks" />
+
+### Report Generator
+Generate professional PDF pentest reports per target using Typst templates — customizable branding, bilingual (EN/PT-BR).
+<img src="docs/screenshots/15-report-generator.jpg" width="800" alt="Report Generator" />
+
+### Budget Management
+Set spending limits per engagement — pause or fallback to cheaper models when budget is exhausted.
+<img src="docs/screenshots/16-budget-management.jpg" width="800" alt="Budget Management" />
 
 ---
 
 ## C2 Command & Control Hub
 
-Unified management of multiple C2 frameworks:
+Unified management of multiple C2 frameworks with autonomous operations:
 
 | Framework | Protocol | Features |
 |-----------|----------|----------|
@@ -50,27 +137,114 @@ Unified management of multiple C2 frameworks:
 | **Metasploit** | MSFRPC | Session handling, post modules, pivoting |
 | **Empire** | REST API | Agent management, stagers, modules |
 
+### C2 Autonomous Operations
+
+When a C2 framework is connected, NeuroArtex can autonomously:
+- **Generate beacons/implants** through the connected C2
+- **Generate shellcode** with encoding and evasion techniques
+- **Credential dumping** — 12 techniques (LSASS, SAM, DCSync, Kerberoast, DPAPI, browser, SSH keys)
+- **Persistence** — 14 methods (registry, service, WMI, DLL hijack, golden ticket, skeleton key, shadow credentials)
+- **Privilege escalation** — Potato family (Juicy/Sweet/Rogue/God), PrintSpoofer, UAC bypass, token impersonation
+- **Lateral movement** — PsExec, WMIExec, SMBExec, Pass-the-Hash, Pass-the-Ticket, WinRM, RDP, SSH
+- **Evasion artifacts** — 7 types (loader, dropper, AMSI bypass, ETW bypass, unhooker, syscall stubs, shellcode runner)
+
+## Custom Arsenal
+
+Import your own offensive artifacts and TTP templates — like Atomic Red Team or CALDERA:
+
+- **10 artifact types**: shellcode, executable, script, config, payload, loader, dropper, implant, tool, TTP template
+- **TTP templates**: multi-step attack playbooks with variables, MITRE ATT&CK mapping, automation levels
+- **Import formats**: Atomic Red Team YAML, CALDERA adversary JSON, or manual creation
+- **Worker integration**: artifacts and TTPs are automatically available to workers during engagements
+- **Export as skill**: convert any TTP template to a markdown skill file
+
+## Budget Management
+
+Control spending per engagement with automatic actions when budget is exhausted:
+
+- **Per-engagement budgets** in USD with configurable warning thresholds
+- **Model pricing table** for 12 models (Opus, Sonnet, Fable, Haiku, GPT-4o, Gemini, DeepSeek, etc.)
+- **On budget exhaustion**: pause tasks, fallback to cheaper model, or notify only
+- **Spending breakdown** by model and by worker type
+- **Per-model limits** to cap usage of expensive models
+
+## Report Generator
+
+Generate professional PDF pentest reports per target or engagement:
+
+- **Typst-based** templates — fast compilation, clean typography
+- **TCM Security structure** — cover page, executive summary, scope, findings table, methodology, appendix
+- **Customizable branding** — upload company logo, set classification level, tester name
+- **Bilingual** — English and Portuguese (PT-BR)
+- **Per-target generation** — select specific engagements, not everything
+- **2 templates**: Standard (full report) and Minimal (quick summary)
+
+## Smart Model Intelligence
+
+Context-aware AI model selection (optional — does not change default ARTEX behavior):
+
+- **Automatic selection** based on task complexity, phase, reasoning needs, code generation, creativity
+- **12 model profiles** with ratings for reasoning, code, creativity, speed, cost
+- **Runtime override** — manually switch any worker's model while tasks are running
+- **Quality tracking** — records success rate, quality score, latency per model
+- **Auto-suggestions** — recommends model changes based on recent performance
+- **Budget controls** — cap model cost tier per engagement
+
+## Deep Execution Mode
+
+Iterative testing that continues through multiple rounds using memory to avoid repeats:
+
+| Mode | Rounds | Token Usage | Coverage |
+|------|--------|-------------|----------|
+| Quick | 1 | ~10K | Surface-level |
+| Standard | 3 | ~60K | Standard coverage |
+| Deep | 5 | ~500K | Thorough |
+| Exhaustive | 10 | ~2M | Maximum coverage |
+| Custom | N | Variable | User-defined |
+
+6 strategies: Web Application, API, Network, Mobile, Active Directory, Cloud (AWS/Azure/GCP)
+
 ## Mobile Pentest Suite
 
 - **MobSF** — Static and dynamic analysis for APK/IPA
 - **vPhone / APKSim / REA** — Cloud and local Android/iOS emulation
-- **Frida** — Dynamic instrumentation with 8+ pre-built hook templates (SSL pinning bypass, root detection bypass, crypto extraction, etc.)
-- **IDA Pro / Ghidra** — Binary reverse engineering integration
+- **Frida** — 19 methods, 11 builtin scripts (SSL pinning bypass, root detection bypass, crypto extraction, etc.)
+- **ADB Bridge** — 35 methods for Android device pentesting
+- **IDA Pro / Ghidra / Radare2** — Binary reverse engineering integration
 
 ## Worker Orchestration
 
-Distribute tasks across AI-powered workers, each running an optimized model:
+Distribute tasks across AI-powered workers with smart model routing:
 
 | Worker Type | Default Model | Purpose |
 |-------------|--------------|---------|
 | Recon | claude-sonnet-5-6 | Subdomain enum, port scanning, OSINT |
-| Exploit | claude-opus-5-6 | Vulnerability exploitation |
+| Exploit | claude-opus-5-6 | Vulnerability exploitation, payload gen |
 | C2 | claude-sonnet-5-6 | C2 operations, beacon management |
-| Mobile | claude-sonnet-5-6 | Mobile app analysis |
+| Mobile | claude-sonnet-5-6 | Mobile app analysis, Frida hooks |
 | Report | claude-haiku-5-5 | Finding documentation |
 | Code Audit | claude-opus-5-6 | Source code review |
 | Cloud | claude-sonnet-5-6 | AWS/Azure/GCP assessment |
 | Binary RE | claude-opus-5-6 | Reverse engineering |
+
+**6 routing strategies**: Round Robin, Least Loaded, Cost Optimized, Capability Match, Latency Optimized, Intelligent (context-aware)
+
+**Fallback chains**: automatic model failover with exponential backoff
+
+**Session continuity**: checkpoint/resume so workers never lose progress
+
+## Validation & Voting
+
+- **6 gate types**: False Positive, Exploit Verify, Severity, Path Discovery, Scope Check, Compliance
+- **3 presets**: Strict (all gates), Balanced (default), Fast (minimal)
+- **Multi-agent voting**: 4 consensus strategies (majority, unanimous, weighted, quorum)
+
+## WAF Evasion & Honeypot Detection
+
+- **10 WAF signatures**: Cloudflare, Akamai, AWS WAF, Imperva, F5 BigIP, Barracuda, Fortinet, ModSecurity, Sucuri, Radware
+- **12 bypass techniques**: case variation, encoding, path traversal, parameter pollution, chunked encoding, Unicode normalization
+- **Honeypot detection**: 8 types (web, SSH, Telnet, RDP, SMB, DNS, SMTP, FTP)
+- **Canary token scanning**: 7 patterns (AWS keys, URLs, DNS, documents, emails, QR codes, executables)
 
 ## MCP Server Integration
 
@@ -87,13 +261,13 @@ Connect NeuroArtex to any MCP-compatible AI agent:
 }
 ```
 
-**Exposed MCP tools**: `neuroartex_status`, `neuroartex_scan`, `neuroartex_findings`, `neuroartex_c2_list`, `neuroartex_c2_interact`, `neuroartex_mobile_scan`, `neuroartex_workers`, `neuroartex_skills`, `neuroartex_chat`, `neuroartex_report`
+**14 pre-configured MCP tool integrations**: Radare2, Frida, Nmap, Burp Suite, Nuclei, SQLMap, Metasploit, Ghidra, ADB, Playwright, WAF Evasion, BloodHound, Cobalt Strike
 
 **Compatible agents**: Claude Code, OpenCode, Codex CLI, Gemini CLI, Cursor, Aider, Continue.dev, Windsurf
 
 ## Arsenal Kit
 
-29+ offensive skills covering:
+52+ offensive skills covering:
 - Active Directory (Kerberoasting, ADCS, coercion/relay, delegation abuse, GPO abuse)
 - Web Exploitation (SQLi, XSS, SSRF, SSTI, deserialization, file upload)
 - Cloud Security (AWS/Azure/GCP privilege escalation, misconfig)
@@ -102,21 +276,30 @@ Connect NeuroArtex to any MCP-compatible AI agent:
 - Red Team Operations and C2 Operations
 - Post-Exploitation and Stealth/Fingerprint Control
 
-Plus 533 offensive agent definitions from neurosploit-rs spanning vulnerability classes, infrastructure attacks, code analysis, attack chains, mobile security, recon, and AI/LLM security.
+Plus 533 offensive agent definitions spanning vulnerability classes, infrastructure attacks, code analysis, attack chains, mobile security, recon, and AI/LLM security.
 
 ---
 
 ## Quick Start
 
-### Docker
+### Docker (Recommended)
 
 ```bash
-git clone https://github.com/BaaRai/NeuroArtex.git
+git clone https://github.com/JoasASantos/NeuroArtex.git
 cd NeuroArtex
-cp config.example.json config.json
-# Edit config.json with your settings
-docker compose up -d
+docker compose -f docker-compose.neuroartex.yml up -d
 ```
+
+### Automated Setup
+
+```bash
+git clone https://github.com/JoasASantos/NeuroArtex.git
+cd NeuroArtex
+chmod +x setup.sh
+./setup.sh
+```
+
+The installer detects your OS, installs dependencies, sets up PostgreSQL, runs migrations, builds frontend and backend, and verifies everything works.
 
 ### From Source
 
@@ -140,6 +323,11 @@ Copy `config.example.json` to `config.json`:
 - **c2** — C2 framework connections (host, port, API key per framework)
 - **mobile** — MobSF, emulators (vPhone/APKSim/REA), Frida, IDA Pro
 - **workers** — Pool size and AI model per worker type
+- **workers.intelligence** — Smart model selection (optional, disabled by default)
+- **arsenal** — Custom artifact storage path
+- **deep_mode** — Default execution mode and round count
+- **budget** — Per-engagement spending limits and fallback behavior
+- **reports** — Template path, default language, classification level
 - **subscription** — MCP server settings and external agent providers
 
 ---
@@ -152,27 +340,55 @@ NeuroArtex/
 │   ├── artex/                  # Main server
 │   └── neuroartex-mcp-server/  # MCP server
 ├── server/                     # HTTP API
-├── c2/adapters/                # C2 framework adapters
+├── c2/
+│   ├── adapters/               # 8 C2 framework adapters
+│   └── operations/             # Autonomous C2 operations engine
+├── arsenal/                    # Custom artifact & TTP management
 ├── mobile/                     # MobSF, emulators, Frida, IDA
-├── workers/                    # Worker orchestration
+├── workers/                    # Worker orchestration, routing, intelligence
+├── gates/                      # Validation gates engine
+├── voting/                     # Multi-agent consensus
+├── planner/                    # Kill chain planner
+├── deep/                       # Deep execution engine
+├── memory/                     # Persistent shared memory
+├── learning/                   # Self-learning engine
+├── reports/                    # Typst PDF report generator + templates
 ├── subscription/               # Agent provider system
 ├── skills/                     # 52+ offensive skills
 ├── agents_md/                  # 533 agent definitions
 ├── arsenal-kit/                # Full arsenal kit
-├── mcp/config/                 # MCP configs (Claude Code, Cursor, etc.)
+├── tools/                      # Python tool integrations
+│   ├── radare2/                # Radare2 client (18 methods)
+│   ├── frida/                  # Frida advanced (19 methods)
+│   ├── browser/                # Playwright + DevTools
+│   ├── adb/                    # ADB bridge (35 methods)
+│   ├── network/                # Nmap, Masscan, Nuclei
+│   ├── evasion/                # WAF bypass + honeypot detector
+│   └── http/                   # HTTP toolkit (15 methods)
+├── mcp/configs/                # 14 pre-configured MCP tool integrations
 ├── web/                        # Next.js frontend
-│   ├── src/app/(main)/redteam/ # C2 Hub, Sessions, Arsenal, Chains
-│   ├── src/app/(main)/mobile/  # MobSF, Emulators, Frida, Binary
-│   └── src/app/(main)/workers/ # Pool, Models, Queue, Subscriptions
-└── detections/                 # Detection rule library
+│   └── src/app/(main)/
+│       ├── arsenal/custom/     # Custom Arsenal page
+│       ├── redteam/            # C2 Hub, Sessions, Arsenal Kit, Chains
+│       ├── mobile/             # MobSF, Emulators, Frida, Binary Analysis
+│       ├── workers/            # Pool, Models, Queue, Sessions, Intelligence
+│       ├── gates/              # Validation Gates
+│       ├── planner/            # Kill Chain Planner
+│       ├── tools/browser/      # Browser Automation
+│       ├── reports/            # PDF Report Generator
+│       └── settings/           # Engagement, Deep Mode, Budget
+├── detections/                 # Detection rule library
+├── setup.sh                    # Automated installer
+├── Dockerfile.neuroartex       # Multi-stage Docker build
+└── docker-compose.neuroartex.yml
 ```
 
 ## Based On
 
-- [ARTEX](https://github.com/BaaRai/ARTEX) — Core autonomous pentest engine
+- [ARTEX](https://github.com/Autumn-27/ARTEX) — Core autonomous pentest engine
 - [ARTEX-Ultra](https://github.com/markmini1234/ARTEX-Ultra) — Detection rules, self-update, hardened compose
 - [artex-arsenal-kit](https://github.com/JoasASantos/artex-arsenal-kit) — Offensive skills, C2 adapters, tools
-- neurosploit-rs — 500+ offensive agent definitions
+- [NeuroSploit](https://github.com/JoasASantos/NeuroSploit) — 533 offensive agent definitions
 - Synapse — Worker orchestration patterns
 
 ## License

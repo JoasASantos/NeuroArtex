@@ -323,25 +323,12 @@ func (r *ModelRouter) HealthCheck() {
 }
 
 // Endpoints returns a snapshot of all registered endpoints.
-func (r *ModelRouter) Endpoints() []ModelEndpoint {
+func (r *ModelRouter) Endpoints() []*ModelEndpoint {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
-	out := make([]ModelEndpoint, 0, len(r.endpoints))
+	out := make([]*ModelEndpoint, 0, len(r.endpoints))
 	for _, ep := range r.endpoints {
-		cpy := ModelEndpoint{
-			ID:            ep.ID,
-			Provider:      ep.Provider,
-			Model:         ep.Model,
-			BaseURL:       ep.BaseURL,
-			MaxConcurrent: ep.MaxConcurrent,
-			Capabilities:  ep.Capabilities,
-		}
-		cpy.CurrentLoad.Store(ep.CurrentLoad.Load())
-		cpy.AvgLatencyMs.Store(ep.AvgLatencyMs.Load())
-		cpy.TotalRequests.Store(ep.TotalRequests.Load())
-		cpy.TotalErrors.Store(ep.TotalErrors.Load())
-		cpy.Healthy.Store(ep.Healthy.Load())
-		out = append(out, cpy)
+		out = append(out, ep)
 	}
 	return out
 }
