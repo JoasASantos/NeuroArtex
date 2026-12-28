@@ -24,14 +24,20 @@ type ToolsBridge struct {
 	mu           sync.RWMutex
 	offensive    *OffensiveCapabilities
 	enhanced     *EnhancedCapabilities
+	c2Bridge     *C2ToolsBridge
 	skillsDir    string
 	enabledTools map[string]bool
 }
 
 func NewToolsBridge(oc *OffensiveCapabilities, ec *EnhancedCapabilities, skillsDir string) *ToolsBridge {
+	workDir := "."
+	if skillsDir != "" && skillsDir != "testdata" {
+		workDir = filepath.Dir(skillsDir)
+	}
 	return &ToolsBridge{
 		offensive:    oc,
 		enhanced:     ec,
+		c2Bridge:     NewC2ToolsBridge(workDir),
 		skillsDir:    skillsDir,
 		enabledTools: make(map[string]bool),
 	}
@@ -63,6 +69,7 @@ var allToolNames = []string{
 	"generate_payload", "edr_check", "oob_listener",
 	"adversary_profile", "ics_skill", "lolbin_lookup",
 	"credential_correlate",
+	"c2_ops", "tool_install",
 }
 
 // ExtraTools returns CoreTool instances to pass to agent.NewWorker's extra parameter.
@@ -89,6 +96,9 @@ func (tb *ToolsBridge) ExtraTools() []actool.CoreTool {
 		if tb.isEnabled(e.name) && (e.need != nil || e.name == "adversary_profile" || e.name == "ics_skill") {
 			tools = append(tools, e.fn())
 		}
+	}
+	if tb.isEnabled("c2_ops") && tb.c2Bridge != nil {
+		tools = append(tools, tb.c2Bridge.ExtraTools()...)
 	}
 	return tools
 }
