@@ -890,7 +890,7 @@ func (s *Server) agentsForTask(t *Task) *taskAgentBundle {
 	mainRuntime := &taskLLMRuntime{s: s, taskID: t.ID, agentKey: "mainagent"}
 	tx := transcript.NewStore(filepath.Join(s.m.dir, "transcripts"))
 	window := workerRuntime.CompactionWindow()
-	wk := agent.NewWorker(workerRuntime, "task-router", s.m.dir, tx, window, s.agentMaxTurns("worker"))
+	wk := agent.NewWorker(workerRuntime, "task-router", s.m.dir, tx, window, s.agentMaxTurns("worker"), s.neuroArtexExtraTools()...)
 	wk.SetFindingRecorder(s.taskFindingRecorder())
 	wk.SetTriageClient(s.triageClient()) // advisory dedup on report_finding (nil = off)
 	s.applyTriageThreshold()             // stored suppression threshold (cheap, idempotent)
