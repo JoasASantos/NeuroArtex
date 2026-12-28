@@ -84,3 +84,4 @@ benchmark-results/
 /docker-compose.override.yml
 PROMPT.md
 MEMORY.md
+integration/

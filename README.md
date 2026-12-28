@@ -20,7 +20,7 @@
 
 ## Overview
 
-NeuroArtex is a next-generation autonomous penetration testing and red team platform, evolved from [ARTEX](https://github.com/BaaRai/ARTEX). It combines an LLM-driven autonomous testing engine with C2 framework orchestration, custom arsenal management, mobile security testing, smart model intelligence, and integration with modern AI coding agents.
+NeuroArtex is a next-generation autonomous penetration testing and red team platform, evolved from [ARTEX](https://github.com/Autumn-27/ARTEX). It combines an LLM-driven autonomous testing engine with C2 framework orchestration, custom arsenal management, mobile security testing, smart model intelligence, and integration with modern AI coding agents.
 
 ## Platform Comparison
 
