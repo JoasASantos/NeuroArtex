@@ -1,0 +1,23 @@
+{
+  "name": "adb",
+  "description": "Android Debug Bridge - device management, app testing, shell access",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.adb.mcp_server"],
+  "tools": [
+    {"name": "adb_devices", "description": "List connected devices"},
+    {"name": "adb_shell", "description": "Run shell command on device"},
+    {"name": "adb_install", "description": "Install APK"},
+    {"name": "adb_uninstall", "description": "Uninstall package"},
+    {"name": "adb_pull", "description": "Pull file from device"},
+    {"name": "adb_push", "description": "Push file to device"},
+    {"name": "adb_logcat", "description": "Read device logs"},
+    {"name": "adb_screenshot", "description": "Capture device screen"},
+    {"name": "adb_packages", "description": "List installed packages"},
+    {"name": "adb_forward", "description": "Port forwarding"},
+    {"name": "adb_start_activity", "description": "Start app activity"},
+    {"name": "adb_backup", "description": "Backup device data"}
+  ],
+  "env": {"ADB_PATH": "/usr/bin/adb"},
+  "optional": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ghidra",
+  "description": "Ghidra reverse engineering - decompilation, analysis, scripting",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.ghidra.mcp_server"],
+  "tools": [
+    {"name": "ghidra_analyze", "description": "Analyze binary with Ghidra headless"},
+    {"name": "ghidra_decompile", "description": "Decompile function"},
+    {"name": "ghidra_functions", "description": "List functions"},
+    {"name": "ghidra_strings", "description": "Extract strings"},
+    {"name": "ghidra_xrefs", "description": "Find cross-references"},
+    {"name": "ghidra_script", "description": "Run Ghidra script"}
+  ],
+  "env": {"GHIDRA_PATH": "/opt/ghidra"},
+  "optional": true
+}

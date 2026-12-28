@@ -1,0 +1,18 @@
+{
+  "name": "waf-evasion",
+  "description": "WAF detection, bypass, and evasion toolkit",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.evasion.mcp_server"],
+  "tools": [
+    {"name": "waf_detect", "description": "Detect WAF protecting target"},
+    {"name": "waf_payloads", "description": "Generate WAF-evading payloads"},
+    {"name": "waf_encode", "description": "Encode payload for evasion"},
+    {"name": "waf_test_bypass", "description": "Test bypass against target"},
+    {"name": "waf_rate_limit", "description": "Check rate limiting"},
+    {"name": "honeypot_detect", "description": "Detect honeypots and decoys"},
+    {"name": "canary_scan", "description": "Scan for canary tokens"},
+    {"name": "tarpit_detect", "description": "Detect tarpit services"}
+  ],
+  "optional": true
+}

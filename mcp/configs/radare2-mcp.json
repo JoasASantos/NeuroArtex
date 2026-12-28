@@ -1,0 +1,22 @@
+{
+  "name": "radare2",
+  "description": "Radare2 reverse engineering framework - binary analysis, disassembly, decompilation",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.radare2.mcp_server"],
+  "tools": [
+    {"name": "r2_analyze", "description": "Analyze binary with radare2"},
+    {"name": "r2_disassemble", "description": "Disassemble function at address"},
+    {"name": "r2_decompile", "description": "Decompile function using r2ghidra"},
+    {"name": "r2_strings", "description": "List strings in binary"},
+    {"name": "r2_imports", "description": "List imported functions"},
+    {"name": "r2_exports", "description": "List exported symbols"},
+    {"name": "r2_xrefs", "description": "Find cross-references"},
+    {"name": "r2_rop", "description": "Search ROP gadgets"},
+    {"name": "r2_entropy", "description": "Calculate entropy of sections"},
+    {"name": "r2_vulns", "description": "Find potential vulnerabilities"},
+    {"name": "r2_command", "description": "Run arbitrary r2 command"}
+  ],
+  "env": {"R2_PATH": "/usr/bin/radare2"},
+  "optional": true
+}

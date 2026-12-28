@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "description": "NeuroArtex MCP Server Configurations for Pentest & RE Tools",
+  "configs": [
+    {"name": "radare2", "file": "radare2-mcp.json", "category": "reverse_engineering", "required_binary": "radare2"},
+    {"name": "frida", "file": "frida-mcp.json", "category": "dynamic_analysis", "required_binary": "frida"},
+    {"name": "nmap", "file": "nmap-mcp.json", "category": "network", "required_binary": "nmap"},
+    {"name": "burpsuite", "file": "burp-mcp.json", "category": "web", "required_binary": null},
+    {"name": "nuclei", "file": "nuclei-mcp.json", "category": "vulnerability_scanning", "required_binary": "nuclei"},
+    {"name": "sqlmap", "file": "sqlmap-mcp.json", "category": "exploitation", "required_binary": "sqlmap"},
+    {"name": "metasploit", "file": "metasploit-mcp.json", "category": "exploitation", "required_binary": "msfconsole"},
+    {"name": "ghidra", "file": "ghidra-mcp.json", "category": "reverse_engineering", "required_binary": "ghidra"},
+    {"name": "adb", "file": "adb-mcp.json", "category": "mobile", "required_binary": "adb"},
+    {"name": "playwright", "file": "playwright-mcp.json", "category": "web", "required_binary": null},
+    {"name": "waf-evasion", "file": "waf-evasion-mcp.json", "category": "evasion", "required_binary": null},
+    {"name": "bloodhound", "file": "bloodhound-mcp.json", "category": "active_directory", "required_binary": null},
+    {"name": "cobalt-strike", "file": "cobalt-strike-mcp.json", "category": "c2", "required_binary": null}
+  ],
+  "categories": {
+    "reverse_engineering": "Binary analysis and reverse engineering tools",
+    "dynamic_analysis": "Runtime instrumentation and hooking",
+    "network": "Network scanning and enumeration",
+    "web": "Web application testing",
+    "vulnerability_scanning": "Automated vulnerability detection",
+    "exploitation": "Exploitation frameworks",
+    "mobile": "Mobile device and app testing",
+    "evasion": "WAF bypass and evasion",
+    "active_directory": "Active Directory attack tools",
+    "c2": "Command and Control frameworks"
+  }
+}

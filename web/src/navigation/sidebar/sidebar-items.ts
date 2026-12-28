@@ -26,11 +26,13 @@ import {
   Server,
   Settings2,
   ShieldAlert,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Swords,
   Target,
   Terminal,
+  ThumbsUp,
   Users,
   Wrench,
   Zap,
@@ -139,6 +141,16 @@ export const sidebarItems: NavGroup[] = [
   },
   {
     id: 7,
+    label: t("Planning & Validation"),
+    items: [
+      { id: "kill-chain", title: t("Kill Chain"), url: "/planner", icon: Target },
+      { id: "gates", title: t("Validation Gates"), url: "/gates", icon: ShieldCheck },
+      { id: "voting", title: t("Voting"), url: "/voting", icon: ThumbsUp, badge: "new" },
+      { id: "engagement-settings", title: t("Engagement Settings"), url: "/settings/engagement", icon: Settings2 },
+    ],
+  },
+  {
+    id: 8,
     label: t("Workers"),
     items: [
       { id: "worker-pool", title: t("Worker Pool"), url: "/workers/pool", icon: Server },
@@ -149,12 +161,12 @@ export const sidebarItems: NavGroup[] = [
     ],
   },
   {
-    id: 8,
+    id: 9,
     label: t("Tools & Automation"),
     items: [{ id: "browser-pentest", title: t("Browser Pentest"), url: "/tools/browser", icon: Monitor }],
   },
   {
-    id: 9,
+    id: 10,
     label: t("Guardrails"),
     items: [
       { id: "intercept", title: t("Interception Rules"), url: "/system/intercept", icon: ShieldAlert },
@@ -163,7 +175,7 @@ export const sidebarItems: NavGroup[] = [
     ],
   },
   {
-    id: 10,
+    id: 11,
     label: t("Administration"),
     items: [
       { id: "notify", title: t("Notifications"), url: "/system/notify", icon: BellRing },

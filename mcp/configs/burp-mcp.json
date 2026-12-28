@@ -1,0 +1,17 @@
+{
+  "name": "burpsuite",
+  "description": "Burp Suite integration - proxy, scanner, repeater, intruder",
+  "transport": "http",
+  "url": "http://localhost:1337/api",
+  "tools": [
+    {"name": "burp_scan", "description": "Active scan target"},
+    {"name": "burp_crawl", "description": "Crawl web application"},
+    {"name": "burp_sitemap", "description": "Get sitemap from proxy history"},
+    {"name": "burp_issues", "description": "List discovered issues"},
+    {"name": "burp_repeat", "description": "Repeat request with modifications"},
+    {"name": "burp_intruder", "description": "Run intruder attack"},
+    {"name": "burp_proxy_history", "description": "Get proxy history"}
+  ],
+  "optional": true,
+  "requires": "Burp Suite Professional with REST API enabled"
+}
