@@ -68,7 +68,7 @@ var allToolNames = []string{
 	"edr_check", "oob_listener",
 	"adversary_profile", "ics_skill", "lolbin_lookup",
 	"credential_correlate",
-	"c2_ops", "tool_install",
+	"c2_ops", "tool_install", "skill_loader",
 }
 
 // ExtraTools returns CoreTool instances to pass to agent.NewWorker's extra parameter.
@@ -89,9 +89,10 @@ func (tb *ToolsBridge) ExtraTools() []actool.CoreTool {
 		{"ics_skill", tb.icsSkillTool, nil},
 		{"lolbin_lookup", tb.lolbinLookupTool, tb.offensive},
 		{"credential_correlate", tb.credentialCorrelateTool, tb.offensive},
+		{"skill_loader", tb.skillLoaderTool, nil},
 	}
 	for _, e := range entries {
-		if tb.isEnabled(e.name) && (e.need != nil || e.name == "adversary_profile" || e.name == "ics_skill") {
+		if tb.isEnabled(e.name) && (e.need != nil || e.name == "adversary_profile" || e.name == "ics_skill" || e.name == "skill_loader") {
 			tools = append(tools, e.fn())
 		}
 	}
@@ -505,6 +506,80 @@ func (tb *ToolsBridge) credentialCorrelateTool() actool.CoreTool {
 			}
 		},
 	})
+}
+
+func (tb *ToolsBridge) skillLoaderTool() actool.CoreTool {
+	return actool.Build(actool.Spec{
+		Name:        "neuroartex_skill",
+		Description: "Load any NeuroArtex skill by category and name. Skills contain real commands, TTPs, and step-by-step procedures. Categories: ad-*, api-*, cloud-*, container-*, defense-evasion, exfiltration, multi-pivot, adversary-emulation, ics-ot, decoy-honeypot-detection, opsec, c2-operations, phishing, and 50+ more. Use list:true to see all.",
+		Schema: map[string]any{
+			"type": "object",
+			"properties": map[string]any{
+				"category": map[string]any{"type": "string", "description": "Skill category directory (e.g. defense-evasion, cloud-assessment, multi-pivot)"},
+				"name":     map[string]any{"type": "string", "description": "Skill file name without .md extension"},
+				"list":     map[string]any{"type": "boolean", "description": "List all skill categories and their contents"},
+			},
+		},
+		ReadOnly:   func(_ json.RawMessage) bool { return true },
+		Concurrent: func(_ json.RawMessage) bool { return true },
+		Run: func(_ context.Context, input json.RawMessage, _ *actool.ToolContext) (actool.Result, error) {
+			var args struct {
+				Category string `json:"category"`
+				Name     string `json:"name"`
+				List     bool   `json:"list"`
+			}
+			if err := json.Unmarshal(input, &args); err != nil {
+				return actool.Errorf("invalid input"), nil
+			}
+			if args.List || (args.Category == "" && args.Name == "") {
+				return tb.listAllSkills()
+			}
+			if args.Category != "" && args.Name == "" {
+				dir := filepath.Join(tb.skillsDir, args.Category)
+				return listSkillDir(dir, args.Category)
+			}
+			if args.Category != "" {
+				return loadSkillFile(filepath.Join(tb.skillsDir, args.Category), args.Name)
+			}
+			// Search across all categories
+			entries, _ := os.ReadDir(tb.skillsDir)
+			for _, e := range entries {
+				if !e.IsDir() {
+					continue
+				}
+				path := filepath.Join(tb.skillsDir, e.Name(), args.Name+".md")
+				if data, err := os.ReadFile(path); err == nil {
+					return actool.Text(string(data)), nil
+				}
+			}
+			return actool.Errorf("skill not found: " + args.Name + " — use list:true"), nil
+		},
+	})
+}
+
+func (tb *ToolsBridge) listAllSkills() (actool.Result, error) {
+	entries, err := os.ReadDir(tb.skillsDir)
+	if err != nil {
+		return actool.Text("no skills directory found"), nil
+	}
+	cats := make(map[string][]string)
+	for _, e := range entries {
+		if !e.IsDir() {
+			continue
+		}
+		files, _ := os.ReadDir(filepath.Join(tb.skillsDir, e.Name()))
+		var names []string
+		for _, f := range files {
+			if strings.HasSuffix(f.Name(), ".md") {
+				names = append(names, strings.TrimSuffix(f.Name(), ".md"))
+			}
+		}
+		if len(names) > 0 {
+			cats[e.Name()] = names
+		}
+	}
+	b, _ := json.MarshalIndent(map[string]any{"categories": cats, "total_categories": len(cats)}, "", "  ")
+	return actool.Text(string(b)), nil
 }
 
 // helpers
