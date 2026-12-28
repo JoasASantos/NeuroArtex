@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/egress"
+	"github.com/BaaRai/NeuroArtex/sandbox"
 	_ "modernc.org/sqlite"
 )
 

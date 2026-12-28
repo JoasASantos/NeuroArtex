@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/notify"
-	"github.com/Autumn-27/artex/traffic"
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/BaaRai/NeuroArtex/agent"
+	"github.com/BaaRai/NeuroArtex/egress"
+	"github.com/BaaRai/NeuroArtex/notify"
+	"github.com/BaaRai/NeuroArtex/traffic"
+	"github.com/BaaRai/NeuroArtex/traffic/rewrite"
 	actool "github.com/Autumn-27/norma/tool"
 )
 

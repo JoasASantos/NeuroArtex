@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/BaaRai/NeuroArtex/traffic/rewrite"
 )
 
 func TestHARRoundTripPlainBase64BinaryEmptyAndLargeBlob(t *testing.T) {

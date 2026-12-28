@@ -19,8 +19,8 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/server/perm"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/server/perm"
 )
 
 // principalFixture is a server with two users, ARTEX and alice, on the

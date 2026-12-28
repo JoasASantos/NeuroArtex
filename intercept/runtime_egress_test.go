@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/sandbox"
 )
 
 func TestRuntimeEgressDoesNotInterpretScriptData(t *testing.T) {

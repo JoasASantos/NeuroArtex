@@ -20,11 +20,11 @@ import (
 
 	"github.com/Autumn-27/norma/llm"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/llmrec"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/BaaRai/NeuroArtex/agent"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/intercept"
+	"github.com/BaaRai/NeuroArtex/llmrec"
+	"github.com/BaaRai/NeuroArtex/traffic"
 )
 
 // What the engine does with a host that banned this client (traffic/target_ban.go):

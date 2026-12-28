@@ -12,9 +12,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/cvss"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/knowledge"
+	"github.com/BaaRai/NeuroArtex/cvss"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/knowledge"
 	"golang.org/x/text/unicode/norm"
 )
 

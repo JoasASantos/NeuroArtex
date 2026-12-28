@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/cvss"
+	"github.com/BaaRai/NeuroArtex/cvss"
 )
 
 // MaxDerivedFindingNameRunes bounds a finding name auto-derived from summary or

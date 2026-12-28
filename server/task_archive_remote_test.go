@@ -16,9 +16,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Autumn-27/artex/archivestore"
-	pgdb "github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/BaaRai/NeuroArtex/archivestore"
+	pgdb "github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/sandbox"
 )
 
 func TestRemoteArchiveLifecycle(t *testing.T) {

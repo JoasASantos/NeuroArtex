@@ -65,8 +65,8 @@ function AppSidebarInner(props: React.ComponentProps<typeof Sidebar>) {
               <Link prefetch={false} href="/function/tasks">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <picture className="contents">
-                  <source srcSet="/logo.webp" type="image/webp" />
-                  <img src="/logo.png" alt="ARTEX" width={40} height={40} className="shrink-0" />
+                  <source srcSet="/neuroartex-logo.svg" type="image/svg+xml" />
+                  <img src="/neuroartex-logo.svg" alt="NeuroArtex" width={40} height={40} className="shrink-0" />
                 </picture>
                 <span className="font-semibold text-base">{APP_CONFIG.name}</span>
               </Link>

@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/jepa"
+	"github.com/BaaRai/NeuroArtex/agent"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/intercept"
+	"github.com/BaaRai/NeuroArtex/jepa"
 )
 
 // The claim of the intent that promises most (db.PuctOrder), in place of the plain order

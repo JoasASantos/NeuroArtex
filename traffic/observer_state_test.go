@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/oob"
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/BaaRai/NeuroArtex/oob"
+	"github.com/BaaRai/NeuroArtex/traffic/rewrite"
 )
 
 // parseLog notes the rows of each body query of the planner states. Before the query

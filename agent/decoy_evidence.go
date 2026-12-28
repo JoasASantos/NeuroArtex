@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/BaaRai/NeuroArtex/db"
 )
 
 // DecoyTrafficReader is implemented by a FindingRecorder that can tell which

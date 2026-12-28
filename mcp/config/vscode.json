@@ -1,0 +1,7 @@
+{
+  "neuroartex": {
+    "command": "neuroartex-mcp-server",
+    "args": [],
+    "disabled": false
+  }
+}

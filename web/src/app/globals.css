@@ -7,6 +7,9 @@
 @import "../styles/presets/neon.css";
 @import "../styles/presets/soft-pop.css";
 @import "../styles/presets/tangerine.css";
+@import "../styles/presets/neuroartex.css";
+@import "../styles/presets/cyber-dark.css";
+@import "../styles/presets/redteam.css";
 
 @custom-variant dark (&:is(.dark *));
 

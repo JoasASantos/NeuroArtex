@@ -15,8 +15,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/android"
-	"github.com/Autumn-27/artex/db"
+	"github.com/BaaRai/NeuroArtex/android"
+	"github.com/BaaRai/NeuroArtex/db"
 	acperm "github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
 )

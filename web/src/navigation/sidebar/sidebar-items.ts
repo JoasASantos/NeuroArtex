@@ -6,23 +6,32 @@ import {
   Brain,
   Bug,
   ClipboardList,
+  Crosshair,
+  Cpu,
   FolderOpen,
   FolderSync,
   Globe,
+  HardDrive,
   LayoutDashboard,
   type LucideIcon,
   MessageSquare,
   Network,
   Plug,
   Radio,
+  Rocket,
   ScrollText,
   Send,
+  Server,
   Settings2,
   ShieldAlert,
+  Smartphone,
   Sparkles,
+  Swords,
   Target,
   Terminal,
+  Users,
   Wrench,
+  Zap,
 } from "lucide-react";
 
 import { t } from "@/i18n";
@@ -97,6 +106,26 @@ export const sidebarItems: NavGroup[] = [
   },
   {
     id: 4,
+    label: t("Red Team Ops"),
+    items: [
+      { id: "c2-hub", title: t("C2 Hub"), url: "/redteam/c2", icon: Crosshair },
+      { id: "c2-sessions", title: t("C2 Sessions"), url: "/redteam/c2/sessions", icon: Zap },
+      { id: "arsenal", title: t("Arsenal Kit"), url: "/redteam/arsenal", icon: Swords },
+      { id: "attack-chains", title: t("Attack Chains"), url: "/redteam/chains", icon: Rocket },
+    ],
+  },
+  {
+    id: 5,
+    label: t("Mobile Pentest"),
+    items: [
+      { id: "mobsf", title: t("MobSF"), url: "/mobile/mobsf", icon: Smartphone },
+      { id: "emulators", title: t("Emulators"), url: "/mobile/emulators", icon: HardDrive },
+      { id: "frida", title: t("Frida Hooks"), url: "/mobile/frida", icon: Bug },
+      { id: "binary-analysis", title: t("Binary Analysis"), url: "/mobile/binary", icon: Cpu },
+    ],
+  },
+  {
+    id: 6,
     label: t("AI & Tools"),
     items: [
       { id: "llm", title: t("LLM"), url: "/system/llm", icon: Brain },
@@ -107,7 +136,17 @@ export const sidebarItems: NavGroup[] = [
     ],
   },
   {
-    id: 5,
+    id: 7,
+    label: t("Workers"),
+    items: [
+      { id: "worker-pool", title: t("Worker Pool"), url: "/workers/pool", icon: Server },
+      { id: "worker-models", title: t("Model Config"), url: "/workers/models", icon: Brain },
+      { id: "worker-queue", title: t("Job Queue"), url: "/workers/queue", icon: Activity },
+      { id: "subscriptions", title: t("Subscriptions"), url: "/workers/subscriptions", icon: Users },
+    ],
+  },
+  {
+    id: 8,
     label: t("Guardrails"),
     items: [
       { id: "intercept", title: t("Interception Rules"), url: "/system/intercept", icon: ShieldAlert },
@@ -116,7 +155,7 @@ export const sidebarItems: NavGroup[] = [
     ],
   },
   {
-    id: 6,
+    id: 9,
     label: t("Administration"),
     items: [
       { id: "notify", title: t("Notifications"), url: "/system/notify", icon: BellRing },

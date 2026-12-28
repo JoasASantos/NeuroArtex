@@ -10,10 +10,10 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"github.com/Autumn-27/artex/internal/clihelp"
+	"github.com/BaaRai/NeuroArtex/internal/clihelp"
 	"os"
 
-	"github.com/Autumn-27/artex/android"
+	"github.com/BaaRai/NeuroArtex/android"
 )
 
 func main() {

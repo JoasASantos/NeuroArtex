@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/BaaRai/NeuroArtex/sandbox"
 )
 
 // With runMainEnv set, the test binary is the egress proxy.

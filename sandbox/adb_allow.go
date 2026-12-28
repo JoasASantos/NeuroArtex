@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Autumn-27/artex/internal/managementnet"
+	"github.com/BaaRai/NeuroArtex/internal/managementnet"
 )
 
 // EnvADBAllowEndpoints is the task egress proxy's list of exact ip:port ADB

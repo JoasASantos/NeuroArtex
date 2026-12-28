@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/landlock"
+	"github.com/BaaRai/NeuroArtex/landlock"
 )
 
 // Backend is the container lifecycle backend used by RunnerServer (DockerBackend in production,

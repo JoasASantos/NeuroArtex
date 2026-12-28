@@ -16,9 +16,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/internal/proxyguard"
-	"github.com/Autumn-27/artex/traffic/hookvm"
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/BaaRai/NeuroArtex/internal/proxyguard"
+	"github.com/BaaRai/NeuroArtex/traffic/hookvm"
+	"github.com/BaaRai/NeuroArtex/traffic/rewrite"
 )
 
 // Opt-in kill switch for constrained Go tampering hooks (P4.2).

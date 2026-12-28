@@ -18,7 +18,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Autumn-27/artex/internal/proxyguard"
+	"github.com/BaaRai/NeuroArtex/internal/proxyguard"
 )
 
 // clientIdleTimeout closes a keep-alive client connection of the HTTP proxy

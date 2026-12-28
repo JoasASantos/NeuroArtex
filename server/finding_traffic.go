@@ -17,12 +17,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/evidence"
-	"github.com/Autumn-27/artex/oob"
-	"github.com/Autumn-27/artex/server/perm"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/BaaRai/NeuroArtex/agent"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/evidence"
+	"github.com/BaaRai/NeuroArtex/oob"
+	"github.com/BaaRai/NeuroArtex/server/perm"
+	"github.com/BaaRai/NeuroArtex/traffic"
 	actool "github.com/Autumn-27/norma/tool"
 )
 

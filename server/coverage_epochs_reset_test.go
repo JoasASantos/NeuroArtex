@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/Autumn-27/artex/agent"
+	"github.com/BaaRai/NeuroArtex/agent"
 )
 
 func TestResetSettledRunClearsCachedPlannerFrontierGate(t *testing.T) {

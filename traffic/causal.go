@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/jepa"
+	"github.com/BaaRai/NeuroArtex/jepa"
 	"golang.org/x/net/html"
 	"golang.org/x/net/publicsuffix"
 )

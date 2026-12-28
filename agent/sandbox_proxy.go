@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/BaaRai/NeuroArtex/intercept"
 )
 
 type sandboxProxyEntry struct {

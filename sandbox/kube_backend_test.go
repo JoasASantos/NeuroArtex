@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/landlock"
+	"github.com/BaaRai/NeuroArtex/landlock"
 )
 
 func TestNewKubernetesBackendValidation(t *testing.T) {

@@ -17,11 +17,11 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"github.com/Autumn-27/artex/internal/clihelp"
+	"github.com/BaaRai/NeuroArtex/internal/clihelp"
 	"io"
 	"os"
 
-	"github.com/Autumn-27/artex/evidence/exportverify"
+	"github.com/BaaRai/NeuroArtex/evidence/exportverify"
 )
 
 func main() {

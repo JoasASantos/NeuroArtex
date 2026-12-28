@@ -5,11 +5,11 @@ import packageJson from "../../package.json";
 const currentYear = new Date().getFullYear();
 
 export const APP_CONFIG = {
-  name: "ARTEX",
+  name: "NeuroArtex",
   version: packageJson.version,
-  copyright: `© ${currentYear}, ARTEX.`,
+  copyright: `© ${currentYear}, NeuroArtex.`,
   meta: {
-    title: t("ARTEX — Autonomous Penetration Testing Console"),
-    description: t("Console for the LLM-driven autonomous penetration testing system"),
+    title: t("NeuroArtex — Autonomous Red Team & Penetration Testing Console"),
+    description: t("Next-gen autonomous red team platform with C2 integration, mobile pentest, worker orchestration, and multi-agent AI"),
   },
 };
