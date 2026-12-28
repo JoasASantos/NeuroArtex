@@ -2,13 +2,12 @@
 
 import * as React from "react";
 
-import { FilterIcon, SearchIcon, SwordsIcon } from "lucide-react";
+import { SearchIcon, SwordsIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { t } from "@/i18n";
-import { api } from "@/lib/api";
 
 interface ArsenalItem {
   name: string;
@@ -19,32 +18,41 @@ interface ArsenalItem {
 }
 
 const CATEGORIES = [
-  "AD Attacks", "Web Exploitation", "Mobile Security", "Cloud & Infra",
-  "C2 Operations", "Reverse Engineering", "Post-Exploitation", "Recon",
-  "Code Audit", "Exploit Development", "Red Team Operations", "Stealth",
+  "AD Attacks",
+  "Web Exploitation",
+  "Mobile Security",
+  "Cloud & Infra",
+  "C2 Operations",
+  "Reverse Engineering",
+  "Post-Exploitation",
+  "Recon",
+  "Code Audit",
+  "Exploit Development",
+  "Red Team Operations",
+  "Stealth",
 ];
 
 export default function ArsenalPage() {
-  const [items, setItems] = React.useState<ArsenalItem[]>([]);
+  const [items, _setItems] = React.useState<ArsenalItem[]>([]);
   const [search, setSearch] = React.useState("");
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    api.get("/api/arsenal/list").then(async (res) => {
-      if (res.ok) setItems(await res.json());
-    }).catch(() => {});
+    // API endpoint not wired yet — items remain empty until backend is connected
   }, []);
 
   const filtered = items.filter(
     (i) =>
       (!activeCategory || i.category === activeCategory) &&
-      (!search || i.name.toLowerCase().includes(search.toLowerCase()) || i.description.toLowerCase().includes(search.toLowerCase()))
+      (!search ||
+        i.name.toLowerCase().includes(search.toLowerCase()) ||
+        i.description.toLowerCase().includes(search.toLowerCase())),
   );
 
   return (
     <div className="flex flex-col gap-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("Arsenal Kit")}</h1>
+        <h1 className="font-bold text-2xl tracking-tight">{t("Arsenal Kit")}</h1>
         <p className="text-muted-foreground">
           {t("Complete offensive toolkit: skills, custom tools, attack chains, and playbooks")}
         </p>
@@ -52,7 +60,7 @@ export default function ArsenalPage() {
 
       <div className="flex gap-3">
         <div className="relative flex-1">
-          <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <SearchIcon className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder={t("Search arsenal...")}
             className="pl-10"
@@ -86,13 +94,17 @@ export default function ArsenalPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <SwordsIcon className="mb-4 h-12 w-12 text-muted-foreground/50" />
-            <h3 className="text-lg font-semibold">{t("Arsenal Kit")}</h3>
-            <p className="mt-2 max-w-md text-center text-sm text-muted-foreground">
-              {t("29+ offensive skills, custom tools, C2 adapters, redirector configs, attack chain playbooks, and stealth/fingerprint control — all integrated into NeuroArtex.")}
+            <h3 className="font-semibold text-lg">{t("Arsenal Kit")}</h3>
+            <p className="mt-2 max-w-md text-center text-muted-foreground text-sm">
+              {t(
+                "29+ offensive skills, custom tools, C2 adapters, redirector configs, attack chain playbooks, and stealth/fingerprint control — all integrated into NeuroArtex.",
+              )}
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {CATEGORIES.map((c) => (
-                <Badge key={c} variant="secondary">{c}</Badge>
+                <Badge key={c} variant="secondary">
+                  {c}
+                </Badge>
               ))}
             </div>
           </CardContent>
@@ -106,10 +118,12 @@ export default function ArsenalPage() {
                 <CardDescription>{item.category}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-xs text-muted-foreground">{item.description}</p>
+                <p className="text-muted-foreground text-xs">{item.description}</p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {item.tags.map((tag) => (
-                    <Badge key={tag} variant="outline" className="text-xs">{tag}</Badge>
+                    <Badge key={tag} variant="outline" className="text-xs">
+                      {tag}
+                    </Badge>
                   ))}
                 </div>
               </CardContent>

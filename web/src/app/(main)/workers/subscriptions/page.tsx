@@ -2,39 +2,66 @@
 
 import * as React from "react";
 
-import { CheckIcon, KeyIcon, PlusIcon, UsersIcon } from "lucide-react";
+import { CheckIcon, KeyIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { t } from "@/i18n";
 
 const PROVIDERS = [
-  { id: "claude-code", name: "Claude Code", desc: "Anthropic Claude Code CLI — integrated MCP server for direct NeuroArtex control", icon: "🧠", connected: false },
-  { id: "opencode", name: "OpenCode", desc: "Open-source AI coding agent with MCP support", icon: "💻", connected: false },
-  { id: "codex", name: "OpenAI Codex CLI", desc: "OpenAI Codex terminal agent with tool use", icon: "🤖", connected: false },
+  {
+    id: "claude-code",
+    name: "Claude Code",
+    desc: "Anthropic Claude Code CLI — integrated MCP server for direct NeuroArtex control",
+    icon: "🧠",
+    connected: false,
+  },
+  {
+    id: "opencode",
+    name: "OpenCode",
+    desc: "Open-source AI coding agent with MCP support",
+    icon: "💻",
+    connected: false,
+  },
+  {
+    id: "codex",
+    name: "OpenAI Codex CLI",
+    desc: "OpenAI Codex terminal agent with tool use",
+    icon: "🤖",
+    connected: false,
+  },
   { id: "gemini-cli", name: "Gemini CLI", desc: "Google Gemini command-line agent", icon: "✨", connected: false },
   { id: "aider", name: "Aider", desc: "AI pair programmer in the terminal", icon: "🔧", connected: false },
-  { id: "continue", name: "Continue.dev", desc: "Open-source AI code assistant for VS Code / JetBrains", icon: "▶️", connected: false },
+  {
+    id: "continue",
+    name: "Continue.dev",
+    desc: "Open-source AI code assistant for VS Code / JetBrains",
+    icon: "▶️",
+    connected: false,
+  },
   { id: "cursor", name: "Cursor", desc: "AI-first code editor with integrated agents", icon: "📝", connected: false },
   { id: "windsurf", name: "Windsurf", desc: "Codeium's AI IDE with Cascade agent", icon: "🏄", connected: false },
 ];
 
 export default function SubscriptionsPage() {
-  const [providers, setProviders] = React.useState(PROVIDERS);
+  const [providers, _setProviders] = React.useState(PROVIDERS);
 
   return (
     <div className="flex flex-col gap-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("Agent Subscriptions")}</h1>
-        <p className="text-muted-foreground">{t("Connect NeuroArtex to external AI agents via MCP and API integrations")}</p>
+        <h1 className="font-bold text-2xl tracking-tight">{t("Agent Subscriptions")}</h1>
+        <p className="text-muted-foreground">
+          {t("Connect NeuroArtex to external AI agents via MCP and API integrations")}
+        </p>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>{t("MCP Server Configuration")}</CardTitle>
-          <CardDescription>{t("NeuroArtex exposes an MCP server that any compatible agent can connect to")}</CardDescription>
+          <CardDescription>
+            {t("NeuroArtex exposes an MCP server that any compatible agent can connect to")}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="rounded-lg border bg-muted/50 p-4 font-mono text-sm">
@@ -61,14 +88,16 @@ export default function SubscriptionsPage() {
                   {p.name}
                 </CardTitle>
                 {p.connected ? (
-                  <Badge><CheckIcon className="mr-1 h-3 w-3" /> {t("Connected")}</Badge>
+                  <Badge>
+                    <CheckIcon className="mr-1 h-3 w-3" /> {t("Connected")}
+                  </Badge>
                 ) : (
                   <Badge variant="outline">{t("Available")}</Badge>
                 )}
               </div>
             </CardHeader>
             <CardContent>
-              <p className="mb-3 text-xs text-muted-foreground">{p.desc}</p>
+              <p className="mb-3 text-muted-foreground text-xs">{p.desc}</p>
               <Button variant="outline" size="sm" className="w-full">
                 <KeyIcon className="mr-2 h-3 w-3" />
                 {p.connected ? t("Configure") : t("Connect")}

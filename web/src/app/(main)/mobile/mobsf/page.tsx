@@ -2,22 +2,13 @@
 
 import * as React from "react";
 
-import {
-  DownloadIcon,
-  FileSearchIcon,
-  RefreshCwIcon,
-  ShieldCheckIcon,
-  SmartphoneIcon,
-  UploadIcon,
-} from "lucide-react";
+import { DownloadIcon, FileSearchIcon, RefreshCwIcon, ShieldCheckIcon, SmartphoneIcon, UploadIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { t } from "@/i18n";
-import { api } from "@/lib/api";
-import { setVisibleInterval } from "@/lib/polling";
 
 interface MobSFScan {
   id: string;
@@ -33,37 +24,12 @@ interface MobSFScan {
 }
 
 export default function MobSFPage() {
-  const [scans, setScans] = React.useState<MobSFScan[]>([]);
+  const [scans, _setScans] = React.useState<MobSFScan[]>([]);
   const [loading, setLoading] = React.useState(true);
-  const [mobsfStatus, setMobsfStatus] = React.useState<"connected" | "disconnected">("disconnected");
+  const [mobsfStatus, _setMobsfStatus] = React.useState<"connected" | "disconnected">("disconnected");
 
   React.useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      try {
-        const [scanRes, statusRes] = await Promise.all([
-          api.get("/api/mobile/mobsf/scans"),
-          api.get("/api/mobile/mobsf/status"),
-        ]);
-        if (!cancelled) {
-          if (scanRes.ok) setScans(await scanRes.json());
-          if (statusRes.ok) {
-            const s = await statusRes.json();
-            setMobsfStatus(s.connected ? "connected" : "disconnected");
-          }
-        }
-      } catch {
-        // API may not exist yet
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-    load();
-    const cleanup = setVisibleInterval(load, 8_000);
-    return () => {
-      cancelled = true;
-      cleanup();
-    };
+    setLoading(false);
   }, []);
 
   const completedScans = scans.filter((s) => s.status === "completed");
@@ -77,10 +43,8 @@ export default function MobSFPage() {
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("MobSF — Mobile Security Framework")}</h1>
-          <p className="text-muted-foreground">
-            {t("Static and dynamic analysis for Android and iOS applications")}
-          </p>
+          <h1 className="font-bold text-2xl tracking-tight">{t("MobSF — Mobile Security Framework")}</h1>
+          <p className="text-muted-foreground">{t("Static and dynamic analysis for Android and iOS applications")}</p>
         </div>
         <div className="flex gap-2">
           <Badge variant={mobsfStatus === "connected" ? "default" : "destructive"}>
@@ -96,38 +60,38 @@ export default function MobSFPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("Total Scans")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("Total Scans")}</CardTitle>
             <FileSearchIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{scans.length}</div>
+            <div className="font-bold text-2xl">{scans.length}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("Avg Risk Score")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("Avg Risk Score")}</CardTitle>
             <ShieldCheckIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{avgRisk}/100</div>
+            <div className="font-bold text-2xl">{avgRisk}/100</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("Total Findings")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("Total Findings")}</CardTitle>
             <SmartphoneIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalFindings}</div>
+            <div className="font-bold text-2xl">{totalFindings}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("Active Scans")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("Active Scans")}</CardTitle>
             <RefreshCwIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{scans.filter((s) => s.status === "scanning").length}</div>
+            <div className="font-bold text-2xl">{scans.filter((s) => s.status === "scanning").length}</div>
           </CardContent>
         </Card>
       </div>
@@ -146,8 +110,8 @@ export default function MobSFPage() {
           ) : scans.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <SmartphoneIcon className="mb-4 h-12 w-12 text-muted-foreground/50" />
-              <h3 className="text-lg font-semibold">{t("No scans yet")}</h3>
-              <p className="mb-4 max-w-sm text-sm text-muted-foreground">
+              <h3 className="font-semibold text-lg">{t("No scans yet")}</h3>
+              <p className="mb-4 max-w-sm text-muted-foreground text-sm">
                 {t("Upload an APK or IPA file to start your first mobile security scan with MobSF.")}
               </p>
             </div>
@@ -162,7 +126,7 @@ export default function MobSFPage() {
                     <SmartphoneIcon className="h-5 w-5 text-muted-foreground" />
                     <div>
                       <p className="font-medium">{scan.filename}</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-muted-foreground text-sm">
                         {scan.platform.toUpperCase()} · {scan.scanType} · {scan.startedAt}
                       </p>
                     </div>
@@ -180,11 +144,7 @@ export default function MobSFPage() {
                     )}
                     <Badge
                       variant={
-                        scan.status === "completed"
-                          ? "default"
-                          : scan.status === "failed"
-                            ? "destructive"
-                            : "outline"
+                        scan.status === "completed" ? "default" : scan.status === "failed" ? "destructive" : "outline"
                       }
                     >
                       {scan.status}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { ArrowRightIcon, PlayIcon, RocketIcon, SearchIcon } from "lucide-react";
+import { ArrowRightIcon, PlayIcon, SearchIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -36,21 +36,29 @@ export default function AttackChainsPage() {
   const [search, setSearch] = React.useState("");
 
   const filtered = ATTACK_CHAINS.filter(
-    (c) => !search || c.name.toLowerCase().includes(search.toLowerCase()) || c.category.toLowerCase().includes(search.toLowerCase())
+    (c) =>
+      !search ||
+      c.name.toLowerCase().includes(search.toLowerCase()) ||
+      c.category.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("Attack Chains")}</h1>
+          <h1 className="font-bold text-2xl tracking-tight">{t("Attack Chains")}</h1>
           <p className="text-muted-foreground">{t("Pre-built multi-step attack chains for autonomous exploitation")}</p>
         </div>
       </div>
 
       <div className="relative">
-        <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input placeholder={t("Search chains...")} className="pl-10" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <SearchIcon className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          placeholder={t("Search chains...")}
+          className="pl-10"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
 
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -65,7 +73,7 @@ export default function AttackChainsPage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                <div className="flex items-center gap-1 text-muted-foreground text-xs">
                   {Array.from({ length: chain.steps }).map((_, i) => (
                     <React.Fragment key={i}>
                       <span className="rounded bg-primary/10 px-1.5 py-0.5">{i + 1}</span>

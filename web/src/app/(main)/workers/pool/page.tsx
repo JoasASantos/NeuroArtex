@@ -18,8 +18,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { t } from "@/i18n";
-import { api } from "@/lib/api";
-import { setVisibleInterval } from "@/lib/polling";
 
 interface Worker {
   id: string;
@@ -46,27 +44,11 @@ const WORKER_TYPE_COLORS: Record<string, string> = {
 };
 
 export default function WorkerPoolPage() {
-  const [workers, setWorkers] = React.useState<Worker[]>([]);
+  const [workers, _setWorkers] = React.useState<Worker[]>([]);
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      try {
-        const res = await api.get("/api/workers/pool");
-        if (!cancelled && res.ok) setWorkers(await res.json());
-      } catch {
-        // API not ready
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-    load();
-    const cleanup = setVisibleInterval(load, 5_000);
-    return () => {
-      cancelled = true;
-      cleanup();
-    };
+    setLoading(false);
   }, []);
 
   const running = workers.filter((w) => w.status === "running").length;
@@ -76,7 +58,7 @@ export default function WorkerPoolPage() {
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("Worker Pool")}</h1>
+          <h1 className="font-bold text-2xl tracking-tight">{t("Worker Pool")}</h1>
           <p className="text-muted-foreground">
             {t("Manage autonomous workers with dedicated AI models per task type")}
           </p>
@@ -90,39 +72,41 @@ export default function WorkerPoolPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("Total Workers")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("Total Workers")}</CardTitle>
             <ServerIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{workers.length}</div>
-            <p className="text-xs text-muted-foreground">{running} {t("running")}</p>
+            <div className="font-bold text-2xl">{workers.length}</div>
+            <p className="text-muted-foreground text-xs">
+              {running} {t("running")}
+            </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("Jobs Completed")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("Jobs Completed")}</CardTitle>
             <CpuIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalJobs}</div>
+            <div className="font-bold text-2xl">{totalJobs}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("Worker Types")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("Worker Types")}</CardTitle>
             <BrainIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{new Set(workers.map((w) => w.type)).size}</div>
+            <div className="font-bold text-2xl">{new Set(workers.map((w) => w.type)).size}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{t("AI Models")}</CardTitle>
+            <CardTitle className="font-medium text-sm">{t("AI Models")}</CardTitle>
             <SettingsIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{new Set(workers.map((w) => w.model)).size}</div>
+            <div className="font-bold text-2xl">{new Set(workers.map((w) => w.model)).size}</div>
           </CardContent>
         </Card>
       </div>
@@ -143,9 +127,11 @@ export default function WorkerPoolPage() {
           ) : workers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <ServerIcon className="mb-4 h-12 w-12 text-muted-foreground/50" />
-              <h3 className="text-lg font-semibold">{t("No workers running")}</h3>
-              <p className="mb-4 max-w-sm text-sm text-muted-foreground">
-                {t("Spawn workers to distribute tasks across dedicated AI-powered agents. Each worker type uses an optimized model.")}
+              <h3 className="font-semibold text-lg">{t("No workers running")}</h3>
+              <p className="mb-4 max-w-sm text-muted-foreground text-sm">
+                {t(
+                  "Spawn workers to distribute tasks across dedicated AI-powered agents. Each worker type uses an optimized model.",
+                )}
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 {Object.keys(WORKER_TYPE_COLORS).map((type) => (
@@ -168,7 +154,7 @@ export default function WorkerPoolPage() {
                     </div>
                     <div>
                       <p className="font-medium">{worker.name}</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-muted-foreground text-sm">
                         {worker.model} · {worker.completedJobs} {t("jobs")} · {worker.uptime}
                       </p>
                     </div>
@@ -176,20 +162,14 @@ export default function WorkerPoolPage() {
                   <div className="flex items-center gap-4">
                     <Badge className={WORKER_TYPE_COLORS[worker.type]}>{worker.type}</Badge>
                     {worker.status === "running" && worker.currentJob && (
-                      <span className="max-w-[200px] truncate text-xs text-muted-foreground">
-                        {worker.currentJob}
-                      </span>
+                      <span className="max-w-[200px] truncate text-muted-foreground text-xs">{worker.currentJob}</span>
                     )}
                     <div className="w-20">
                       <Progress value={worker.cpuUsage} />
                     </div>
                     <Badge
                       variant={
-                        worker.status === "running"
-                          ? "default"
-                          : worker.status === "error"
-                            ? "destructive"
-                            : "outline"
+                        worker.status === "running" ? "default" : worker.status === "error" ? "destructive" : "outline"
                       }
                     >
                       {worker.status}

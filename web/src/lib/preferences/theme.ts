@@ -30,11 +30,35 @@ export const THEME_PRESET_OPTIONS = [
     },
   },
   {
+    label: "Cyber Dark",
+    value: "cyber-dark",
+    primary: {
+      light: "#00d4aa",
+      dark: "#00ffcc",
+    },
+  },
+  {
     label: "Neon",
     value: "neon",
     primary: {
       light: "#00685f",
       dark: "#54eccd",
+    },
+  },
+  {
+    label: "NeuroArtex",
+    value: "neuroartex",
+    primary: {
+      light: "#6d28d9",
+      dark: "#a78bfa",
+    },
+  },
+  {
+    label: "Red Team",
+    value: "redteam",
+    primary: {
+      light: "#b91c1c",
+      dark: "#ef4444",
     },
   },
   {

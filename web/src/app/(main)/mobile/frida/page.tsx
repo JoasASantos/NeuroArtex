@@ -1,8 +1,6 @@
 "use client";
 
-import * as React from "react";
-
-import { BugIcon, CodeIcon, PlusIcon, RefreshCwIcon } from "lucide-react";
+import { CodeIcon, PlusIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,8 +9,16 @@ import { t } from "@/i18n";
 
 const HOOK_TEMPLATES = [
   { name: "SSL Pinning Bypass", target: "Android/iOS", desc: "Bypass certificate pinning for traffic interception" },
-  { name: "Root/Jailbreak Detection Bypass", target: "Android/iOS", desc: "Disable root and jailbreak detection checks" },
-  { name: "Crypto Key Extraction", target: "Android/iOS", desc: "Hook encryption functions to extract keys at runtime" },
+  {
+    name: "Root/Jailbreak Detection Bypass",
+    target: "Android/iOS",
+    desc: "Disable root and jailbreak detection checks",
+  },
+  {
+    name: "Crypto Key Extraction",
+    target: "Android/iOS",
+    desc: "Hook encryption functions to extract keys at runtime",
+  },
   { name: "API Call Logger", target: "Android/iOS", desc: "Log all network API calls with request/response bodies" },
   { name: "SharedPrefs/Keychain Dump", target: "Android/iOS", desc: "Extract stored credentials and tokens" },
   { name: "Debug Mode Enabler", target: "Android", desc: "Enable debug features in production apps" },
@@ -25,7 +31,7 @@ export default function FridaPage() {
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("Frida Instrumentation")}</h1>
+          <h1 className="font-bold text-2xl tracking-tight">{t("Frida Instrumentation")}</h1>
           <p className="text-muted-foreground">{t("Dynamic instrumentation for Android and iOS applications")}</p>
         </div>
         <Button>
@@ -42,17 +48,22 @@ export default function FridaPage() {
         <CardContent>
           <div className="grid gap-3 md:grid-cols-2">
             {HOOK_TEMPLATES.map((hook) => (
-              <div key={hook.name} className="flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-accent/50">
+              <div
+                key={hook.name}
+                className="flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-accent/50"
+              >
                 <div className="flex items-center gap-3">
                   <CodeIcon className="h-5 w-5 text-primary" />
                   <div>
                     <p className="font-medium text-sm">{hook.name}</p>
-                    <p className="text-xs text-muted-foreground">{hook.desc}</p>
+                    <p className="text-muted-foreground text-xs">{hook.desc}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="outline">{hook.target}</Badge>
-                  <Button variant="ghost" size="sm">{t("Deploy")}</Button>
+                  <Button variant="ghost" size="sm">
+                    {t("Deploy")}
+                  </Button>
                 </div>
               </div>
             ))}
