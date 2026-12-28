@@ -50,6 +50,17 @@ NeuroArtex is a next-generation autonomous penetration testing and red team plat
 | **Themes** | 4 | — | 7 (+ NeuroArtex, Cyber Dark, Red Team) |
 | **Budget Management** | — | — | Per-engagement spending limits, pause/fallback on exhaustion, model pricing |
 | **PDF Reports** | — | — | Typst-based per-target reports, TCM Security template, bilingual (EN/PT-BR) |
+| **Payload Factory** | — | — | Polymorphic generation, multi-layer encoding (SGN/XOR/AES/RC4), 8 output formats |
+| **AD Attack Paths** | — | — | BloodHound integration, Dijkstra shortest-path, 35+ techniques (ADCS ESC1-ESC13) |
+| **EDR Evasion Lab** | — | — | 6 EDR profiles, scoring matrix, direct/indirect syscalls, sleep obfuscation |
+| **API Fuzzing** | — | — | Schema-aware fuzzing, boundary values, type confusion, mass assignment |
+| **Credential Intel** | — | — | Cross-service correlation, smart spray (9 protocols), ADCS cert abuse |
+| **Traffic Manipulation** | — | — | Real-time intercept/modify, JWT replay, CSRF bypass, session fixation |
+| **Autonomous Pivoting** | — | — | Network discovery, high-value targeting, pivot path routing |
+| **LOLBins Engine** | — | — | Full LOLBins/LOLBas catalog, OS matching, MITRE mapping |
+| **Container/K8s** | — | — | Container escape, K8s RBAC, pod-to-node pivoting |
+| **Cloud Privesc** | — | — | AWS/Azure/GCP automated attack chains |
+| **OOB + Burp Suite** | — | — | Multi-protocol OOB server + Burp Suite MCP bridge |
 | **Setup** | Manual | Manual | Automated installer + Docker + auto-error correction |
 
 ---
@@ -119,6 +130,50 @@ Generate professional PDF pentest reports per target using Typst templates — c
 ### Budget Management
 Set spending limits per engagement — pause or fallback to cheaper models when budget is exhausted.
 <img src="docs/screenshots/16-budget-management.jpg" width="800" alt="Budget Management" />
+
+### AD Attack Path Engine
+Active Directory attack path analysis — BloodHound integration, Dijkstra shortest-path, 35+ techniques (Kerberoast, DCSync, ADCS ESC1-ESC13, Shadow Credentials, RBCD).
+<img src="docs/screenshots/27-ad-attack-path.jpg" width="800" alt="AD Attack Path Engine" />
+
+### Credential Intelligence
+Cross-service credential correlation, lockout-aware smart spraying (9 protocols), ADCS certificate abuse, context-aware wordlist generation.
+<img src="docs/screenshots/17-credential-intelligence.jpg" width="800" alt="Credential Intelligence" />
+
+### EDR Evasion Lab
+Test evasion techniques against 6 EDR platforms (CrowdStrike, SentinelOne, Defender, Elastic, Carbon Black, Cortex XDR) with technique scoring matrix.
+<img src="docs/screenshots/18-edr-evasion.jpg" width="800" alt="EDR Evasion Lab" />
+
+### Payload Factory
+Polymorphic payload generation with multi-layer encoding chains (SGN, XOR, AES, RC4) — PE, ELF, DLL, Shellcode, Macro, HTA, MSI, PS1 output formats.
+<img src="docs/screenshots/19-payload-factory.jpg" width="800" alt="Payload Factory" />
+
+### Smart API Fuzzer
+Schema-aware API fuzzing with boundary values, type confusion, and mass assignment detection — GraphQL and REST support.
+<img src="docs/screenshots/20-api-fuzzer.jpg" width="800" alt="Smart API Fuzzer" />
+
+### Traffic Manipulation
+Real-time request/response interception and modification — JWT token replay, CSRF bypass, session fixation, API version downgrade.
+<img src="docs/screenshots/21-traffic-manipulation.jpg" width="800" alt="Traffic Manipulation" />
+
+### Autonomous Pivoting
+Automatic network discovery, high-value target identification, and pivot path routing with subnet mapping.
+<img src="docs/screenshots/22-autonomous-pivoting.jpg" width="800" alt="Autonomous Pivoting" />
+
+### LOLBins / LOLBas Engine
+Living Off the Land binary catalog with auto-matching by OS and version — MITRE ATT&CK technique mapping.
+<img src="docs/screenshots/23-lolbins-engine.jpg" width="800" alt="LOLBins Engine" />
+
+### Container & Kubernetes Attack Surface
+Container escape vectors (CVEs, privileged mounts, cgroup abuse), K8s RBAC enumeration, pod-to-node pivoting.
+<img src="docs/screenshots/24-container-k8s.jpg" width="800" alt="Container & K8s" />
+
+### Cloud Privilege Escalation
+Automated attack chains for AWS, Azure, and GCP — S3→Lambda→IAM takeover, SSRF→IMDSv1→cred theft, Cognito misconfiguration.
+<img src="docs/screenshots/25-cloud-privesc.jpg" width="800" alt="Cloud Privilege Escalation" />
+
+### Out-of-Band Testing & Burp Suite MCP
+OOB callback server for blind injection detection (HTTP, DNS, LDAP, SMTP) with Burp Suite MCP integration.
+<img src="docs/screenshots/26-oob-burp.jpg" width="800" alt="OOB & Burp Suite" />
 
 ---
 
@@ -246,6 +301,80 @@ Distribute tasks across AI-powered workers with smart model routing:
 - **Honeypot detection**: 8 types (web, SSH, Telnet, RDP, SMB, DNS, SMTP, FTP)
 - **Canary token scanning**: 7 patterns (AWS keys, URLs, DNS, documents, emails, QR codes, executables)
 
+## Payload Factory
+
+Polymorphic payload generation with multi-layer encoding chains:
+
+- **8 output formats**: PE, ELF, DLL, Shellcode, Office Macro, HTA, MSI, PowerShell
+- **6 encoding chains**: SGN, XOR, AES, RC4, XOR Rolling, Custom
+- **Target OS**: Windows 10/11/Server 2022, Ubuntu 22.04, macOS Sonoma
+- **Architectures**: x64, x86, ARM64
+- **Polymorphic iterations**: configurable per payload (default 5)
+- **AV/EDR testing**: test generated payloads against detection engines
+
+## AD Attack Path Engine
+
+Active Directory attack path analysis with BloodHound integration:
+
+- **35+ attack techniques**: Kerberoast, AS-REP Roast, DCSync, Pass-the-Hash, Shadow Credentials, RBCD, ADCS ESC1-ESC13, GPO Abuse, ACL Abuse, PetitPotam
+- **Dijkstra shortest-path** computation with up to 5 paths per analysis
+- **BloodHound JSON/gzip import** parser (users, computers, groups, domains, OUs, GPOs, cert templates)
+- **Risk scoring** with findings and remediation recommendations
+- **Autonomous execution** via workers with C2 integration
+
+## EDR Evasion Lab
+
+Test and score evasion techniques against endpoint detection platforms:
+
+| EDR | Detection Level | Hook Mode |
+|-----|----------------|-----------|
+| CrowdStrike Falcon | EXTREME | Kernel + User |
+| SentinelOne Singularity | HIGH | Kernel + User |
+| Microsoft Defender | HIGH | Kernel + User |
+| Elastic Security | MEDIUM | User |
+| Carbon Black Response | HIGH | Kernel + User |
+| Cortex XDR | HIGH | Kernel + User |
+
+**Techniques scored**: Direct Syscalls, Indirect Syscalls, NTDLL Unhooking, Module Stomping, Sleep Encryption (Ekko/Foliage), Stack Spoofing, Thread Pool Abuse, Hardware Breakpoints
+
+## Credential Intelligence
+
+Cross-service credential analysis and smart spraying:
+
+- **9 credential types**: plaintext, NTLM hash, Kerberos TGT/TGS, certificate, OAuth, API key, SSH key, AWS key
+- **Smart spraying**: lockout-aware, 9 protocols (SMB, LDAP, Kerberos, RDP, WinRM, OWA, O365, SSH, FTP)
+- **Password analysis**: entropy calculation, pattern detection (keyboard walk, l33t, season+year)
+- **ADCS abuse**: ESC1-ESC13 attack identification with certipy commands
+- **Context-aware wordlist** generation from collected intelligence
+
+## Container & Kubernetes Exploitation
+
+- **Container escape vectors**: privileged mount, CVE-2024-21626, cgroup v1 release agent, host PID namespace, Docker socket mount
+- **K8s resource enumeration**: pods, services, secrets, configmaps, RBAC
+- **RBAC abuse**: overprivileged service accounts, cluster-admin bindings
+- **Pod-to-node pivoting**: service account token theft, etcd dumping
+
+## Cloud Privilege Escalation
+
+Automated attack chains for major cloud providers:
+
+| Provider | Chain Example | Severity |
+|----------|--------------|----------|
+| AWS | S3 public → Lambda code injection → IAM role assumption → Account takeover | Critical |
+| AWS | SSRF → IMDSv1 access → Temporary credential theft → Lateral movement | Critical |
+| AWS | Cognito misconfiguration → Unauthenticated identity pool → Assume role | High |
+| Azure | Managed Identity → Key Vault access → Subscription takeover | Critical |
+| GCP | Service account key leak → Org-level escalation | Critical |
+
+## Out-of-Band Testing
+
+Multi-protocol OOB callback server for blind injection detection:
+
+- **Protocols**: HTTP, DNS, LDAP, SMTP, FTP
+- **Use cases**: blind SQLi, SSRF verification, XXE exfiltration, Log4j (JNDI/LDAP)
+- **Burp Suite MCP bridge**: connect Burp Collaborator for professional OOB testing
+- **Payload templates**: auto-generated per protocol and injection type
+
 ## MCP Server Integration
 
 Connect NeuroArtex to any MCP-compatible AI agent:
@@ -350,6 +479,18 @@ NeuroArtex/
 ├── voting/                     # Multi-agent consensus
 ├── planner/                    # Kill chain planner
 ├── deep/                       # Deep execution engine
+├── payload/                    # Polymorphic payload factory
+├── evasion/                    # EDR evasion scoring engine
+├── adpath/                     # AD attack path engine (BloodHound)
+├── credint/                    # Credential intelligence engine
+├── fuzzer/                     # Schema-aware API fuzzer
+├── trafficmod/                 # Traffic manipulation proxy
+├── pivot/                      # Autonomous pivoting engine
+├── lolbins/                    # LOLBins/LOLBas catalog
+├── container/                  # Container & K8s exploitation
+├── cloudattack/                # Cloud privesc chains (AWS/Azure/GCP)
+├── oob/                        # OOB callback server
+├── burp/                       # Burp Suite MCP bridge
 ├── memory/                     # Persistent shared memory
 ├── learning/                   # Self-learning engine
 ├── reports/                    # Typst PDF report generator + templates
@@ -369,7 +510,7 @@ NeuroArtex/
 ├── web/                        # Next.js frontend
 │   └── src/app/(main)/
 │       ├── arsenal/custom/     # Custom Arsenal page
-│       ├── redteam/            # C2 Hub, Sessions, Arsenal Kit, Chains
+│       ├── redteam/            # C2 Hub, Sessions, Arsenal Kit, Chains, AD Path, Cred Intel, EDR, Payload, Pivot, LOLBins, Container, Cloud, OOB
 │       ├── mobile/             # MobSF, Emulators, Frida, Binary Analysis
 │       ├── workers/            # Pool, Models, Queue, Sessions, Intelligence
 │       ├── gates/              # Validation Gates
