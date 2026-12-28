@@ -119,6 +119,11 @@ NeuroArtex is the enhanced evolution of ARTEX, an autonomous red team and penetr
 - [x] Frontend: Engagement Settings page — feature toggles for all capabilities
 - [x] Sidebar updated with Planning & Validation group
 
+### Phase 7: Deep Execution Engine (COMPLETED)
+- [x] Deep engine (`deep/engine.go`) — iterative attack rounds with memory-aware testing
+- [x] Deep strategies (`deep/strategies.go`) — attack strategy selection
+- [x] Deep mode settings page (`settings/deep-mode/page.tsx`)
+
 ## Git History
 1. `c94bf24` — Initial: import ARTEX latest as base
 2. `76248b4` — feat: backend enhancements (C2, mobile, workers, MCP, subscription)
@@ -126,3 +131,5 @@ NeuroArtex is the enhanced evolution of ARTEX, an autonomous red team and penetr
 4. `89290b3` — docs: MEMORY.md + PROMPT.md
 5. `5c20810` — feat: Radare2, Frida, Playwright, DevTools, multi-model routing, screenshots
 6. `1b4ba80` — feat: persistent memory, validation gates, voting, kill chain, ADB, network scanner
+7. `d1d1906` — docs: update MEMORY.md and PROMPT.md with Phase 5-6 completion
+8. `5e3da0f` — feat: deep execution engine with iterative rounds, memory-aware testing
