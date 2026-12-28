@@ -126,7 +126,7 @@ Defina limites de gasto por engajamento — pause ou use fallback para modelos m
 
 ### Fabrica de Payloads
 Geracao de payloads polimorficos com cadeias de encoding multi-camada (SGN, XOR, AES, RC4) — 8 formatos de saida.
-<img src="docs/screenshots/19-payload-factory.jpg" width="800" alt="Fabrica de Payloads" />
+<img src="docs/screenshots/17-payload-factory.jpg" width="800" alt="Fabrica de Payloads" />
 
 ### Laboratorio de Evasao de EDR
 Teste tecnicas de evasao contra 6 plataformas EDR (CrowdStrike, SentinelOne, Defender, Elastic, Carbon Black, Cortex XDR).
@@ -134,39 +134,39 @@ Teste tecnicas de evasao contra 6 plataformas EDR (CrowdStrike, SentinelOne, Def
 
 ### Motor de Caminhos de Ataque AD
 Analise de caminhos de ataque Active Directory — integracao BloodHound, caminho mais curto Dijkstra, 35+ tecnicas.
-<img src="docs/screenshots/27-ad-attack-path.jpg" width="800" alt="Motor de Caminhos AD" />
+<img src="docs/screenshots/19-ad-attack-path.jpg" width="800" alt="Motor de Caminhos AD" />
 
 ### Inteligencia de Credenciais
 Correlacao de credenciais cross-service, spray inteligente com lockout awareness (9 protocolos), abuso de certificados ADCS.
-<img src="docs/screenshots/17-credential-intelligence.jpg" width="800" alt="Inteligencia de Credenciais" />
+<img src="docs/screenshots/20-credential-intelligence.jpg" width="800" alt="Inteligencia de Credenciais" />
 
 ### Fuzzer de API
 Fuzzing de API consciente de schema com valores limites, confusao de tipos e deteccao de mass assignment.
-<img src="docs/screenshots/20-api-fuzzer.jpg" width="800" alt="Fuzzer de API" />
+<img src="docs/screenshots/21-api-fuzzer.jpg" width="800" alt="Fuzzer de API" />
 
 ### Manipulacao de Trafego
 Interceptacao e modificacao de requests/responses em tempo real — replay de JWT, bypass de CSRF, fixacao de sessao.
-<img src="docs/screenshots/21-traffic-manipulation.jpg" width="800" alt="Manipulacao de Trafego" />
+<img src="docs/screenshots/22-traffic-manipulation.jpg" width="800" alt="Manipulacao de Trafego" />
 
 ### Pivoting Autonomo
 Descoberta automatica de rede, identificacao de alvos de alto valor e roteamento de caminho de pivot.
-<img src="docs/screenshots/22-autonomous-pivoting.jpg" width="800" alt="Pivoting Autonomo" />
+<img src="docs/screenshots/23-autonomous-pivoting.jpg" width="800" alt="Pivoting Autonomo" />
 
 ### Motor LOLBins / LOLBas
 Catalogo de binarios Living Off the Land com matching automatico por SO e versao — mapeamento MITRE ATT&CK.
-<img src="docs/screenshots/23-lolbins-engine.jpg" width="800" alt="Motor LOLBins" />
+<img src="docs/screenshots/24-lolbins-catalog.jpg" width="800" alt="Motor LOLBins" />
 
 ### Superficie de Ataque Container & Kubernetes
 Vetores de escape de container (CVEs, montagens privilegiadas, abuso de cgroup), enumeracao K8s RBAC, pivot pod-to-node.
-<img src="docs/screenshots/24-container-k8s.jpg" width="800" alt="Container & K8s" />
+<img src="docs/screenshots/25-container-k8s.jpg" width="800" alt="Container & K8s" />
 
 ### Escalacao de Privilegios Cloud
 Cadeias de ataque automatizadas para AWS, Azure e GCP — S3→Lambda→IAM takeover, SSRF→IMDSv1→roubo de credenciais.
-<img src="docs/screenshots/25-cloud-privesc.jpg" width="800" alt="Escalacao de Privilegios Cloud" />
+<img src="docs/screenshots/26-cloud-privesc.jpg" width="800" alt="Escalacao de Privilegios Cloud" />
 
 ### Testes Out-of-Band & Burp Suite MCP
 Servidor OOB callback para deteccao de injecao cega (HTTP, DNS, LDAP, SMTP) com integracao Burp Suite MCP.
-<img src="docs/screenshots/26-oob-burp.jpg" width="800" alt="OOB & Burp Suite" />
+<img src="docs/screenshots/27-oob-burp.jpg" width="800" alt="OOB & Burp Suite" />
 
 ---
 
