@@ -16,6 +16,10 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { t } from "@/i18n";
 
 interface EDRProfile {
@@ -120,6 +124,8 @@ function DifficultyBadge({ difficulty }: { difficulty: string }) {
 
 export default function EDREvasionPage() {
   const [selectedEDR, setSelectedEDR] = React.useState("edr-1");
+  const [profileOpen, setProfileOpen] = React.useState(false);
+  const [newProfile, setNewProfile] = React.useState({ name: "", vendor: "", version: "", hookLevel: "user", difficulty: "medium" });
 
   return (
     <div className="flex flex-col gap-6 p-6">
@@ -130,10 +136,64 @@ export default function EDREvasionPage() {
             {t("Test and score evasion techniques against endpoint detection platforms")}
           </p>
         </div>
-        <Button>
-          <SlidersHorizontalIcon className="mr-2 h-4 w-4" />
-          {t("Run Assessment")}
-        </Button>
+        <div className="flex gap-2">
+          <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline"><ShieldOffIcon className="mr-2 h-4 w-4" />{t("New EDR Profile")}</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader><DialogTitle>{t("New Evasion Profile")}</DialogTitle></DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2">
+                  <Label>{t("EDR Name")}</Label>
+                  <Input placeholder="CrowdStrike Falcon" value={newProfile.name} onChange={(e) => setNewProfile({ ...newProfile, name: e.target.value })} />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-2">
+                    <Label>{t("Vendor")}</Label>
+                    <Input placeholder="CrowdStrike" value={newProfile.vendor} onChange={(e) => setNewProfile({ ...newProfile, vendor: e.target.value })} />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>{t("Version")}</Label>
+                    <Input placeholder="7.x" value={newProfile.version} onChange={(e) => setNewProfile({ ...newProfile, version: e.target.value })} />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-2">
+                    <Label>{t("Hook Level")}</Label>
+                    <Select value={newProfile.hookLevel} onValueChange={(v) => setNewProfile({ ...newProfile, hookLevel: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="kernel">Kernel</SelectItem>
+                        <SelectItem value="user">User</SelectItem>
+                        <SelectItem value="both">Both</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>{t("Difficulty")}</Label>
+                    <Select value={newProfile.difficulty} onValueChange={(v) => setNewProfile({ ...newProfile, difficulty: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="low">Low</SelectItem>
+                        <SelectItem value="medium">Medium</SelectItem>
+                        <SelectItem value="high">High</SelectItem>
+                        <SelectItem value="extreme">Extreme</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <Button onClick={() => { console.log("New EDR profile:", newProfile); setProfileOpen(false); setNewProfile({ name: "", vendor: "", version: "", hookLevel: "user", difficulty: "medium" }); }}>
+                  {t("Create Profile")}
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+          <Button>
+            <SlidersHorizontalIcon className="mr-2 h-4 w-4" />
+            {t("Run Assessment")}
+          </Button>
+        </div>
       </div>
 
       {/* Stats */}

@@ -21,6 +21,9 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { t } from "@/i18n";
 
@@ -153,6 +156,8 @@ export default function BrowserAutomationPage() {
   const [jsOutput, setJsOutput] = React.useState("");
   const [dtHost, setDtHost] = React.useState("localhost");
   const [dtPort, setDtPort] = React.useState("9222");
+  const [sessionOpen, setSessionOpen] = React.useState(false);
+  const [newSession, setNewSession] = React.useState({ url: "", proxy: "", userAgent: "default", headless: "true" });
 
   return (
     <div className="flex flex-col gap-6 p-6">
@@ -163,6 +168,41 @@ export default function BrowserAutomationPage() {
             {t("Playwright browser automation and Chrome DevTools Protocol integration for web pentesting")}
           </p>
         </div>
+        <Dialog open={sessionOpen} onOpenChange={setSessionOpen}>
+          <DialogTrigger asChild>
+            <Button><PlayIcon className="mr-2 h-4 w-4" />{t("New Session")}</Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader><DialogTitle>{t("New Browser Session")}</DialogTitle></DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2"><Label>{t("Target URL")}</Label><Input placeholder="https://target.com" value={newSession.url} onChange={(e) => setNewSession({ ...newSession, url: e.target.value })} /></div>
+              <div className="grid gap-2"><Label>{t("Proxy (optional)")}</Label><Input placeholder="socks5://127.0.0.1:1080" value={newSession.proxy} onChange={(e) => setNewSession({ ...newSession, proxy: e.target.value })} /></div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-2"><Label>{t("User Agent")}</Label>
+                  <Select value={newSession.userAgent} onValueChange={(v) => setNewSession({ ...newSession, userAgent: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="default">Default</SelectItem>
+                      <SelectItem value="chrome">Chrome Latest</SelectItem>
+                      <SelectItem value="firefox">Firefox Latest</SelectItem>
+                      <SelectItem value="mobile">Mobile Safari</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2"><Label>{t("Headless")}</Label>
+                  <Select value={newSession.headless} onValueChange={(v) => setNewSession({ ...newSession, headless: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="true">Yes</SelectItem>
+                      <SelectItem value="false">No (Visible)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <Button onClick={() => { console.log("New browser session:", newSession); setSessionOpen(false); setNewSession({ url: "", proxy: "", userAgent: "default", headless: "true" }); }}>{t("Launch Session")}</Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Tab Switcher */}

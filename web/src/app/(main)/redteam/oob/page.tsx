@@ -3,7 +3,10 @@ import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { t } from "@/i18n";
 import { RadioIcon, GlobeIcon, PlusIcon, ActivityIcon, ServerIcon } from "lucide-react";
 
@@ -20,12 +23,38 @@ const statusColors: Record<string,string> = { active: "bg-green-500/10 text-gree
 
 export default function OOBPage() {
   const [search, setSearch] = React.useState("");
+  const [probeOpen, setProbeOpen] = React.useState(false);
+  const [newProbe, setNewProbe] = React.useState({ label: "", protocol: "http", port: "", tag: "" });
   const filtered = mockProbes.filter((p) => !search || p.label.toLowerCase().includes(search.toLowerCase()));
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <div><h1 className="text-2xl font-bold">{t("Out-of-Band Testing")}</h1><p className="text-sm text-muted-foreground">{t("OOB callback server for blind injection detection + Burp Suite MCP integration")}</p></div>
-        <div className="flex gap-2"><Button variant="outline"><ServerIcon className="mr-2 h-4 w-4" />{t("Burp Suite MCP")}</Button><Button><PlusIcon className="mr-2 h-4 w-4" />{t("New Probe")}</Button></div>
+        <div className="flex gap-2">
+          <Button variant="outline"><ServerIcon className="mr-2 h-4 w-4" />{t("Burp Suite MCP")}</Button>
+          <Dialog open={probeOpen} onOpenChange={setProbeOpen}>
+            <DialogTrigger asChild>
+              <Button><PlusIcon className="mr-2 h-4 w-4" />{t("New Probe")}</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader><DialogTitle>{t("New OOB Listener")}</DialogTitle></DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2"><Label>{t("Label")}</Label><Input placeholder="blind-sqli-check" value={newProbe.label} onChange={(e) => setNewProbe({ ...newProbe, label: e.target.value })} /></div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-2"><Label>{t("Protocol")}</Label>
+                    <Select value={newProbe.protocol} onValueChange={(v) => setNewProbe({ ...newProbe, protocol: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>{["http", "dns", "ldap", "smtp"].map((p) => <SelectItem key={p} value={p}>{p.toUpperCase()}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2"><Label>{t("Port")}</Label><Input placeholder="Auto" type="number" value={newProbe.port} onChange={(e) => setNewProbe({ ...newProbe, port: e.target.value })} /></div>
+                </div>
+                <div className="grid gap-2"><Label>{t("Tag / Identifier")}</Label><Input placeholder="task-123-ssrf" value={newProbe.tag} onChange={(e) => setNewProbe({ ...newProbe, tag: e.target.value })} /></div>
+                <Button onClick={() => { console.log("New OOB probe:", newProbe); setProbeOpen(false); setNewProbe({ label: "", protocol: "http", port: "", tag: "" }); }}>{t("Create Listener")}</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
       <div className="grid grid-cols-4 gap-4">
         <Card><CardContent className="pt-6"><div className="flex items-center gap-3"><RadioIcon className="h-8 w-8 text-primary" /><div><p className="text-2xl font-bold">{mockProbes.length}</p><p className="text-xs text-muted-foreground">{t("Active Probes")}</p></div></div></CardContent></Card>

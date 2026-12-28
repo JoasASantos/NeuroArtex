@@ -1,5 +1,11 @@
 "use client";
 import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Plus } from "lucide-react";
 
 const mockNetwork = [
   { ip: "10.0.1.5", hostname: "WEB01", os: "Windows Server 2019", ports: [80, 443, 3389], value: "medium" },
@@ -16,11 +22,37 @@ const mockPivotPath = [
 
 export default function AutonomousPivotPage() {
   const [view, setView] = useState<"map"|"routes"|"scan">("map");
+  const [routeOpen, setRouteOpen] = useState(false);
+  const [newRoute, setNewRoute] = useState({ source: "", destination: "", tunnelType: "ssh", protocol: "" });
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div><h1 className="text-2xl font-bold">Autonomous Pivoting</h1><p className="text-sm text-muted-foreground mt-1">Automatic network discovery, high-value target identification, and pivot path routing</p></div>
-        <button className="px-4 py-2 bg-destructive text-destructive-foreground rounded-md text-sm">Start Discovery</button>
+        <div className="flex gap-2">
+          <Dialog open={routeOpen} onOpenChange={setRouteOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline"><Plus className="mr-2 h-4 w-4" />New Pivot Route</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader><DialogTitle>New Pivot Route</DialogTitle></DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2"><Label>Source Host</Label><Input placeholder="10.0.1.5 (WEB01)" value={newRoute.source} onChange={(e) => setNewRoute({ ...newRoute, source: e.target.value })} /></div>
+                <div className="grid gap-2"><Label>Destination Host</Label><Input placeholder="10.0.1.15 (DC01)" value={newRoute.destination} onChange={(e) => setNewRoute({ ...newRoute, destination: e.target.value })} /></div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-2"><Label>Tunnel Type</Label>
+                    <Select value={newRoute.tunnelType} onValueChange={(v) => setNewRoute({ ...newRoute, tunnelType: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>{["ssh", "chisel", "ligolo", "socks5", "wireguard", "meterpreter"].map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2"><Label>Protocol</Label><Input placeholder="SMB, RDP, WinRM" value={newRoute.protocol} onChange={(e) => setNewRoute({ ...newRoute, protocol: e.target.value })} /></div>
+                </div>
+                <Button onClick={() => { console.log("New pivot route:", newRoute); setRouteOpen(false); setNewRoute({ source: "", destination: "", tunnelType: "ssh", protocol: "" }); }}>Create Route</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+          <button className="px-4 py-2 bg-destructive text-destructive-foreground rounded-md text-sm">Start Discovery</button>
+        </div>
       </div>
       <div className="grid grid-cols-4 gap-3">
         {[{ l: "Hosts Discovered", v: mockNetwork.length }, { l: "High-Value Targets", v: 3 }, { l: "Pivot Routes", v: 2 }, { l: "Subnets", v: 2 }].map(s => (

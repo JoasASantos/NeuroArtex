@@ -7,6 +7,10 @@ import { CrosshairIcon, PlusIcon, PowerIcon, RefreshCwIcon, ServerIcon, ShieldIc
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { t } from "@/i18n";
 
 interface C2Framework {
@@ -40,6 +44,8 @@ function StatusDot({ status }: { status: string }) {
 export default function C2HubPage() {
   const [frameworks, _setFrameworks] = React.useState<C2Framework[]>([]);
   const [loading, setLoading] = React.useState(true);
+  const [connectOpen, setConnectOpen] = React.useState(false);
+  const [newC2, setNewC2] = React.useState({ name: "", type: "", host: "", port: "", apiKey: "" });
 
   React.useEffect(() => {
     setLoading(false);
@@ -58,10 +64,53 @@ export default function C2HubPage() {
             {t("Manage and orchestrate multiple C2 frameworks from a unified interface")}
           </p>
         </div>
-        <Button>
-          <PlusIcon className="mr-2 h-4 w-4" />
-          {t("Connect Framework")}
-        </Button>
+        <Dialog open={connectOpen} onOpenChange={setConnectOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <PlusIcon className="mr-2 h-4 w-4" />
+              {t("Connect Framework")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>{t("Connect C2 Framework")}</DialogTitle>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2">
+                <Label>{t("Name")}</Label>
+                <Input placeholder="My Cobalt Strike" value={newC2.name} onChange={(e) => setNewC2({ ...newC2, name: e.target.value })} />
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("Framework Type")}</Label>
+                <Select value={newC2.type} onValueChange={(v) => setNewC2({ ...newC2, type: v })}>
+                  <SelectTrigger><SelectValue placeholder={t("Select framework...")} /></SelectTrigger>
+                  <SelectContent>
+                    {C2_TYPES.map((c2) => (
+                      <SelectItem key={c2.value} value={c2.value}>{c2.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-2">
+                  <Label>{t("Host")}</Label>
+                  <Input placeholder="192.168.1.100" value={newC2.host} onChange={(e) => setNewC2({ ...newC2, host: e.target.value })} />
+                </div>
+                <div className="grid gap-2">
+                  <Label>{t("Port")}</Label>
+                  <Input placeholder="50050" type="number" value={newC2.port} onChange={(e) => setNewC2({ ...newC2, port: e.target.value })} />
+                </div>
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("API Key / Token")}</Label>
+                <Input placeholder="••••••••" type="password" value={newC2.apiKey} onChange={(e) => setNewC2({ ...newC2, apiKey: e.target.value })} />
+              </div>
+              <Button onClick={() => { console.log("Connect C2:", newC2); setConnectOpen(false); setNewC2({ name: "", type: "", host: "", port: "", apiKey: "" }); }}>
+                {t("Connect")}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Stats row */}

@@ -21,7 +21,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { t } from "@/i18n";
 
 type TabId = "vault" | "analysis" | "spray" | "correlations";
@@ -139,6 +143,8 @@ export default function CredentialIntelligencePage() {
   const [sprayProtocol, setSprayProtocol] = React.useState("SMB");
   const [sprayDelay, setSprayDelay] = React.useState(30);
   const [sprayLockout, setSprayLockout] = React.useState(5);
+  const [importOpen, setImportOpen] = React.useState(false);
+  const [importData, setImportData] = React.useState({ format: "ntds", domain: "", content: "" });
 
   const tabs: { id: TabId; label: string }[] = [
     { id: "vault", label: "Vault" },
@@ -164,10 +170,35 @@ export default function CredentialIntelligencePage() {
             {t("Credential vault, password analysis, spray campaigns, and cross-service correlation")}
           </p>
         </div>
-        <Button>
-          <PlusIcon className="mr-2 h-4 w-4" />
-          {t("Add Credentials")}
-        </Button>
+        <Dialog open={importOpen} onOpenChange={setImportOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <PlusIcon className="mr-2 h-4 w-4" />
+              {t("Import Credentials")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader><DialogTitle>{t("Import Credentials")}</DialogTitle></DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2"><Label>{t("Format")}</Label>
+                <Select value={importData.format} onValueChange={(v) => setImportData({ ...importData, format: v })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ntds">NTDS.dit (NTLM hashes)</SelectItem>
+                    <SelectItem value="secretsdump">Secretsdump output</SelectItem>
+                    <SelectItem value="mimikatz">Mimikatz logonpasswords</SelectItem>
+                    <SelectItem value="hashcat">Hashcat potfile</SelectItem>
+                    <SelectItem value="csv">CSV (user:pass:domain)</SelectItem>
+                    <SelectItem value="kerberoast">Kerberoast hashes</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid gap-2"><Label>{t("Domain (optional)")}</Label><Input placeholder="CORP.LOCAL" value={importData.domain} onChange={(e) => setImportData({ ...importData, domain: e.target.value })} /></div>
+              <div className="grid gap-2"><Label>{t("Paste Credentials or Upload File")}</Label><Textarea className="font-mono text-xs min-h-[120px]" placeholder={"CORP\\\\admin:aad3b435b51404eeaad3b435b51404ee:...\nCORP\\\\user1:..."} value={importData.content} onChange={(e) => setImportData({ ...importData, content: e.target.value })} /></div>
+              <Button onClick={() => { console.log("Import credentials:", importData); setImportOpen(false); setImportData({ format: "ntds", domain: "", content: "" }); }}>{t("Import")}</Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="grid grid-cols-4 gap-4">

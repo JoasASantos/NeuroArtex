@@ -27,6 +27,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { t } from "@/i18n";
 
 interface ToggleProps {
@@ -141,6 +145,10 @@ const KILL_CHAIN_PHASES = [
   "Cleanup",
 ];
 
+function PlusIcon(props: React.SVGProps<SVGSVGElement>) {
+  return <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>;
+}
+
 export default function EngagementSettingsPage() {
   const [gates, setGates] = React.useState<Record<string, boolean>>(() =>
     Object.fromEntries(GATE_TYPES.map((g) => [g.id, true])),
@@ -192,6 +200,9 @@ export default function EngagementSettingsPage() {
     setEnabledPhases((prev) => ({ ...prev, [phase]: !prev[phase] }));
   }
 
+  const [engOpen, setEngOpen] = React.useState(false);
+  const [newEng, setNewEng] = React.useState({ name: "", target: "", scope: "", roe: "" });
+
   function toggleTool(id: string) {
     setTools((prev) => ({ ...prev, [id]: !prev[id] }));
   }
@@ -208,6 +219,21 @@ export default function EngagementSettingsPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          <Dialog open={engOpen} onOpenChange={setEngOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm"><PlusIcon className="mr-1 h-4 w-4" />{t("New Engagement")}</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader><DialogTitle>{t("New Engagement")}</DialogTitle></DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2"><Label>{t("Engagement Name")}</Label><Input placeholder="Acme Corp Pentest Q1" value={newEng.name} onChange={(e) => setNewEng({ ...newEng, name: e.target.value })} /></div>
+                <div className="grid gap-2"><Label>{t("Target")}</Label><Input placeholder="*.acme.com, 10.0.0.0/8" value={newEng.target} onChange={(e) => setNewEng({ ...newEng, target: e.target.value })} /></div>
+                <div className="grid gap-2"><Label>{t("Scope Definition")}</Label><Textarea placeholder="In scope: web, API, mobile&#10;Out of scope: production DB" value={newEng.scope} onChange={(e) => setNewEng({ ...newEng, scope: e.target.value })} /></div>
+                <div className="grid gap-2"><Label>{t("Rules of Engagement")}</Label><Textarea placeholder="No DoS, no social engineering, working hours only..." value={newEng.roe} onChange={(e) => setNewEng({ ...newEng, roe: e.target.value })} /></div>
+                <Button onClick={() => { console.log("New engagement:", newEng); setEngOpen(false); setNewEng({ name: "", target: "", scope: "", roe: "" }); }}>{t("Create Engagement")}</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
           <Button variant="outline" size="sm">
             <RotateCcwIcon className="mr-1 h-4 w-4" /> {t("Reset to Defaults")}
           </Button>

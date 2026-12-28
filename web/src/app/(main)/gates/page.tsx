@@ -23,7 +23,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { t } from "@/i18n";
 
 type GateStatus = "passed" | "failed" | "pending" | "needs_review";
@@ -166,6 +169,8 @@ export default function ValidationGatesPage() {
   const [filter, setFilter] = React.useState("");
   const [statusFilter, setStatusFilter] = React.useState<GateStatus | "all">("all");
   const [expanded, setExpanded] = React.useState<string | null>(null);
+  const [gateOpen, setGateOpen] = React.useState(false);
+  const [newGate, setNewGate] = React.useState({ findingId: "", type: "false_positive" as GateType, threshold: "75", validators: "3" });
 
   const filtered = MOCK_GATES.filter((g) => {
     if (statusFilter !== "all" && g.status !== statusFilter) return false;
@@ -190,6 +195,30 @@ export default function ValidationGatesPage() {
           <h1 className="font-bold text-2xl tracking-tight">{t("Validation Gates")}</h1>
           <p className="text-muted-foreground">{t("Review and manage finding validation gates")}</p>
         </div>
+        <Dialog open={gateOpen} onOpenChange={setGateOpen}>
+          <DialogTrigger asChild>
+            <Button><ShieldCheckIcon className="mr-2 h-4 w-4" />{t("New Gate")}</Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader><DialogTitle>{t("New Validation Gate")}</DialogTitle></DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2"><Label>{t("Finding ID")}</Label><Input placeholder="F-001" value={newGate.findingId} onChange={(e) => setNewGate({ ...newGate, findingId: e.target.value })} /></div>
+              <div className="grid gap-2"><Label>{t("Gate Type")}</Label>
+                <Select value={newGate.type} onValueChange={(v) => setNewGate({ ...newGate, type: v as GateType })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {(Object.entries(typeLabels) as [GateType, string][]).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-2"><Label>{t("Confidence Threshold %")}</Label><Input type="number" value={newGate.threshold} onChange={(e) => setNewGate({ ...newGate, threshold: e.target.value })} /></div>
+                <div className="grid gap-2"><Label>{t("Min Validators")}</Label><Input type="number" value={newGate.validators} onChange={(e) => setNewGate({ ...newGate, validators: e.target.value })} /></div>
+              </div>
+              <Button onClick={() => { console.log("New gate:", newGate); setGateOpen(false); setNewGate({ findingId: "", type: "false_positive", threshold: "75", validators: "3" }); }}>{t("Create Gate")}</Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Summary Cards */}

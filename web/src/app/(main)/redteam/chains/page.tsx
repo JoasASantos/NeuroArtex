@@ -7,6 +7,7 @@ import {
   GridIcon,
   NetworkIcon,
   PlayIcon,
+  PlusIcon,
   SearchIcon,
 } from "lucide-react";
 
@@ -19,7 +20,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { t } from "@/i18n";
 
 const ATTACK_CHAINS = [
@@ -162,6 +167,8 @@ function GraphView({ chains }: { chains: typeof ATTACK_CHAINS }) {
 export default function AttackChainsPage() {
   const [search, setSearch] = React.useState("");
   const [view, setView] = React.useState<"cards" | "graph">("cards");
+  const [createOpen, setCreateOpen] = React.useState(false);
+  const [newChain, setNewChain] = React.useState({ name: "", category: "Web", severity: "high", steps: "", description: "" });
 
   const filtered = ATTACK_CHAINS.filter(
     (c) =>
@@ -179,6 +186,55 @@ export default function AttackChainsPage() {
             {t("Pre-built multi-step attack chains for autonomous exploitation")}
           </p>
         </div>
+        <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+          <DialogTrigger asChild>
+            <Button><PlusIcon className="mr-2 h-4 w-4" />{t("New Chain")}</Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader><DialogTitle>{t("New Attack Chain")}</DialogTitle></DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2">
+                <Label>{t("Chain Name")}</Label>
+                <Input placeholder="SQLi → RCE → LPE" value={newChain.name} onChange={(e) => setNewChain({ ...newChain, name: e.target.value })} />
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("Description")}</Label>
+                <Textarea placeholder={t("Describe the attack chain steps...")} value={newChain.description} onChange={(e) => setNewChain({ ...newChain, description: e.target.value })} />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-2">
+                  <Label>{t("Category")}</Label>
+                  <Select value={newChain.category} onValueChange={(v) => setNewChain({ ...newChain, category: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {["Web", "Active Directory", "Cloud", "Web + Infra", "Web + Cloud", "Recon", "Mobile", "IoT"].map((c) => (
+                        <SelectItem key={c} value={c}>{c}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2">
+                  <Label>{t("Severity")}</Label>
+                  <Select value={newChain.severity} onValueChange={(v) => setNewChain({ ...newChain, severity: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {["critical", "high", "medium", "low"].map((s) => (
+                        <SelectItem key={s} value={s}>{s}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("Steps (comma-separated)")}</Label>
+                <Input placeholder="SQLi, RCE, LPE, Pivot" value={newChain.steps} onChange={(e) => setNewChain({ ...newChain, steps: e.target.value })} />
+              </div>
+              <Button onClick={() => { console.log("New chain:", newChain); setCreateOpen(false); setNewChain({ name: "", category: "Web", severity: "high", steps: "", description: "" }); }}>
+                {t("Create Chain")}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="flex items-center gap-2">

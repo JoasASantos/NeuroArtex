@@ -10,7 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { AlertTriangle, CheckCircle, DollarSign, Pause, Play, TrendingDown } from "lucide-react"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { AlertTriangle, CheckCircle, DollarSign, Pause, Play, Plus, TrendingDown } from "lucide-react"
 
 const mockEngagements = [
   {
@@ -51,6 +52,8 @@ export default function BudgetPage() {
   const [engagements] = useState(mockEngagements)
   const [selectedId, setSelectedId] = useState("eng-001")
   const [budgetEnabled, setBudgetEnabled] = useState(true)
+  const [budgetOpen, setBudgetOpen] = useState(false)
+  const [newBudget, setNewBudget] = useState({ maxUsd: "50", perAgent: "10", warnPct: "80", onExhausted: "pause" })
 
   const selected = engagements.find((e) => e.id === selectedId) ?? engagements[0]
   const pctUsed = (selected.spent / selected.budget) * 100
@@ -66,7 +69,33 @@ export default function BudgetPage() {
             Set spending limits per engagement — pause or fallback when budget is exhausted
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <Dialog open={budgetOpen} onOpenChange={setBudgetOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm"><Plus className="mr-2 h-4 w-4" />Set Budget</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader><DialogTitle>Set Engagement Budget</DialogTitle></DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2"><Label>Max Budget (USD)</Label><Input type="number" placeholder="50.00" value={newBudget.maxUsd} onChange={(e) => setNewBudget({ ...newBudget, maxUsd: e.target.value })} /></div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-2"><Label>Per-Agent Limit (USD)</Label><Input type="number" placeholder="10.00" value={newBudget.perAgent} onChange={(e) => setNewBudget({ ...newBudget, perAgent: e.target.value })} /></div>
+                  <div className="grid gap-2"><Label>Warning at %</Label><Input type="number" placeholder="80" value={newBudget.warnPct} onChange={(e) => setNewBudget({ ...newBudget, warnPct: e.target.value })} /></div>
+                </div>
+                <div className="grid gap-2"><Label>On Budget Exhausted</Label>
+                  <Select value={newBudget.onExhausted} onValueChange={(v) => setNewBudget({ ...newBudget, onExhausted: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="pause">Pause Tests</SelectItem>
+                      <SelectItem value="fallback">Switch to Fallback Model</SelectItem>
+                      <SelectItem value="notify">Notify Only</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button onClick={() => { console.log("Set budget:", newBudget); setBudgetOpen(false); }}>Apply Budget</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
           <Label htmlFor="budget-toggle">Enable Budget Control</Label>
           <Switch id="budget-toggle" checked={budgetEnabled} onCheckedChange={setBudgetEnabled} />
         </div>

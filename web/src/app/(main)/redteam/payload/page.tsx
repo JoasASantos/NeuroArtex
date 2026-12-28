@@ -25,7 +25,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { t } from "@/i18n";
 
 type TabId = "generator" | "templates" | "history";
@@ -128,6 +131,9 @@ export default function PayloadFactoryPage() {
       h.target.toLowerCase().includes(search.toLowerCase()),
   );
 
+  const [genOpen, setGenOpen] = React.useState(false);
+  const [newPayload, setNewPayload] = React.useState({ name: "", format: "Shellcode" as PayloadFormat, encoding: "AES" as EncodingType, target: "", output: "raw" });
+
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
@@ -137,10 +143,44 @@ export default function PayloadFactoryPage() {
             {t("Polymorphic payload generation with multi-layer encoding chains")}
           </p>
         </div>
-        <Button>
-          <PlusIcon className="mr-2 h-4 w-4" />
-          {t("New Payload")}
-        </Button>
+        <Dialog open={genOpen} onOpenChange={setGenOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <PlusIcon className="mr-2 h-4 w-4" />
+              {t("New Payload")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader><DialogTitle>{t("Generate Payload")}</DialogTitle></DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2"><Label>{t("Payload Name")}</Label><Input placeholder="HTTPS Reverse Shell" value={newPayload.name} onChange={(e) => setNewPayload({ ...newPayload, name: e.target.value })} /></div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-2"><Label>{t("Format")}</Label>
+                  <Select value={newPayload.format} onValueChange={(v) => setNewPayload({ ...newPayload, format: v as PayloadFormat })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>{(["PE", "ELF", "DLL", "Shellcode", "Macro", "HTA", "MSI", "PS1"] as PayloadFormat[]).map((f) => <SelectItem key={f} value={f}>{f}</SelectItem>)}</SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2"><Label>{t("Encoding")}</Label>
+                  <Select value={newPayload.encoding} onValueChange={(v) => setNewPayload({ ...newPayload, encoding: v as EncodingType })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>{(["SGN", "XOR", "AES", "RC4", "XOR_Rolling", "Custom"] as EncodingType[]).map((e) => <SelectItem key={e} value={e}>{e}</SelectItem>)}</SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="grid gap-2"><Label>{t("Target / Listener")}</Label><Input placeholder="https://c2.example.com:443" value={newPayload.target} onChange={(e) => setNewPayload({ ...newPayload, target: e.target.value })} /></div>
+              <div className="grid gap-2"><Label>{t("Output Format")}</Label>
+                <Select value={newPayload.output} onValueChange={(v) => setNewPayload({ ...newPayload, output: v })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>{["raw", "base64", "hex", "csharp", "python", "powershell"].map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+              <Button onClick={() => { console.log("Generate payload:", newPayload); setGenOpen(false); }}>
+                {t("Generate")}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="grid grid-cols-4 gap-4">
