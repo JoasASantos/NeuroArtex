@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/BaaRai/NeuroArtex/intercept"
+	"github.com/BaaRai/NeuroArtex/traffic"
 	actool "github.com/Autumn-27/norma/tool"
 )
 

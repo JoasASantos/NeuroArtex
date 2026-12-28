@@ -16,8 +16,8 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/server"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/server"
 )
 
 func TestMain(m *testing.M) {

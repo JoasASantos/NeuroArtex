@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/landlock"
+	"github.com/BaaRai/NeuroArtex/landlock"
 )
 
 // TestDockerSandboxLandlockPolicy is the kernel-level regression test for the

@@ -1,0 +1,79 @@
+FROM golang:1.23-bookworm AS go-builder
+WORKDIR /build
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /neuroartex ./cmd/server/main.go && \
+    CGO_ENABLED=0 go build -o /neuroartex-mcp ./cmd/neuroartex-mcp-server/main.go
+
+FROM node:22-bookworm AS web-builder
+WORKDIR /web
+COPY web/package*.json ./
+RUN npm ci
+COPY web/ .
+RUN npm run build
+
+FROM debian:bookworm-slim
+LABEL maintainer="NeuroArtex Team"
+LABEL description="NeuroArtex - Autonomous Red Team & Penetration Testing Platform"
+
+# System deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip python3-venv python3-dev \
+    nmap masscan hydra netcat-openbsd socat tcpdump tshark \
+    radare2 git curl wget jq unzip ca-certificates \
+    android-tools-adb nikto dirb dnsutils \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python pentest tools
+RUN pip3 install --break-system-packages \
+    frida-tools objection impacket crackmapexec bloodhound \
+    certipy-ad sqlmap wfuzz playwright
+
+# Go tools
+COPY --from=go-builder /usr/local/go /usr/local/go
+ENV PATH="/usr/local/go/bin:/root/go/bin:${PATH}"
+RUN go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest && \
+    go install github.com/ffuf/ffuf/v2@latest && \
+    go install github.com/OJ/gobuster/v3@latest && \
+    go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest && \
+    go install github.com/projectdiscovery/httpx/cmd/httpx@latest
+
+# Node.js for frontend
+COPY --from=web-builder /usr/local/bin/node /usr/local/bin/node
+COPY --from=web-builder /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+
+WORKDIR /app
+
+# Copy built artifacts
+COPY --from=go-builder /neuroartex /app/neuroartex
+COPY --from=go-builder /neuroartex-mcp /app/neuroartex-mcp
+COPY --from=web-builder /web/.next /app/web/.next
+COPY --from=web-builder /web/node_modules /app/web/node_modules
+COPY --from=web-builder /web/package.json /app/web/package.json
+
+# Copy source for Python tools, skills, agents, MCP configs
+COPY tools/ /app/tools/
+COPY skills/ /app/skills/
+COPY agents_md/ /app/agents_md/
+COPY mcp/ /app/mcp/
+COPY c2/ /app/c2/
+COPY config.example.json /app/config.json
+COPY deep/ /app/deep/
+COPY gates/ /app/gates/
+COPY voting/ /app/voting/
+COPY planner/ /app/planner/
+COPY memory/ /app/memory/
+COPY learning/ /app/learning/
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+    CMD curl -f http://localhost:8080/health || exit 1
+
+EXPOSE 8080 3333
+
+# Start script
+COPY docker-entrypoint.sh /app/
+RUN chmod +x /app/docker-entrypoint.sh
+ENTRYPOINT ["/app/docker-entrypoint.sh"]

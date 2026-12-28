@@ -18,10 +18,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/internal/testnet"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/BaaRai/NeuroArtex/egress"
+	"github.com/BaaRai/NeuroArtex/internal/testnet"
+	"github.com/BaaRai/NeuroArtex/sandbox"
+	"github.com/BaaRai/NeuroArtex/traffic/rewrite"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 

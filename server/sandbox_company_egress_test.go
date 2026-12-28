@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/BaaRai/NeuroArtex/db"
 )
 
 func scopeHas(list []string, want string) bool {

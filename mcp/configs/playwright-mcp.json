@@ -1,0 +1,22 @@
+{
+  "name": "playwright",
+  "description": "Playwright browser automation - web testing, crawling, screenshots",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.browser.mcp_server"],
+  "tools": [
+    {"name": "browser_navigate", "description": "Navigate to URL"},
+    {"name": "browser_screenshot", "description": "Take page screenshot"},
+    {"name": "browser_click", "description": "Click element"},
+    {"name": "browser_fill", "description": "Fill form field"},
+    {"name": "browser_extract_links", "description": "Extract all links"},
+    {"name": "browser_extract_forms", "description": "Extract form details"},
+    {"name": "browser_console", "description": "Read console messages"},
+    {"name": "browser_network", "description": "Capture network requests"},
+    {"name": "browser_intercept", "description": "Intercept and modify requests"},
+    {"name": "browser_crawl", "description": "Crawl website"},
+    {"name": "browser_headers", "description": "Check security headers"},
+    {"name": "browser_js", "description": "Execute JavaScript"}
+  ],
+  "optional": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "nuclei",
+  "description": "Nuclei vulnerability scanner - template-based scanning",
+  "transport": "stdio",
+  "command": "nuclei",
+  "args": ["-mcp"],
+  "tools": [
+    {"name": "nuclei_scan", "description": "Scan target with templates"},
+    {"name": "nuclei_list_templates", "description": "List available templates"},
+    {"name": "nuclei_scan_severity", "description": "Scan by severity level"},
+    {"name": "nuclei_scan_tags", "description": "Scan with specific tags"},
+    {"name": "nuclei_update", "description": "Update nuclei templates"}
+  ],
+  "env": {"NUCLEI_PATH": "/usr/local/bin/nuclei"},
+  "optional": true
+}

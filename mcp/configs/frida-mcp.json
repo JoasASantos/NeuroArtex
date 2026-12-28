@@ -1,0 +1,22 @@
+{
+  "name": "frida",
+  "description": "Frida dynamic instrumentation - hook functions, trace calls, bypass protections",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.frida.mcp_server"],
+  "tools": [
+    {"name": "frida_attach", "description": "Attach to running process"},
+    {"name": "frida_spawn", "description": "Spawn and instrument process"},
+    {"name": "frida_hook", "description": "Hook function with custom script"},
+    {"name": "frida_trace", "description": "Trace function calls"},
+    {"name": "frida_bypass_ssl", "description": "Bypass SSL pinning"},
+    {"name": "frida_bypass_root", "description": "Bypass root/jailbreak detection"},
+    {"name": "frida_dump_memory", "description": "Dump process memory"},
+    {"name": "frida_enumerate_modules", "description": "List loaded modules"},
+    {"name": "frida_stalker", "description": "Run Stalker code tracer"},
+    {"name": "frida_monitor_network", "description": "Monitor network calls"},
+    {"name": "frida_monitor_filesystem", "description": "Monitor filesystem access"}
+  ],
+  "env": {"FRIDA_PATH": "/usr/local/bin/frida"},
+  "optional": true
+}

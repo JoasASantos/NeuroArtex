@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/android"
-	"github.com/Autumn-27/artex/db"
+	"github.com/BaaRai/NeuroArtex/android"
+	"github.com/BaaRai/NeuroArtex/db"
 )
 
 func TestAndroidSurfaceCellsVectorsAndDeviceFlag(t *testing.T) {

@@ -1,26 +1,82 @@
 {
-  "_comment": "Copy as config.json or set ARTEX_CONFIG to its path. This file configures PostgreSQL, the skill directory, and the optional Scanner User-Agent.",
+  "_comment": "Copy as config.json or set NEUROARTEX_CONFIG to its path. NeuroArtex — the enhanced ARTEX platform.",
 
-  "_comment_database": "PostgreSQL connection. Precedence: environment variable ARTEX_PG_DSN > database in this file. Two ways, pick one: (A) fill in the component fields below; (B) fill only database.dsn with a full connection string.",
+  "_comment_database": "PostgreSQL connection. Env var NEUROARTEX_PG_DSN takes precedence.",
   "database": {
     "host": "127.0.0.1",
     "port": 5433,
-    "user": "artex",
+    "user": "neuroartex",
     "password": "",
-    "dbname": "artex",
+    "dbname": "neuroartex",
     "sslmode": "disable"
   },
 
-  "_comment_database_dsn": "Form (B): delete the database above and use a full DSN instead. When dsn is non-empty the component fields are ignored.",
-  "_example_database_dsn": {
-    "database": {
-      "dsn": "postgres://user:pass@db.example.com:5432/artex?sslmode=require"
+  "_comment_skill_dir": "Skill root directory. NEUROARTEX_SKILL_DIR env var takes precedence.",
+  "skill_dir": "/opt/neuroartex/skills",
+
+  "_comment_agents_dir": "Directory containing agent .md definitions (from neurosploit-rs).",
+  "agents_dir": "/opt/neuroartex/agents_md",
+
+  "_comment_c2": "C2 framework connections. Each key is a unique name for the connection.",
+  "c2": {
+    "_example": {
+      "type": "cobaltstrike",
+      "host": "10.0.0.100",
+      "port": 55553,
+      "api_key": "",
+      "ssl": true
     }
   },
 
-  "_comment_skill_dir": "Skill root directory (one skill per subdirectory, each with a SKILL.md). Precedence: environment variable ARTEX_SKILL_DIR > this field > default (skills/ next to the executable). Leave empty or delete this field to use the default. Relative paths resolve against the current working directory.",
-  "skill_dir": "/opt/artex/skills",
+  "_comment_mobile": "Mobile pentest configuration.",
+  "mobile": {
+    "mobsf": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 8000,
+      "api_key": ""
+    },
+    "emulators": {
+      "vphone": { "enabled": false, "api_url": "" },
+      "apksim": { "enabled": false, "binary_path": "" },
+      "rea": { "enabled": false, "api_url": "" }
+    },
+    "frida": {
+      "server_binary": "/usr/local/bin/frida-server",
+      "scripts_dir": "/opt/neuroartex/mobile/frida/scripts"
+    },
+    "ida_pro": {
+      "enabled": false,
+      "binary_path": "",
+      "headless": true
+    }
+  },
 
-  "_comment_task_user_agents": "Leave empty to disable. To opt in, map a live task ID to an object with a nonempty origins list and an optional public reference. See docs/scanner-user-agent.md.",
+  "_comment_workers": "Worker pool configuration. Each type maps to a preferred AI model.",
+  "workers": {
+    "max_concurrent": 8,
+    "models": {
+      "recon": "claude-sonnet-5-6",
+      "exploit": "claude-opus-5-6",
+      "c2": "claude-sonnet-5-6",
+      "mobile": "claude-sonnet-5-6",
+      "report": "claude-haiku-5-5",
+      "code-audit": "claude-opus-5-6",
+      "cloud": "claude-sonnet-5-6",
+      "binary-re": "claude-opus-5-6"
+    }
+  },
+
+  "_comment_subscription": "External AI agent connections via MCP or API.",
+  "subscription": {
+    "mcp_server": {
+      "enabled": true,
+      "mode": "stdio",
+      "http_addr": "127.0.0.1:9120"
+    },
+    "providers": {}
+  },
+
+  "_comment_task_user_agents": "Leave empty to disable.",
   "task_user_agents": {}
 }

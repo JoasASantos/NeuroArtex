@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/BaaRai/NeuroArtex/db"
 )
 
 // TestDefaultEnabledToolsCoverExecutors pins the tools that must be gated when no

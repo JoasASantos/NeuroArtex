@@ -25,12 +25,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/evidence"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/BaaRai/NeuroArtex/agent"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/evidence"
+	"github.com/BaaRai/NeuroArtex/intercept"
+	"github.com/BaaRai/NeuroArtex/sandbox"
+	"github.com/BaaRai/NeuroArtex/traffic"
 )
 
 func TestBrowserMCPRowWithProxyScopedCopy(t *testing.T) {

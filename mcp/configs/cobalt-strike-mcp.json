@@ -1,0 +1,18 @@
+{
+  "name": "cobalt-strike",
+  "description": "Cobalt Strike team server integration",
+  "transport": "http",
+  "url": "https://localhost:50050/api",
+  "auth": {"type": "token", "env_var": "CS_API_TOKEN"},
+  "tools": [
+    {"name": "cs_listeners", "description": "List/create listeners"},
+    {"name": "cs_beacons", "description": "List active beacons"},
+    {"name": "cs_beacon_command", "description": "Task beacon with command"},
+    {"name": "cs_payloads", "description": "Generate payload"},
+    {"name": "cs_credentials", "description": "List harvested credentials"},
+    {"name": "cs_targets", "description": "List discovered targets"},
+    {"name": "cs_pivots", "description": "Manage pivot listeners"}
+  ],
+  "optional": true,
+  "requires": "Cobalt Strike team server with Aggressor API"
+}

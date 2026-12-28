@@ -22,9 +22,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/internal/proxyguard"
+	"github.com/BaaRai/NeuroArtex/db"
+	"github.com/BaaRai/NeuroArtex/egress"
+	"github.com/BaaRai/NeuroArtex/internal/proxyguard"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 	"golang.org/x/net/http/httpguts"
 	xproxy "golang.org/x/net/proxy"

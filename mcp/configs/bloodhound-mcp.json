@@ -1,0 +1,17 @@
+{
+  "name": "bloodhound",
+  "description": "BloodHound Active Directory attack path analysis",
+  "transport": "http",
+  "url": "http://localhost:8080/api",
+  "tools": [
+    {"name": "bh_ingest", "description": "Ingest AD data from SharpHound"},
+    {"name": "bh_shortest_path", "description": "Find shortest attack path to target"},
+    {"name": "bh_kerberoastable", "description": "Find kerberoastable accounts"},
+    {"name": "bh_asreproast", "description": "Find AS-REP roastable accounts"},
+    {"name": "bh_domain_admins", "description": "Map paths to Domain Admins"},
+    {"name": "bh_sessions", "description": "Find active sessions"},
+    {"name": "bh_owned", "description": "Mark owned nodes"}
+  ],
+  "optional": true,
+  "requires": "BloodHound CE with API enabled"
+}

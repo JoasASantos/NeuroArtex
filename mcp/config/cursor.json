@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "neuroartex": {
+      "type": "stdio",
+      "command": "neuroartex-mcp-server",
+      "args": []
+    }
+  }
+}

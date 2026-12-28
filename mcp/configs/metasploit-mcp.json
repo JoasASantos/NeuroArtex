@@ -1,0 +1,21 @@
+{
+  "name": "metasploit",
+  "description": "Metasploit Framework - exploitation, post-exploitation, payloads",
+  "transport": "http",
+  "url": "http://localhost:55553/api",
+  "auth": {"type": "token", "env_var": "MSF_API_TOKEN"},
+  "tools": [
+    {"name": "msf_search", "description": "Search for exploits/modules"},
+    {"name": "msf_use", "description": "Select and configure module"},
+    {"name": "msf_exploit", "description": "Run exploit"},
+    {"name": "msf_sessions", "description": "List active sessions"},
+    {"name": "msf_session_command", "description": "Run command in session"},
+    {"name": "msf_payloads", "description": "List available payloads"},
+    {"name": "msf_post", "description": "Run post-exploitation module"},
+    {"name": "msf_auxiliary", "description": "Run auxiliary module"},
+    {"name": "msf_db_hosts", "description": "List hosts in workspace"},
+    {"name": "msf_db_vulns", "description": "List vulnerabilities found"}
+  ],
+  "optional": true,
+  "requires": "Metasploit Framework with MSFRPC enabled"
+}

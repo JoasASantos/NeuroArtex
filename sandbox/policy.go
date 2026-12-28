@@ -17,7 +17,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/internal/managementnet"
+	"github.com/BaaRai/NeuroArtex/internal/managementnet"
 	"golang.org/x/net/idna"
 )
 

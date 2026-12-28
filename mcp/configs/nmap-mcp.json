@@ -1,0 +1,22 @@
+{
+  "name": "nmap",
+  "description": "Nmap network scanner - port scanning, service detection, vulnerability scanning",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.network.mcp_server"],
+  "tools": [
+    {"name": "nmap_scan", "description": "Port scan target"},
+    {"name": "nmap_service", "description": "Detect services on ports"},
+    {"name": "nmap_os", "description": "OS fingerprinting"},
+    {"name": "nmap_vuln", "description": "Run vulnerability scripts"},
+    {"name": "nmap_dns", "description": "DNS enumeration"},
+    {"name": "nmap_smb", "description": "SMB enumeration"},
+    {"name": "nmap_http", "description": "HTTP enumeration"},
+    {"name": "nmap_ssl", "description": "SSL/TLS audit"},
+    {"name": "masscan_scan", "description": "Fast port scan with masscan"},
+    {"name": "ping_sweep", "description": "Host discovery"},
+    {"name": "traceroute", "description": "Network path tracing"}
+  ],
+  "env": {"NMAP_PATH": "/usr/bin/nmap", "MASSCAN_PATH": "/usr/bin/masscan"},
+  "optional": true
+}

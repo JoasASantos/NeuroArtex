@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/landlock"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/BaaRai/NeuroArtex/landlock"
+	"github.com/BaaRai/NeuroArtex/sandbox"
 )
 
 // TestFormatSandboxOutputKeepsThePolicyLineVisible covers the oversized-output

@@ -1,0 +1,72 @@
+/*
+label: NeuroArtex
+value: neuroartex
+*/
+
+:root[data-theme-preset="neuroartex"] {
+  --background: #f4f6fa;
+  --foreground: #0f1729;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #6d28d9;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e0f7;
+  --secondary-foreground: #2e1065;
+  --muted: #eee8f8;
+  --muted-foreground: #5b4a7a;
+  --accent: #c4b5fd;
+  --accent-foreground: #1e0a4a;
+  --destructive: #dc2626;
+  --border: #c8bfe0;
+  --input: #8b7eaa;
+  --ring: #7c3aed;
+  --chart-1: #7c3aed;
+  --chart-2: #06b6d4;
+  --chart-3: #f43f5e;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  --sidebar: #ede6f8;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark:root[data-theme-preset="neuroartex"] {
+  --background: #0a0b14;
+  --foreground: #e8e4f0;
+  --card: #12131f;
+  --card-foreground: var(--foreground);
+  --popover: #161828;
+  --popover-foreground: var(--foreground);
+  --primary: #a78bfa;
+  --primary-foreground: #0f0520;
+  --secondary: #1e1b3a;
+  --secondary-foreground: #e8e4f0;
+  --muted: #1a1830;
+  --muted-foreground: #9b8fc0;
+  --accent: #2d1f5e;
+  --accent-foreground: #c4b5fd;
+  --destructive: #ff6b6b;
+  --border: #2a2548;
+  --input: #4a3f72;
+  --ring: #a78bfa;
+  --chart-1: #a78bfa;
+  --chart-2: #22d3ee;
+  --chart-3: #fb7185;
+  --chart-4: #fbbf24;
+  --chart-5: #34d399;
+  --sidebar: #0e0f1c;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}

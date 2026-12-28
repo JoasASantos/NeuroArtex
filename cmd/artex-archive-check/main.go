@@ -6,14 +6,14 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
-	"github.com/Autumn-27/artex/internal/clihelp"
+	"github.com/BaaRai/NeuroArtex/internal/clihelp"
 	"log"
 	"log/slog"
 	"os"
 	"path/filepath"
 	"time"
 
-	"github.com/Autumn-27/artex/archivestore"
+	"github.com/BaaRai/NeuroArtex/archivestore"
 )
 
 func main() {

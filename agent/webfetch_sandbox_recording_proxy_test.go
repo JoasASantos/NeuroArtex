@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/BaaRai/NeuroArtex/sandbox"
 )
 
 // registerRecordingProxy registers proxyURL as the recording proxy for one

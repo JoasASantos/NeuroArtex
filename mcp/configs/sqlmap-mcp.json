@@ -1,0 +1,18 @@
+{
+  "name": "sqlmap",
+  "description": "SQLMap SQL injection detection and exploitation",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.sqlmap.mcp_server"],
+  "tools": [
+    {"name": "sqlmap_test", "description": "Test URL for SQL injection"},
+    {"name": "sqlmap_dump", "description": "Dump database contents"},
+    {"name": "sqlmap_dbs", "description": "Enumerate databases"},
+    {"name": "sqlmap_tables", "description": "Enumerate tables"},
+    {"name": "sqlmap_columns", "description": "Enumerate columns"},
+    {"name": "sqlmap_os_shell", "description": "Get OS shell via SQLi"},
+    {"name": "sqlmap_file_read", "description": "Read file through SQLi"}
+  ],
+  "env": {"SQLMAP_PATH": "/usr/local/bin/sqlmap"},
+  "optional": true
+}
