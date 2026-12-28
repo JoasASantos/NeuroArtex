@@ -214,7 +214,7 @@ export default function KillChainPlannerPage() {
               ))}
             </select>
             <Input
-              placeholder="Target (IP, domain, or scope)"
+              placeholder={t("Target (IP, domain, or scope)")}
               value={target}
               onChange={(e) => setTarget(e.target.value)}
               className="max-w-xs"

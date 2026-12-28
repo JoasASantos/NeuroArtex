@@ -285,21 +285,21 @@ export default function EngagementSettingsPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <Toggle
-              label="Enable Voting"
-              description="Require multiple agents to agree on findings"
+              label={t("Enable Voting")}
+              description={t("Require multiple agents to agree on findings")}
               checked={votingEnabled}
               onChange={setVotingEnabled}
             />
             {votingEnabled && (
               <>
                 <SelectField
-                  label="Strategy"
+                  label={t("Strategy")}
                   value={votingStrategy}
                   options={["Majority", "Unanimous", "Weighted", "Quorum"]}
                   onChange={setVotingStrategy}
                 />
                 <SelectField
-                  label="Minimum Voters"
+                  label={t("Minimum Voters")}
                   value={minVoters}
                   options={["2", "3", "4", "5"]}
                   onChange={setMinVoters}
@@ -324,15 +324,15 @@ export default function EngagementSettingsPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <Toggle
-              label="Enable Kill Chain Planner"
-              description="Automated kill chain execution from recon to actions"
+              label={t("Enable Kill Chain Planner")}
+              description={t("Automated kill chain execution from recon to actions")}
               checked={killChainEnabled}
               onChange={setKillChainEnabled}
             />
             {killChainEnabled && (
               <>
                 <SelectField
-                  label="Strategy"
+                  label={t("Strategy")}
                   value={killChainStrategy}
                   options={["Aggressive", "Stealth", "Balanced"]}
                   onChange={setKillChainStrategy}
@@ -416,20 +416,20 @@ export default function EngagementSettingsPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <Toggle
-              label="Persistent Memory"
-              description="Store engagement context in PostgreSQL for resume"
+              label={t("Persistent Memory")}
+              description={t("Store engagement context in PostgreSQL for resume")}
               checked={persistentMemory}
               onChange={setPersistentMemory}
             />
             <Toggle
-              label="Shared Memory"
-              description="Share context between workers during engagement"
+              label={t("Shared Memory")}
+              description={t("Share context between workers during engagement")}
               checked={sharedMemory}
               onChange={setSharedMemory}
             />
             <Toggle
-              label="Self-Learning"
-              description="Learn from past engagements to improve future results"
+              label={t("Self-Learning")}
+              description={t("Learn from past engagements to improve future results")}
               checked={selfLearning}
               onChange={setSelfLearning}
             />
@@ -464,14 +464,14 @@ export default function EngagementSettingsPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <Toggle
-              label="Enable Routing"
-              description="Route tasks to best-fit models"
+              label={t("Enable Routing")}
+              description={t("Route tasks to best-fit models")}
               checked={routingEnabled}
               onChange={setRoutingEnabled}
             />
             {routingEnabled && (
               <SelectField
-                label="Default Strategy"
+                label={t("Default Strategy")}
                 value={routingStrategy}
                 options={[
                   "round_robin",
@@ -484,8 +484,8 @@ export default function EngagementSettingsPage() {
               />
             )}
             <Toggle
-              label="Enable Fallback"
-              description="Fallback to alternative models on failure"
+              label={t("Enable Fallback")}
+              description={t("Fallback to alternative models on failure")}
               checked={fallbackEnabled}
               onChange={setFallbackEnabled}
             />
@@ -508,20 +508,20 @@ export default function EngagementSettingsPage() {
           <CardContent>
             <div className="grid gap-4 sm:grid-cols-3">
               <Toggle
-                label="Playwright"
-                description="Browser automation engine"
+                label={t("Playwright")}
+                description={t("Browser automation engine")}
                 checked={playwrightEnabled}
                 onChange={setPlaywrightEnabled}
               />
               <Toggle
-                label="DevTools Protocol"
-                description="Chrome DevTools integration"
+                label={t("DevTools Protocol")}
+                description={t("Chrome DevTools integration")}
                 checked={devtoolsEnabled}
                 onChange={setDevtoolsEnabled}
               />
               <Toggle
-                label="Headless Mode"
-                description="Run browsers without GUI"
+                label={t("Headless Mode")}
+                description={t("Run browsers without GUI")}
                 checked={headless}
                 onChange={setHeadless}
               />

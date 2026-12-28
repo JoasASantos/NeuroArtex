@@ -5,14 +5,18 @@ import {
   Bot,
   Brain,
   Bug,
+  CircleDot,
   ClipboardList,
   Cpu,
   Crosshair,
+  Flame,
   FolderOpen,
   FolderSync,
+  Gauge,
   Globe,
   HardDrive,
   History,
+  Layers,
   LayoutDashboard,
   type LucideIcon,
   MessageSquare,
@@ -21,6 +25,7 @@ import {
   Plug,
   Radio,
   Rocket,
+  Route,
   ScrollText,
   Send,
   Server,
@@ -34,6 +39,7 @@ import {
   Terminal,
   ThumbsUp,
   Users,
+  Webhook,
   Wrench,
   Zap,
 } from "lucide-react";
@@ -113,7 +119,7 @@ export const sidebarItems: NavGroup[] = [
     label: t("Red Team Ops"),
     items: [
       { id: "c2-hub", title: t("C2 Hub"), url: "/redteam/c2", icon: Crosshair },
-      { id: "c2-sessions", title: t("C2 Sessions"), url: "/redteam/c2/sessions", icon: Zap },
+      { id: "c2-sessions", title: t("C2 Sessions"), url: "/redteam/c2/sessions", icon: CircleDot },
       { id: "arsenal", title: t("Arsenal Kit"), url: "/redteam/arsenal", icon: Swords },
       { id: "attack-chains", title: t("Attack Chains"), url: "/redteam/chains", icon: Rocket },
     ],
@@ -124,7 +130,7 @@ export const sidebarItems: NavGroup[] = [
     items: [
       { id: "mobsf", title: t("MobSF"), url: "/mobile/mobsf", icon: Smartphone },
       { id: "emulators", title: t("Emulators"), url: "/mobile/emulators", icon: HardDrive },
-      { id: "frida", title: t("Frida Hooks"), url: "/mobile/frida", icon: Bug },
+      { id: "frida", title: t("Frida Hooks"), url: "/mobile/frida", icon: Webhook },
       { id: "binary-analysis", title: t("Binary Analysis"), url: "/mobile/binary", icon: Cpu },
     ],
   },
@@ -143,11 +149,12 @@ export const sidebarItems: NavGroup[] = [
     id: 7,
     label: t("Planning & Validation"),
     items: [
-      { id: "kill-chain", title: t("Kill Chain"), url: "/planner", icon: Target },
+      { id: "kill-chain", title: t("Kill Chain"), url: "/planner", icon: Route },
       { id: "gates", title: t("Validation Gates"), url: "/gates", icon: ShieldCheck },
       { id: "voting", title: t("Voting"), url: "/voting", icon: ThumbsUp, badge: "new" },
       { id: "engagement-settings", title: t("Engagement Settings"), url: "/settings/engagement", icon: Settings2 },
-      { id: "deep-mode", title: t("Deep Mode"), url: "/settings/deep-mode", icon: Zap, badge: "new" },
+      { id: "deep-mode", title: t("Deep Mode"), url: "/settings/deep-mode", icon: Flame, badge: "new" },
+      { id: "browser-pentest", title: t("Browser Pentest"), url: "/tools/browser", icon: Monitor },
     ],
   },
   {
@@ -155,19 +162,14 @@ export const sidebarItems: NavGroup[] = [
     label: t("Workers"),
     items: [
       { id: "worker-pool", title: t("Worker Pool"), url: "/workers/pool", icon: Server },
-      { id: "worker-models", title: t("Model Config"), url: "/workers/models", icon: Brain },
-      { id: "worker-queue", title: t("Job Queue"), url: "/workers/queue", icon: Activity },
+      { id: "worker-models", title: t("Model Config"), url: "/workers/models", icon: Layers },
+      { id: "worker-queue", title: t("Job Queue"), url: "/workers/queue", icon: Gauge },
       { id: "worker-sessions", title: t("Sessions"), url: "/workers/sessions", icon: History },
       { id: "subscriptions", title: t("Subscriptions"), url: "/workers/subscriptions", icon: Users },
     ],
   },
   {
     id: 9,
-    label: t("Tools & Automation"),
-    items: [{ id: "browser-pentest", title: t("Browser Pentest"), url: "/tools/browser", icon: Monitor }],
-  },
-  {
-    id: 10,
     label: t("Guardrails"),
     items: [
       { id: "intercept", title: t("Interception Rules"), url: "/system/intercept", icon: ShieldAlert },
@@ -176,7 +178,7 @@ export const sidebarItems: NavGroup[] = [
     ],
   },
   {
-    id: 11,
+    id: 10,
     label: t("Administration"),
     items: [
       { id: "notify", title: t("Notifications"), url: "/system/notify", icon: BellRing },

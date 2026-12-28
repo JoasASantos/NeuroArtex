@@ -302,7 +302,7 @@ export default function ValidationGatesPage() {
                           </div>
                           <div className="mt-1">
                             <div className="mb-1 flex items-center justify-between text-xs">
-                              <span className="text-muted-foreground">Confidence</span>
+                              <span className="text-muted-foreground">{t("Confidence")}</span>
                               <span>{vote.confidence}%</span>
                             </div>
                             <div className="h-1.5 w-full rounded-full bg-muted">
