@@ -85,8 +85,44 @@ NeuroArtex is the enhanced evolution of ARTEX, an autonomous red team and penetr
 | /opt/neurosploit-rs | Agents | 533 offensive agents, MCP config patterns |
 | /opt/Synapse | Workers | Worker/orchestration patterns, SDK patterns |
 
+### Phase 5: Advanced Tools & Multi-Model (COMPLETED)
+- [x] Radare2 client (`tools/radare2/client.py`) — 18 binary analysis methods
+- [x] Frida Advanced (`tools/frida/advanced.py`) — 19 methods (live attach, stalker, memory dump)
+- [x] Playwright Bridge (`tools/browser/playwright_bridge.py`) — 17 web pentest methods
+- [x] DevTools CDP Client (`tools/browser/devtools.py`) — 20 methods via WebSocket
+- [x] Multi-model router (`workers/router.go`) — 5 routing strategies, 8 providers
+- [x] Fallback chains (`workers/fallback.go`) — exponential backoff, per-worker-type chains
+- [x] Session continuity (`workers/session.go`) — checkpoint/resume with conversation history
+- [x] Multi-model config (`workers/multimodel.go`) — 14 pre-configured endpoints
+- [x] Updated Binary Analysis page with Radare2 console
+- [x] New Model Config page (3 tabs: Worker Models, Routing & Fallback, Providers)
+- [x] New Worker Sessions page with pause/resume/checkpoint
+- [x] New Browser Automation page (Playwright + DevTools tabs)
+
+### Phase 6: Engagement Execution & Validation (COMPLETED)
+- [x] Persistent memory system (`memory/store.go`) — shared memory bus, pub/sub
+- [x] PostgreSQL migrations (`memory/migrations/001_memory.sql`) — 10 tables
+- [x] Self-learning engine (`learning/engine.go`) — technique suggestions, pattern identification
+- [x] Validation gates (`gates/`) — false positive, exploitation, path discovery auto-validators
+- [x] Multi-agent voting system (`voting/consensus.go`) — majority, unanimous, weighted, quorum
+- [x] Cyber kill chain planner (`planner/killchain.go`) — 7 phases, step dependencies
+- [x] Kill chain templates (`planner/templates.go`) — web app, infrastructure, AD, cloud presets
+- [x] ADB bridge (`tools/adb/bridge.py`) — 35 methods for Android pentest
+- [x] Network scanner (`tools/network/scanner.py`) — Nmap, Masscan, Nuclei integration
+- [x] WAF evasion (`tools/evasion/waf_bypass.py`) — bypass detection & evasion techniques
+- [x] Honeypot detector (`tools/evasion/honeypot_detector.py`) — deception identification
+- [x] HTTP client (`tools/http/client.py`) — custom HTTP with proxy/auth support
+- [x] MCP tool configs for all new tools (13 config files)
+- [x] Frontend: Kill Chain Planner page — visual kill chain with phase tracking
+- [x] Frontend: Validation Gates page — gate management with evidence/votes
+- [x] Frontend: Voting page — multi-agent consensus sessions
+- [x] Frontend: Engagement Settings page — feature toggles for all capabilities
+- [x] Sidebar updated with Planning & Validation group
+
 ## Git History
 1. `c94bf24` — Initial: import ARTEX latest as base
 2. `76248b4` — feat: backend enhancements (C2, mobile, workers, MCP, subscription)
 3. `02bd599` — docs: comprehensive README
-4. Next: MEMORY.md, PROMPT.md, GitHub push
+4. `89290b3` — docs: MEMORY.md + PROMPT.md
+5. `5c20810` — feat: Radare2, Frida, Playwright, DevTools, multi-model routing, screenshots
+6. `1b4ba80` — feat: persistent memory, validation gates, voting, kill chain, ADB, network scanner
