@@ -51,7 +51,6 @@ import {
   Users,
   Webhook,
   Wrench,
-  Zap,
 } from "lucide-react";
 
 import { t } from "@/i18n";
@@ -139,13 +138,19 @@ export const sidebarItems: NavGroup[] = [
       { id: "edr-evasion", title: t("EDR Evasion"), url: "/redteam/evasion", icon: ShieldOff, badge: "new" as NavBadge },
       { id: "ad-attack-path", title: t("AD Attack Path"), url: "/redteam/adpath", icon: Route, badge: "new" as NavBadge },
       { id: "credential-intel", title: t("Credential Intel"), url: "/redteam/credint", icon: Key, badge: "new" as NavBadge },
-      { id: "api-fuzzer", title: t("API Fuzzer"), url: "/tools/fuzzer", icon: Zap, badge: "new" as NavBadge },
-      { id: "traffic-manip", title: t("Traffic Manipulation"), url: "/function/traffic", icon: ArrowLeftRight },
       { id: "pivoting", title: t("Autonomous Pivoting"), url: "/redteam/pivot", icon: Network, badge: "new" as NavBadge },
       { id: "lolbins", title: t("LOLBins Engine"), url: "/redteam/lolbins", icon: Terminal, badge: "new" as NavBadge },
       { id: "container-k8s", title: t("Container & K8s"), url: "/redteam/container", icon: Container, badge: "new" as NavBadge },
       { id: "cloud-privesc", title: t("Cloud Privesc"), url: "/redteam/cloud", icon: Cloud, badge: "new" as NavBadge },
-      { id: "oob-burp", title: t("OOB & Burp Suite"), url: "/redteam/oob", icon: Globe, badge: "new" as NavBadge },
+    ],
+  },
+  {
+    id: 11,
+    label: t("Security Tools"),
+    items: [
+      { id: "api-fuzzer-tools", title: t("API Fuzzer"), url: "/tools/fuzzer", icon: Bug, badge: "new" as NavBadge },
+      { id: "traffic-manip", title: t("Traffic Manipulation"), url: "/redteam/traffic", icon: ArrowLeftRight, badge: "new" as NavBadge },
+      { id: "oob-burp", title: t("OOB & Burp Suite"), url: "/redteam/oob", icon: Radio, badge: "new" as NavBadge },
     ],
   },
   {
