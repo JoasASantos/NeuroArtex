@@ -1,132 +1,486 @@
 "use client";
 
 import * as React from "react";
-
-import { KeyIcon, LockIcon, ShieldIcon, SprayCanIcon, TicketIcon, ZapIcon } from "lucide-react";
-
+import {
+  AlertTriangleIcon,
+  KeyIcon,
+  LinkIcon,
+  PlayIcon,
+  PlusIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  UserIcon,
+  ZapIcon,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { t } from "@/i18n";
 
-const MOCK_CREDENTIALS = [
-  { id: "c-1", username: "admin", domain: "corp.local", type: "ntlm", source: "LSASS Dump (DC01)", timestamp: "2024-12-28T10:30:00Z", valid: true },
-  { id: "c-2", username: "svc-sql", domain: "corp.local", type: "plaintext", source: "Group Policy Preferences", timestamp: "2024-12-28T10:15:00Z", valid: true },
-  { id: "c-3", username: "jsmith", domain: "corp.local", type: "kerberos", source: "Kerberoast (SPN)", timestamp: "2024-12-28T09:45:00Z", valid: true },
-  { id: "c-4", username: "DA-Admin", domain: "corp.local", type: "ntlm", source: "DCSync", timestamp: "2024-12-28T11:00:00Z", valid: true },
-  { id: "c-5", username: "web-app-sa", domain: "azure", type: "token", source: "IMDS Token Theft", timestamp: "2024-12-28T08:30:00Z", valid: false },
-  { id: "c-6", username: "admin", domain: "corp.local", type: "certificate", source: "ADCS ESC1 (Certipy)", timestamp: "2024-12-28T11:30:00Z", valid: true },
-];
+type TabId = "vault" | "analysis" | "spray" | "correlations";
 
-const SPRAY_CONFIG = { protocol: "SMB", targetCount: 247, passwords: ["Summer2024!", "Welcome1!", "Password123", "Corp2024!"], delay: 30, jitter: 15, status: "idle" };
-
-const CERT_ABUSE_TECHNIQUES = [
-  { id: "ca-1", name: "Shadow Credentials", desc: "Add msDS-KeyCredentialLink to target for PKINIT auth", status: "available" },
-  { id: "ca-2", name: "UnPAC the Hash", desc: "Recover NT hash from PKINIT certificate authentication", status: "available" },
-  { id: "ca-3", name: "Certipy ESC1 Exploit", desc: "Request certificate with SAN for target user", status: "ready" },
-  { id: "ca-4", name: "Golden Certificate", desc: "Forge certificates with stolen CA private key", status: "requires-ca-key" },
-  { id: "ca-5", name: "RBCD via Certificate", desc: "Resource-based constrained delegation with cert auth", status: "available" },
-];
-
-const TOKEN_REPLAY_LOG = [
-  { time: "11:32:15", action: "Captured Kerberos TGT", target: "DA-Admin", result: "success" },
-  { time: "11:32:18", action: "Pass-the-Ticket to DC01", target: "DC01.corp.local", result: "success" },
-  { time: "11:32:22", action: "DCSync replication", target: "corp.local", result: "success" },
-  { time: "11:32:45", action: "Silver Ticket for CIFS", target: "FILE-SRV", result: "success" },
-  { time: "11:33:01", action: "Overpass-the-Hash", target: "svc-sql", result: "pending" },
-];
-
-function CredTypeBadge({ type }: { type: string }) {
-  const colors: Record<string, string> = { plaintext: "bg-red-500/10 text-red-500", ntlm: "bg-orange-500/10 text-orange-500", kerberos: "bg-purple-500/10 text-purple-500", certificate: "bg-blue-500/10 text-blue-500", token: "bg-green-500/10 text-green-500" };
-  return <span className={`rounded px-1.5 py-0.5 font-mono text-xs font-semibold ${colors[type] ?? ""}`}>{type}</span>;
+interface Credential {
+  id: string;
+  username: string;
+  domain: string;
+  source: string;
+  type: "NTLM" | "Cleartext" | "Kerberos" | "Certificate" | "Token" | "SSH Key";
+  strength: "weak" | "medium" | "strong" | "unknown";
+  lastSeen: string;
 }
 
+interface PasswordPattern {
+  pattern: string;
+  count: number;
+  percentage: number;
+  examples: string[];
+}
+
+interface SprayResult {
+  target: string;
+  username: string;
+  status: "success" | "locked" | "failed" | "timeout";
+  protocol: string;
+  timestamp: string;
+}
+
+interface Correlation {
+  username: string;
+  services: string[];
+  passwordMatch: "exact" | "similar" | "variation";
+  riskLevel: "critical" | "high" | "medium";
+}
+
+const MOCK_CREDENTIALS: Credential[] = [
+  { id: "CRD-001", username: "admin", domain: "corp.local", source: "LSASS Dump", type: "NTLM", strength: "strong", lastSeen: "2024-12-28" },
+  { id: "CRD-002", username: "svc-sql", domain: "corp.local", source: "Kerberoast", type: "Cleartext", strength: "weak", lastSeen: "2024-12-28" },
+  { id: "CRD-003", username: "j.smith", domain: "corp.local", source: "NTDS.dit", type: "NTLM", strength: "medium", lastSeen: "2024-12-27" },
+  { id: "CRD-004", username: "backup-svc", domain: "corp.local", source: "GPP Passwords", type: "Cleartext", strength: "weak", lastSeen: "2024-12-27" },
+  { id: "CRD-005", username: "web-admin", domain: "dmz.corp.local", source: "Config File", type: "Cleartext", strength: "weak", lastSeen: "2024-12-26" },
+  { id: "CRD-006", username: "deploy", domain: "dev.corp.local", source: "SSH Agent", type: "SSH Key", strength: "strong", lastSeen: "2024-12-26" },
+  { id: "CRD-007", username: "Exchange$", domain: "corp.local", source: "DCSync", type: "NTLM", strength: "unknown", lastSeen: "2024-12-25" },
+  { id: "CRD-008", username: "k.jones", domain: "corp.local", source: "Credential Guard Bypass", type: "Kerberos", strength: "medium", lastSeen: "2024-12-25" },
+  { id: "CRD-009", username: "svc-web", domain: "corp.local", source: "ADCS Certificate", type: "Certificate", strength: "strong", lastSeen: "2024-12-24" },
+  { id: "CRD-010", username: "api-token", domain: "cloud.corp.local", source: "Azure Token Cache", type: "Token", strength: "medium", lastSeen: "2024-12-24" },
+];
+
+const MOCK_PATTERNS: PasswordPattern[] = [
+  { pattern: "Season+Year (e.g., Winter2024)", count: 42, percentage: 18.3, examples: ["Winter2024!", "Summer2024#", "Fall2023$"] },
+  { pattern: "CompanyName+Numbers", count: 38, percentage: 16.5, examples: ["Corp123!", "Corp2024#", "CorpAdmin1"] },
+  { pattern: "Password+Sequence", count: 29, percentage: 12.6, examples: ["Password1!", "P@ssw0rd", "Password123"] },
+  { pattern: "Name+Birth Year", count: 24, percentage: 10.4, examples: ["John1985!", "Sarah90#", "Mike1992$"] },
+  { pattern: "Keyboard Walk", count: 18, percentage: 7.8, examples: ["Qwerty123!", "Qaz2wsx", "1qaz@WSX"] },
+  { pattern: "Dictionary + Leet", count: 15, percentage: 6.5, examples: ["Adm1n!str@t0r", "S3cur1ty!", "H@ck3r2024"] },
+];
+
+const MOCK_SPRAY_RESULTS: SprayResult[] = [
+  { target: "mail.corp.local", username: "j.smith", status: "success", protocol: "OWA", timestamp: "2024-12-28 15:42" },
+  { target: "vpn.corp.local", username: "k.jones", status: "failed", protocol: "LDAP", timestamp: "2024-12-28 15:41" },
+  { target: "rdp-gw.corp.local", username: "admin", status: "locked", protocol: "RDP", timestamp: "2024-12-28 15:40" },
+  { target: "citrix.corp.local", username: "svc-sql", status: "success", protocol: "HTTP", timestamp: "2024-12-28 15:39" },
+  { target: "ssh.dev.corp.local", username: "deploy", status: "timeout", protocol: "SSH", timestamp: "2024-12-28 15:38" },
+  { target: "smb.corp.local", username: "backup-svc", status: "success", protocol: "SMB", timestamp: "2024-12-28 15:37" },
+];
+
+const MOCK_CORRELATIONS: Correlation[] = [
+  { username: "j.smith", services: ["AD (corp.local)", "OWA", "VPN", "Citrix"], passwordMatch: "exact", riskLevel: "critical" },
+  { username: "admin", services: ["AD (corp.local)", "SQL Server", "VMware vCenter"], passwordMatch: "exact", riskLevel: "critical" },
+  { username: "svc-sql", services: ["AD (corp.local)", "MSSQL", "SSRS"], passwordMatch: "exact", riskLevel: "high" },
+  { username: "k.jones", services: ["AD (corp.local)", "GitHub Enterprise", "Jenkins"], passwordMatch: "similar", riskLevel: "high" },
+  { username: "web-admin", services: ["DMZ AD", "Nginx", "Tomcat"], passwordMatch: "variation", riskLevel: "medium" },
+  { username: "deploy", services: ["Dev AD", "GitLab", "Docker Registry", "K8s"], passwordMatch: "exact", riskLevel: "critical" },
+];
+
+const credTypeColor: Record<string, string> = {
+  NTLM: "bg-blue-500/10 text-blue-400",
+  Cleartext: "bg-red-500/10 text-red-400",
+  Kerberos: "bg-purple-500/10 text-purple-400",
+  Certificate: "bg-green-500/10 text-green-400",
+  Token: "bg-cyan-500/10 text-cyan-400",
+  "SSH Key": "bg-orange-500/10 text-orange-400",
+};
+
+const strengthColor: Record<string, string> = {
+  weak: "bg-red-500/10 text-red-400",
+  medium: "bg-yellow-500/10 text-yellow-400",
+  strong: "bg-green-500/10 text-green-400",
+  unknown: "bg-gray-500/10 text-gray-400",
+};
+
+const sprayStatusColor: Record<string, string> = {
+  success: "bg-green-500/10 text-green-400",
+  failed: "bg-gray-500/10 text-gray-400",
+  locked: "bg-red-500/10 text-red-400",
+  timeout: "bg-yellow-500/10 text-yellow-400",
+};
+
+const correlationRiskColor: Record<string, string> = {
+  critical: "bg-red-500/10 text-red-400",
+  high: "bg-orange-500/10 text-orange-400",
+  medium: "bg-yellow-500/10 text-yellow-400",
+};
+
+const matchColor: Record<string, string> = {
+  exact: "text-red-400",
+  similar: "text-orange-400",
+  variation: "text-yellow-400",
+};
+
 export default function CredentialIntelligencePage() {
+  const [activeTab, setActiveTab] = React.useState<TabId>("vault");
+  const [search, setSearch] = React.useState("");
+  const [sprayProtocol, setSprayProtocol] = React.useState("SMB");
+  const [sprayDelay, setSprayDelay] = React.useState(30);
+  const [sprayLockout, setSprayLockout] = React.useState(5);
+
+  const tabs: { id: TabId; label: string }[] = [
+    { id: "vault", label: "Vault" },
+    { id: "analysis", label: "Analysis" },
+    { id: "spray", label: "Spray" },
+    { id: "correlations", label: "Correlations" },
+  ];
+
+  const filteredCreds = MOCK_CREDENTIALS.filter(
+    (c) =>
+      !search ||
+      c.username.toLowerCase().includes(search.toLowerCase()) ||
+      c.domain.toLowerCase().includes(search.toLowerCase()) ||
+      c.source.toLowerCase().includes(search.toLowerCase()),
+  );
+
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-bold text-2xl tracking-tight">{t("Credential Intelligence")}</h1>
-          <p className="text-muted-foreground">{t("Harvest, manage, and replay credentials across the engagement")}</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("Credential Intelligence")}</h1>
+          <p className="text-sm text-muted-foreground">
+            {t("Credential vault, password analysis, spray campaigns, and cross-service correlation")}
+          </p>
         </div>
-        <Button><KeyIcon className="mr-2 h-4 w-4" />{t("Add Credential")}</Button>
+        <Button>
+          <PlusIcon className="mr-2 h-4 w-4" />
+          {t("Add Credentials")}
+        </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card><CardHeader className="flex flex-row items-center justify-between pb-2"><CardTitle className="font-medium text-sm">{t("Credentials")}</CardTitle><KeyIcon className="h-4 w-4 text-muted-foreground" /></CardHeader><CardContent><div className="font-bold text-2xl">{MOCK_CREDENTIALS.length}</div><p className="text-muted-foreground text-xs">{t("harvested credentials")}</p></CardContent></Card>
-        <Card><CardHeader className="flex flex-row items-center justify-between pb-2"><CardTitle className="font-medium text-sm">{t("Valid")}</CardTitle><ShieldIcon className="h-4 w-4 text-muted-foreground" /></CardHeader><CardContent><div className="font-bold text-2xl">{MOCK_CREDENTIALS.filter((c) => c.valid).length}</div><p className="text-muted-foreground text-xs">{t("verified valid")}</p></CardContent></Card>
-        <Card><CardHeader className="flex flex-row items-center justify-between pb-2"><CardTitle className="font-medium text-sm">{t("Spray Targets")}</CardTitle><SprayCanIcon className="h-4 w-4 text-muted-foreground" /></CardHeader><CardContent><div className="font-bold text-2xl">{SPRAY_CONFIG.targetCount}</div><p className="text-muted-foreground text-xs">{t("accounts in scope")}</p></CardContent></Card>
-        <Card><CardHeader className="flex flex-row items-center justify-between pb-2"><CardTitle className="font-medium text-sm">{t("Token Replays")}</CardTitle><TicketIcon className="h-4 w-4 text-muted-foreground" /></CardHeader><CardContent><div className="font-bold text-2xl">{TOKEN_REPLAY_LOG.length}</div><p className="text-muted-foreground text-xs">{t("replay operations")}</p></CardContent></Card>
-      </div>
-
-      <Card>
-        <CardHeader><CardTitle>{t("Credential Store")}</CardTitle><CardDescription>{t("All harvested credentials from the engagement")}</CardDescription></CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {MOCK_CREDENTIALS.map((cred) => (
-              <div key={cred.id} className="flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-accent/50">
-                <div className="flex items-center gap-4">
-                  <KeyIcon className={`h-5 w-5 ${cred.valid ? "text-green-500" : "text-red-500"}`} />
-                  <div><p className="font-medium">{cred.domain}\{cred.username}</p><p className="text-muted-foreground text-sm">{cred.source}</p></div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <CredTypeBadge type={cred.type} />
-                  <Badge variant={cred.valid ? "default" : "destructive"}>{cred.valid ? "Valid" : "Expired"}</Badge>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-4 gap-4">
         <Card>
-          <CardHeader><CardTitle>{t("Password Spray Configuration")}</CardTitle><CardDescription>{t("Configure and launch credential spraying campaigns")}</CardDescription></CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between rounded-lg border p-3"><span className="text-sm">{t("Protocol")}</span><Badge variant="outline">{SPRAY_CONFIG.protocol}</Badge></div>
-              <div className="flex items-center justify-between rounded-lg border p-3"><span className="text-sm">{t("Targets")}</span><Badge variant="secondary">{SPRAY_CONFIG.targetCount} accounts</Badge></div>
-              <div className="flex items-center justify-between rounded-lg border p-3"><span className="text-sm">{t("Delay / Jitter")}</span><Badge variant="outline">{SPRAY_CONFIG.delay}s +/- {SPRAY_CONFIG.jitter}s</Badge></div>
-              <div className="rounded-lg border p-3">
-                <p className="mb-2 font-medium text-sm">{t("Password List")}</p>
-                <div className="flex flex-wrap gap-1">{SPRAY_CONFIG.passwords.map((pw) => <Badge key={pw} variant="outline" className="font-mono text-xs">{pw}</Badge>)}</div>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <KeyIcon className="h-8 w-8 text-primary" />
+              <div>
+                <p className="text-2xl font-bold">{MOCK_CREDENTIALS.length}</p>
+                <p className="text-xs text-muted-foreground">{t("Credentials Collected")}</p>
               </div>
-              <Button className="w-full"><ZapIcon className="mr-2 h-4 w-4" />{t("Launch Spray")}</Button>
             </div>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader><CardTitle>{t("Certificate Abuse Techniques")}</CardTitle><CardDescription>{t("ADCS and certificate-based attack methods")}</CardDescription></CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              {CERT_ABUSE_TECHNIQUES.map((ca) => (
-                <div key={ca.id} className="rounded-lg border p-3 transition-colors hover:bg-accent/50">
-                  <div className="flex items-center justify-between"><p className="font-medium text-sm">{ca.name}</p><Badge variant={ca.status === "ready" ? "default" : ca.status === "available" ? "secondary" : "outline"}>{ca.status}</Badge></div>
-                  <p className="mt-1 text-muted-foreground text-xs">{ca.desc}</p>
-                </div>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <LinkIcon className="h-8 w-8 text-purple-400" />
+              <div>
+                <p className="text-2xl font-bold">{MOCK_CORRELATIONS.length}</p>
+                <p className="text-xs text-muted-foreground">{t("Correlations")}</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <ZapIcon className="h-8 w-8 text-cyan-400" />
+              <div>
+                <p className="text-2xl font-bold">3</p>
+                <p className="text-xs text-muted-foreground">{t("Spray Campaigns")}</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <AlertTriangleIcon className="h-8 w-8 text-red-400" />
+              <div>
+                <p className="text-2xl font-bold">
+                  {MOCK_CREDENTIALS.filter((c) => c.strength === "weak").length}
+                </p>
+                <p className="text-xs text-muted-foreground">{t("Weak Passwords")}</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="flex rounded-md border">
+          {tabs.map((tab) => (
+            <Button
+              key={tab.id}
+              variant={activeTab === tab.id ? "secondary" : "ghost"}
+              size="sm"
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {t(tab.label)}
+            </Button>
+          ))}
+        </div>
+        {(activeTab === "vault" || activeTab === "correlations") && (
+          <div className="relative flex-1">
+            <SearchIcon className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder={t("Search...")}
+              className="pl-10"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+        )}
+      </div>
+
+      {activeTab === "vault" && (
+        <div className="rounded-md border">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b bg-muted/50">
+                <th className="p-3 text-left text-sm font-medium">{t("ID")}</th>
+                <th className="p-3 text-left text-sm font-medium">{t("Username")}</th>
+                <th className="p-3 text-left text-sm font-medium">{t("Domain")}</th>
+                <th className="p-3 text-left text-sm font-medium">{t("Source")}</th>
+                <th className="p-3 text-left text-sm font-medium">{t("Type")}</th>
+                <th className="p-3 text-left text-sm font-medium">{t("Strength")}</th>
+                <th className="p-3 text-left text-sm font-medium">{t("Last Seen")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredCreds.map((cred) => (
+                <tr key={cred.id} className="border-b transition-colors hover:bg-muted/30">
+                  <td className="p-3 font-mono text-xs text-muted-foreground">{cred.id}</td>
+                  <td className="p-3">
+                    <div className="flex items-center gap-2">
+                      <UserIcon className="h-4 w-4 text-muted-foreground" />
+                      <span className="font-mono text-sm">{cred.username}</span>
+                    </div>
+                  </td>
+                  <td className="p-3 text-sm text-muted-foreground">{cred.domain}</td>
+                  <td className="p-3">
+                    <Badge variant="outline" className="text-xs">{cred.source}</Badge>
+                  </td>
+                  <td className="p-3">
+                    <Badge className={credTypeColor[cred.type]}>{cred.type}</Badge>
+                  </td>
+                  <td className="p-3">
+                    <Badge className={strengthColor[cred.strength]}>{cred.strength}</Badge>
+                  </td>
+                  <td className="p-3 text-xs text-muted-foreground">{cred.lastSeen}</td>
+                </tr>
               ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      )}
 
-      <Card>
-        <CardHeader><CardTitle>{t("Token Replay Log")}</CardTitle><CardDescription>{t("Kerberos ticket and token replay operations")}</CardDescription></CardHeader>
-        <CardContent>
-          <div className="space-y-2">
-            {TOKEN_REPLAY_LOG.map((entry, i) => (
-              <div key={i} className="flex items-center justify-between rounded-lg border p-3 transition-colors hover:bg-accent/50">
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-muted-foreground text-xs">{entry.time}</span>
-                  <div><p className="font-medium text-sm">{entry.action}</p><p className="text-muted-foreground text-xs">{entry.target}</p></div>
-                </div>
-                <Badge variant={entry.result === "success" ? "default" : "secondary"}>{entry.result}</Badge>
-              </div>
-            ))}
+      {activeTab === "analysis" && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-3 gap-4">
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <p className="text-3xl font-bold text-red-400">42.4%</p>
+                <p className="text-sm text-muted-foreground">{t("Weak Passwords")}</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <p className="text-3xl font-bold text-yellow-400">3.2</p>
+                <p className="text-sm text-muted-foreground">{t("Avg Entropy (bits/char)")}</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <p className="text-3xl font-bold text-orange-400">28.7%</p>
+                <p className="text-sm text-muted-foreground">{t("Reused Passwords")}</p>
+              </CardContent>
+            </Card>
           </div>
-        </CardContent>
-      </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t("Password Patterns Detected")}</CardTitle>
+              <CardDescription>{t("Common patterns found across collected credentials")}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {MOCK_PATTERNS.map((pattern) => (
+                  <div key={pattern.pattern} className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">{pattern.pattern}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {pattern.count} ({pattern.percentage}%)
+                      </span>
+                    </div>
+                    <div className="h-2 rounded-full bg-muted">
+                      <div
+                        className="h-2 rounded-full bg-primary"
+                        style={{ width: `${pattern.percentage}%` }}
+                      />
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {pattern.examples.map((ex) => (
+                        <Badge key={ex} variant="outline" className="font-mono text-xs">
+                          {ex}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {activeTab === "spray" && (
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t("Spray Configuration")}</CardTitle>
+              <CardDescription>{t("Configure password spray parameters")}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t("Target Hosts")}</label>
+                <Input placeholder="e.g., 10.10.10.0/24, mail.corp.local" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t("Protocol")}</label>
+                <div className="flex flex-wrap gap-2">
+                  {["SMB", "LDAP", "OWA", "RDP", "SSH", "HTTP", "WinRM", "MSSQL"].map((proto) => (
+                    <Button
+                      key={proto}
+                      variant={sprayProtocol === proto ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setSprayProtocol(proto)}
+                    >
+                      {proto}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">{t("Lockout Threshold")}</label>
+                  <Input
+                    type="number"
+                    min={1}
+                    value={sprayLockout}
+                    onChange={(e) => setSprayLockout(Number(e.target.value))}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">{t("Delay (seconds)")}</label>
+                  <Input
+                    type="number"
+                    min={0}
+                    value={sprayDelay}
+                    onChange={(e) => setSprayDelay(Number(e.target.value))}
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t("Password List")}</label>
+                <Input placeholder="e.g., Winter2024!, Corp123!, Password1!" />
+              </div>
+              <div className="flex gap-2">
+                <Button>
+                  <PlayIcon className="mr-2 h-4 w-4" />
+                  {t("Start Spray")}
+                </Button>
+                <Button variant="outline">
+                  <RefreshCwIcon className="mr-2 h-4 w-4" />
+                  {t("Generate Passwords")}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t("Recent Spray Results")}</CardTitle>
+              <CardDescription>{t("Latest credential spray campaign results")}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {MOCK_SPRAY_RESULTS.map((result, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center justify-between rounded-md border p-3 transition-colors hover:bg-muted/30"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-sm">{result.username}</span>
+                        <span className="text-xs text-muted-foreground">@</span>
+                        <span className="text-sm text-muted-foreground">{result.target}</span>
+                      </div>
+                      <div className="mt-1 flex items-center gap-2">
+                        <Badge variant="outline" className="text-xs">{result.protocol}</Badge>
+                        <span className="text-xs text-muted-foreground">{result.timestamp}</span>
+                      </div>
+                    </div>
+                    <Badge className={sprayStatusColor[result.status]}>{result.status}</Badge>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {activeTab === "correlations" && (
+        <div className="space-y-4">
+          {MOCK_CORRELATIONS.filter(
+            (c) =>
+              !search ||
+              c.username.toLowerCase().includes(search.toLowerCase()) ||
+              c.services.some((s) => s.toLowerCase().includes(search.toLowerCase())),
+          ).map((corr) => (
+            <Card key={corr.username}>
+              <CardContent className="py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                      <UserIcon className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-sm font-medium">{corr.username}</p>
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {corr.services.map((svc) => (
+                          <Badge key={svc} variant="outline" className="text-xs">{svc}</Badge>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="text-right">
+                      <p className="text-xs text-muted-foreground">{t("Password Match")}</p>
+                      <p className={`text-sm font-bold ${matchColor[corr.passwordMatch]}`}>
+                        {corr.passwordMatch}
+                      </p>
+                    </div>
+                    <Badge className={correlationRiskColor[corr.riskLevel]}>{corr.riskLevel}</Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
