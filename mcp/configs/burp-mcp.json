@@ -1,17 +1,33 @@
 {
   "name": "burpsuite",
-  "description": "Burp Suite integration - proxy, scanner, repeater, intruder",
+  "description": "Burp Suite Professional integration — scanner, repeater, intruder, sitemap, proxy history, scope management, issue export",
   "transport": "http",
   "url": "http://localhost:1337/api",
+  "config": {
+    "base_url": "http://127.0.0.1:1337",
+    "api_key": "",
+    "timeout_seconds": 30
+  },
   "tools": [
-    {"name": "burp_scan", "description": "Active scan target"},
-    {"name": "burp_crawl", "description": "Crawl web application"},
-    {"name": "burp_sitemap", "description": "Get sitemap from proxy history"},
-    {"name": "burp_issues", "description": "List discovered issues"},
-    {"name": "burp_repeat", "description": "Repeat request with modifications"},
-    {"name": "burp_intruder", "description": "Run intruder attack"},
-    {"name": "burp_proxy_history", "description": "Get proxy history"}
+    {"name": "burp_scan", "description": "Start active scan on target URLs with optional scope and config"},
+    {"name": "burp_scan_status", "description": "Get scan status and progress by task ID"},
+    {"name": "burp_scan_issues", "description": "Get issues found by a scan task"},
+    {"name": "burp_scan_cancel", "description": "Cancel a running scan"},
+    {"name": "burp_scan_wait", "description": "Wait for scan to complete with timeout"},
+    {"name": "burp_scan_configs", "description": "List available scan configurations"},
+    {"name": "burp_crawl", "description": "Crawl web application to discover content"},
+    {"name": "burp_sitemap", "description": "Get sitemap entries, optionally filtered by URL prefix"},
+    {"name": "burp_repeat", "description": "Send request to Repeater — custom host, port, HTTPS, headers"},
+    {"name": "burp_intruder", "description": "Run Intruder attack — sniper, battering ram, pitchfork, cluster bomb"},
+    {"name": "burp_proxy_history", "description": "Get proxy history entries with optional limit"},
+    {"name": "burp_scope_get", "description": "Get current scope include/exclude rules"},
+    {"name": "burp_scope_set", "description": "Set scope include/exclude rules"},
+    {"name": "burp_scope_add", "description": "Add URL to scope"},
+    {"name": "burp_scope_check", "description": "Check if URL is in scope"},
+    {"name": "burp_export_json", "description": "Export scan issues as JSON"},
+    {"name": "burp_export_csv", "description": "Export scan issues as CSV"},
+    {"name": "burp_version", "description": "Get Burp Suite version info"}
   ],
   "optional": true,
-  "requires": "Burp Suite Professional with REST API enabled"
+  "requires": "Burp Suite Professional with REST API enabled (User Options > Misc > REST API)"
 }
