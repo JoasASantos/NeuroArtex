@@ -1396,6 +1396,13 @@ func (s *Server) apiRoutes() *apiMux {
 	s.handle(mux, "DELETE /api/tools/custom/{key}", perm.Authenticated, s.pgDeleteCustomTool)
 	s.handle(mux, "POST /api/settings/python/detect", perm.Authenticated, s.pgDetectPython)
 	s.handle(mux, "POST /api/tools/{key}/reset", perm.Authenticated, s.pgResetTool)
+	// NeuroArtex C2 management
+	s.handle(mux, "GET /api/neuroartex/c2", perm.Authenticated, s.nxListC2)
+	s.handle(mux, "POST /api/neuroartex/c2", perm.Authenticated, s.nxSaveC2)
+	s.handle(mux, "DELETE /api/neuroartex/c2/{name}", perm.Authenticated, s.nxDeleteC2)
+	s.handle(mux, "POST /api/neuroartex/c2/{name}/test", perm.Authenticated, s.nxTestC2)
+	s.handle(mux, "GET /api/neuroartex/c2/{name}/sessions", perm.Authenticated, s.nxC2Sessions)
+	s.handle(mux, "GET /api/neuroartex/settings", perm.Authenticated, s.nxNeuroArtexSettings)
 	// MCP CRUD
 	s.handle(mux, "GET /api/mcp", perm.Authenticated, s.pgListMCP)
 	s.handle(mux, "POST /api/mcp", perm.Authenticated, s.pgSaveMCP)

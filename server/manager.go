@@ -1434,6 +1434,7 @@ func taskFromPG(pt *pgdb.Task, store *pgdb.ExplorationStore, ic *intercept.Inter
 
 func (m *Manager) taskFromPG(pt *pgdb.Task) *Task {
 	t := taskFromPG(pt, m.pg.Exploration(pt.ExplorationID), m.interceptor)
+	t.Guard.WithRisk(guard.NewRiskEvaluator(m.pg))
 	t.assessmentIdentity = m.taskUserAgents[t.ID]
 	return t
 }

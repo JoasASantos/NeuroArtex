@@ -22,6 +22,7 @@ import (
 	"unicode"
 
 	"github.com/BaaRai/NeuroArtex/intercept"
+	"github.com/BaaRai/NeuroArtex/security/policy"
 	"github.com/Autumn-27/norma/hook"
 )
 
@@ -34,6 +35,11 @@ type AuditEntry struct {
 	Command string `json:"command,omitempty"`
 }
 
+// RiskAssessor is the risk engine as the guard sees it.
+type RiskAssessor interface {
+	Assess(ctx context.Context, tool string, input []byte) *policy.Assessment
+}
+
 // Guard enforces the side-effect policy via agent-core hooks.
 type Guard struct {
 	mu          sync.Mutex
@@ -41,9 +47,55 @@ type Guard struct {
 	attrib      map[string]int // failure attribution counts (Observer / G5)
 	reg         *hook.Registry
 	interceptor *intercept.Interceptor // optional; nil disables user-configured rules
+	risk        RiskAssessor           // optional; nil disables risk assessment
 	targetOnly  bool                   // planner / main agent: built-in deny rules and target gate only, no user rules, no judge, no audit ring
 	gate        targetGate             // the target gate; nil without an interceptor
 }
+
+// WithRisk wires the risk evaluator into the guard chain.
+func (g *Guard) WithRisk(r RiskAssessor) *Guard {
+	g.risk = r
+	return g
+}
+
+// assessRisk runs the assessment and turns its verdict into a hook result.
+func (g *Guard) assessRisk(ctx context.Context, ev hook.Event) (hook.Result, bool) {
+	if g.risk == nil {
+		return hook.Result{}, false
+	}
+	a := g.risk.Assess(ctx, ev.ToolName, ev.Input)
+	if a == nil {
+		return hook.Result{}, false
+	}
+	switch a.Recommended {
+	case "block", "quarantine":
+		return g.block(ev.ToolName, systemBlockMessage("risk assessment: "+a.Level.String()+": "+a.Reason), ""), true
+	case "pause":
+		if g.interceptor == nil {
+			return g.block(ev.ToolName, systemBlockMessage("high risk requires approval: "+a.Reason), ""), true
+		}
+		dec := intercept.Decision{Action: "ask", Message: "risk high: " + a.Reason}
+		ctx = intercept.WithCall(ctx, ev.ToolName, ev.Input)
+		if !g.interceptor.HandleAsk(ctx, intercept.ConvIDFromContext(ctx), dec, ev.ToolName, ev.Input) {
+			return g.block(ev.ToolName, systemBlockMessage("approval denied or timed out"), ""), true
+		}
+		return hook.Result{}, true
+	case "restrict":
+		if !isReadOnlyTool(ev.ToolName) {
+			return g.block(ev.ToolName, systemBlockMessage("risk medium, read-only only: "+a.Reason), ""), true
+		}
+	}
+	return hook.Result{}, false
+}
+
+var nxReadOnlyTools = map[string]bool{
+	"Read": true, "LS": true, "Glob": true, "Grep": true,
+	"WebFetch": true, "web_search": true,
+	"list_assets": true, "list_findings": true, "list_facts": true,
+	"list_companies": true, "graph_overview": true, "get_worker_output": true,
+}
+
+func isReadOnlyTool(name string) bool { return nxReadOnlyTools[name] }
 
 // New creates a Guard without user-configured intercept rules (used for pentest
 // tasks where the Interceptor is not yet available).
@@ -125,7 +177,14 @@ func (g *Guard) preToolUse(ctx context.Context, ev hook.Event) hook.Result {
 		}
 	}
 	if res.Decision != "block" && !decided {
-		// Last: the advisor only ever sees a call that would run.
+		if riskRes, riskDecided := g.assessRisk(ctx, ev); riskDecided {
+			if riskRes.Decision == "block" {
+				return riskRes
+			}
+			decided = true
+		}
+	}
+	if res.Decision != "block" && !decided {
 		if advise, ok := ctx.Value(advisorKey{}).(Advisor); ok {
 			if msg, hold := advise(ctx, ev.ToolName, ev.Input); hold {
 				res = g.block(ev.ToolName, msg, cmd)

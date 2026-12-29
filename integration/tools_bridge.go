@@ -12,6 +12,7 @@ import (
 	"github.com/BaaRai/NeuroArtex/evasion"
 	"github.com/BaaRai/NeuroArtex/lolbins"
 	"github.com/BaaRai/NeuroArtex/oob"
+	"github.com/BaaRai/NeuroArtex/stealth"
 
 	actool "github.com/Autumn-27/norma/tool"
 )
@@ -69,6 +70,7 @@ var allToolNames = []string{
 	"adversary_profile", "ics_skill", "lolbin_lookup",
 	"credential_correlate",
 	"c2_ops", "tool_install", "skill_loader",
+	"honeypot_detect",
 }
 
 // ExtraTools returns CoreTool instances to pass to agent.NewWorker's extra parameter.
@@ -90,9 +92,10 @@ func (tb *ToolsBridge) ExtraTools() []actool.CoreTool {
 		{"lolbin_lookup", tb.lolbinLookupTool, tb.offensive},
 		{"credential_correlate", tb.credentialCorrelateTool, tb.offensive},
 		{"skill_loader", tb.skillLoaderTool, nil},
+		{"honeypot_detect", tb.honeypotDetectTool, nil},
 	}
 	for _, e := range entries {
-		if tb.isEnabled(e.name) && (e.need != nil || e.name == "adversary_profile" || e.name == "ics_skill" || e.name == "skill_loader") {
+		if tb.isEnabled(e.name) && (e.need != nil || e.name == "adversary_profile" || e.name == "ics_skill" || e.name == "skill_loader" || e.name == "honeypot_detect") {
 			tools = append(tools, e.fn())
 		}
 	}
@@ -607,6 +610,41 @@ func loadSkillFile(dir, name string) (actool.Result, error) {
 		return actool.Errorf("skill not found: " + name + " — use list:true to see available options"), nil
 	}
 	return actool.Text(string(data)), nil
+}
+
+func (tb *ToolsBridge) honeypotDetectTool() actool.CoreTool {
+	return actool.Build(actool.Spec{
+		Name:        "neuroartex_honeypot_detect",
+		Description: "Analyze a target for honeypot, decoy, and canary token indicators. Pass response headers, body content, host IP, and open ports. Returns a risk score, detected indicators, and recommendation on whether to proceed with testing.",
+		Schema: map[string]any{
+			"type": "object",
+			"properties": map[string]any{
+				"headers": map[string]any{"type": "object", "description": "HTTP response headers as key-value pairs"},
+				"body":    map[string]any{"type": "string", "description": "Response body content to scan for canary tokens and deception signatures"},
+				"host":    map[string]any{"type": "string", "description": "Target IP or hostname for DNS-based detection"},
+				"ports":   map[string]any{"type": "array", "items": map[string]any{"type": "integer"}, "description": "List of open ports on the target"},
+			},
+		},
+		ReadOnly:   func(_ json.RawMessage) bool { return true },
+		Concurrent: func(_ json.RawMessage) bool { return true },
+		Run: func(_ context.Context, input json.RawMessage, _ *actool.ToolContext) (actool.Result, error) {
+			var args struct {
+				Headers map[string]string `json:"headers"`
+				Body    string            `json:"body"`
+				Host    string            `json:"host"`
+				Ports   []int             `json:"ports"`
+			}
+			if err := json.Unmarshal(input, &args); err != nil {
+				return actool.Errorf("invalid input"), nil
+			}
+			if args.Headers == nil {
+				args.Headers = make(map[string]string)
+			}
+			result := stealth.DetectHoneypot(args.Headers, args.Body, args.Host, args.Ports)
+			out, _ := json.MarshalIndent(result, "", "  ")
+			return actool.Text(string(out)), nil
+		},
+	})
 }
 
 var (
