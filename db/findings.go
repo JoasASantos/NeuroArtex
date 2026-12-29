@@ -960,6 +960,29 @@ func (d *DB) GetFindingContext(ctx context.Context, id int64) (*DBFinding, error
 	return f, nil
 }
 
+// FindingByNodeID returns the finding whose exploration node has the given id,
+// or nil when no row matches.
+func (d *DB) FindingByNodeID(nodeID int64) (*DBFinding, error) {
+	f := &DBFinding{}
+	var aidsJSON string
+	err := d.QueryRow(`SELECT `+findingSelectCols+`, COALESCE(f.report, '')
+		FROM findings f
+		LEFT JOIN tasks t ON f.task_id = t.id
+		WHERE f.node_id = $1`, nodeID).Scan(
+		&f.ID, &f.TaskID, &f.NodeID, &f.VulnClass, &f.Name, &f.Severity,
+		&f.Summary, &f.Evidence, &f.Worker, &aidsJSON, &f.Status, &f.ReportState, &f.CreatedAt,
+		&f.TaskDescription, &f.EvidenceVersion, &f.ReportEvidenceVersion, &f.PoELevel, &f.VerificationStatus, &f.VerificationNote, &f.Counterevidence, &f.ConfidenceRationale, &f.CVSSVector, &f.TrafficCount, &f.Report)
+	if err == sql.ErrNoRows {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	_ = json.Unmarshal([]byte(aidsJSON), &f.AssetIDs)
+	f.Name = ResolveFindingName(f.Name, f.Summary, f.VulnClass)
+	return f, nil
+}
+
 // DeleteFinding removes a finding entirely: the standalone findings row and its
 // originating exploration node (kind='finding'), so it disappears from the
 // findings list, the per-task Findings tab, and the exploration graph alike.

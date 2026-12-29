@@ -1,0 +1,19 @@
+{
+  "name": "wpscan",
+  "description": "WPScan — WordPress vulnerability scanner: plugin/theme enumeration, user brute-force, WPVulnDB integration",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.web.wpscan_mcp"],
+  "tools": [
+    {"name": "wpscan_scan", "description": "Full WordPress scan — version, plugins, themes, users, config backups"},
+    {"name": "wpscan_plugins", "description": "Enumerate installed plugins with version and vulnerability status"},
+    {"name": "wpscan_themes", "description": "Enumerate installed themes with version and vulnerability status"},
+    {"name": "wpscan_users", "description": "Enumerate WordPress users via author archives, REST API, login oracle"},
+    {"name": "wpscan_bruteforce", "description": "Brute-force wp-login.php or XMLRPC with wordlist"},
+    {"name": "wpscan_vulns", "description": "Query WPVulnDB for known vulnerabilities in detected components"},
+    {"name": "wpscan_passwords", "description": "Password attack via XMLRPC multicall for high-speed attempts"}
+  ],
+  "env": {"WPSCAN_PATH": "/usr/bin/wpscan", "WPSCAN_API_TOKEN": ""},
+  "optional": true,
+  "requires": "WPScan (gem install wpscan) — optional API token for WPVulnDB"
+}

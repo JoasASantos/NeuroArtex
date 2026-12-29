@@ -1,4 +1,5 @@
 ---
+mcps: cobalt-strike metasploit impacket
 name: red-team-operations
 description: "Invoke this skill for authorized adversary-simulation and red team engagements: operational planning, OPSEC, execution depth, exploitation chains, detection awareness, cleanup ledgers and reporting. References include red-team doctrine, attack-path chaining and a library of chain playbooks."
 ---

@@ -1,0 +1,20 @@
+{
+  "name": "responder",
+  "description": "Responder — LLMNR, NBT-NS, MDNS poisoner for credential capture, WPAD proxy, rogue auth servers",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.network.responder_mcp"],
+  "tools": [
+    {"name": "responder_start", "description": "Start Responder on specified interface with chosen poisoning protocols"},
+    {"name": "responder_stop", "description": "Stop running Responder instance"},
+    {"name": "responder_logs", "description": "Read captured hashes and credentials from Responder logs"},
+    {"name": "responder_analyze", "description": "Analyze mode — passive listening without poisoning"},
+    {"name": "responder_config", "description": "Get or set Responder.conf options (enable/disable HTTP, SMB, etc.)"},
+    {"name": "responder_hashes", "description": "Export captured NTLMv1/v2 hashes in hashcat/john format"},
+    {"name": "responder_cleartext", "description": "List captured cleartext credentials (HTTP Basic, LDAP, FTP)"},
+    {"name": "multicast_check", "description": "Check if LLMNR/NBT-NS/MDNS are answerable on the network"}
+  ],
+  "env": {"RESPONDER_PATH": "/opt/Responder/Responder.py"},
+  "optional": true,
+  "requires": "Responder (https://github.com/lgandx/Responder) — requires root/sudo for raw sockets"
+}

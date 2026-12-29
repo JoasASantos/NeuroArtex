@@ -1,4 +1,5 @@
 ---
+mcps: burpsuite nuclei subfinder httpx ffuf
 name: bugbounty-hunter
 description: "Invoke this skill when hunting an authorized bug bounty or responsible-disclosure program: scope discipline, high-impact triage, zero false positives, clear root cause, practical reproducible PoC, realistic business impact and report-ready findings. Includes report-quality brief in references/."
 ---

@@ -192,6 +192,8 @@ func (sc *Scheduler) fireFindings(triggers []*db.AgentTrigger) {
 		if e.NodeID > maxID {
 			maxID = e.NodeID
 		}
+		// NeuroArtex: auto-vote hook for finding validation
+		sc.s.neuroartexOnFinding(e)
 		if len(want) == 0 {
 			continue
 		}

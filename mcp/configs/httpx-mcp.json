@@ -1,0 +1,19 @@
+{
+  "name": "httpx",
+  "description": "httpx — fast HTTP probe for alive checking, tech detection, title extraction, status codes, content-length, and screenshots",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.recon.httpx_mcp"],
+  "tools": [
+    {"name": "httpx_probe", "description": "Probe list of hosts/URLs for HTTP(S) availability"},
+    {"name": "httpx_tech", "description": "Detect technologies (Wappalyzer-style fingerprinting)"},
+    {"name": "httpx_title", "description": "Extract page titles from list of URLs"},
+    {"name": "httpx_status", "description": "Get status codes, content-length, response time for URLs"},
+    {"name": "httpx_screenshot", "description": "Take screenshots of web pages (headless Chrome)"},
+    {"name": "httpx_follow", "description": "Follow redirects and report final destination"},
+    {"name": "httpx_hash", "description": "Compute body/header hashes for content comparison"},
+    {"name": "httpx_filter", "description": "Filter results by status code, content-length, title, tech"}
+  ],
+  "env": {"HTTPX_PATH": "/usr/bin/httpx"},
+  "optional": true
+}

@@ -1,4 +1,5 @@
 ---
+mcps: responder impacket
 name: ad-coercion-relay
 description: Force a Windows machine to authenticate to you and relay that authentication — PetitPotam/MS-EFSR, PrinterBug/MS-RPRN, DFSCoerce/MS-DFSNM, ShadowCoerce, WebDAV coercion, and ntlmrelayx to SMB, LDAP/LDAPS (RBCD and shadow credentials), ADCS HTTP enrollment (ESC8), and MSSQL. Use when SMB signing or LDAP channel binding is not enforced, or when a machine account's authentication is needed to escalate.
 ---

@@ -1,4 +1,5 @@
 ---
+mcps: bloodhound crackmapexec impacket
 name: ad-recon-enum
 description: Enumerate an Active Directory domain from zero, from an unauthenticated foothold or with valid credentials — DC and domain discovery, null/guest/anonymous LDAP and SMB, RID cycling, user/group/computer/GPO/OU/trust enumeration, password and Kerberos policy, ADIDNS, SCCM/Exchange/MSSQL discovery, and BloodHound collection. Use at the start of any domain test and whenever a new identity is obtained and the view of the domain must be rebuilt.
 ---

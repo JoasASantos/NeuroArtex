@@ -1,0 +1,17 @@
+{
+  "name": "amass",
+  "description": "OWASP Amass — attack surface mapping via DNS enumeration, ASN discovery, certificate transparency, and data source integration",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.recon.amass_mcp"],
+  "tools": [
+    {"name": "amass_enum", "description": "Active and passive subdomain enumeration with brute-force"},
+    {"name": "amass_intel", "description": "Discover root domains from ASN, CIDR, org name, or reverse whois"},
+    {"name": "amass_track", "description": "Track infrastructure changes between enumerations"},
+    {"name": "amass_db", "description": "Query the Amass graph database for stored enumeration results"},
+    {"name": "amass_viz", "description": "Generate network visualization from enumeration data"},
+    {"name": "amass_config", "description": "Configure data sources and API keys"}
+  ],
+  "env": {"AMASS_PATH": "/usr/bin/amass"},
+  "optional": true
+}

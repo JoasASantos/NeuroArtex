@@ -1,0 +1,30 @@
+{
+  "name": "zaproxy",
+  "description": "OWASP ZAP — web application security scanner: active/passive scan, spider, AJAX spider, fuzzer, authentication, scripting",
+  "transport": "http",
+  "url": "http://localhost:8080/JSON",
+  "config": {
+    "base_url": "http://127.0.0.1:8080",
+    "api_key": "",
+    "timeout_seconds": 60
+  },
+  "tools": [
+    {"name": "zap_spider", "description": "Crawl target web application to discover content and links"},
+    {"name": "zap_ajax_spider", "description": "AJAX-aware spider using headless browser for SPA applications"},
+    {"name": "zap_active_scan", "description": "Active vulnerability scan on target URL with policy selection"},
+    {"name": "zap_passive_scan", "description": "Get passive scan findings from proxied traffic"},
+    {"name": "zap_alerts", "description": "Get all alerts/findings with risk level, confidence, and evidence"},
+    {"name": "zap_scan_status", "description": "Get active scan progress and estimated completion"},
+    {"name": "zap_context", "description": "Create/manage scan contexts with scope, authentication, and users"},
+    {"name": "zap_auth", "description": "Configure authentication (form-based, JSON, script, HTTP/NTLM)"},
+    {"name": "zap_fuzz", "description": "Fuzz specific request parameters with payloads"},
+    {"name": "zap_break", "description": "Set breakpoints to intercept and modify requests/responses"},
+    {"name": "zap_script", "description": "Load and run ZAP scripts (active rules, proxy, authentication)"},
+    {"name": "zap_report", "description": "Generate HTML, XML, JSON, or Markdown report of findings"},
+    {"name": "zap_openapi", "description": "Import OpenAPI/Swagger spec for API scanning"},
+    {"name": "zap_graphql", "description": "Import GraphQL schema for API scanning"},
+    {"name": "zap_session", "description": "Save/load ZAP session for persistent testing"}
+  ],
+  "optional": true,
+  "requires": "OWASP ZAP with API enabled (Options > API > Enable the API)"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "gobuster",
+  "description": "Gobuster — brute-force URIs, DNS subdomains, virtual hosts, S3 buckets, TFTP, and GCS",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.web.gobuster_mcp"],
+  "tools": [
+    {"name": "gobuster_dir", "description": "Directory and file brute-force (dir mode)"},
+    {"name": "gobuster_dns", "description": "DNS subdomain brute-force (dns mode)"},
+    {"name": "gobuster_vhost", "description": "Virtual host discovery (vhost mode)"},
+    {"name": "gobuster_s3", "description": "Open S3 bucket enumeration (s3 mode)"},
+    {"name": "gobuster_fuzz", "description": "Generic fuzzing mode with FUZZ keyword"},
+    {"name": "gobuster_results", "description": "Parse gobuster output and extract findings"}
+  ],
+  "env": {"GOBUSTER_PATH": "/usr/bin/gobuster"},
+  "optional": true
+}

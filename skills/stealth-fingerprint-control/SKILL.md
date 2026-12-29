@@ -1,4 +1,5 @@
 ---
+mcps: waf-evasion
 name: stealth-fingerprint-control
 description: "Invoke this skill when an authorized engagement requires low-fingerprint traffic: realistic User-Agent and header hygiene, pacing and noise profiles, proxy/DNS discipline, disabling ARTEX assessment labels and update checks, and avoiding default scanner signatures. Includes a checklist and tool-specific override guidance."
 ---

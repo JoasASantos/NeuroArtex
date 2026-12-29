@@ -1,4 +1,5 @@
 ---
+mcps: cobalt-strike metasploit
 name: c2-operations
 description: "Invoke this skill for authorized command-and-control operations with Sliver, Adaptix, Cobalt Strike or other C2 frameworks: architecture and redirectors, listeners and profiles, implant generation, session/task management, OPSEC and detection, ARTEX adapter/MCP usage, audit logging and cleanup."
 ---

@@ -1,0 +1,26 @@
+{
+  "name": "crackmapexec",
+  "description": "CrackMapExec / NetExec — network pentesting: SMB, WinRM, LDAP, MSSQL, SSH, RDP, WMI credential spraying and enumeration",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.network.cme_mcp"],
+  "tools": [
+    {"name": "cme_smb", "description": "SMB enumeration, credential spray, command execution, share listing"},
+    {"name": "cme_winrm", "description": "WinRM command execution and credential validation"},
+    {"name": "cme_ldap", "description": "LDAP enumeration — users, groups, ASREProastable, Kerberoastable, delegation, MAQ"},
+    {"name": "cme_mssql", "description": "MSSQL credential validation and query execution"},
+    {"name": "cme_ssh", "description": "SSH credential spray and command execution"},
+    {"name": "cme_rdp", "description": "RDP credential validation and screenshot"},
+    {"name": "cme_wmi", "description": "WMI command execution"},
+    {"name": "cme_spray", "description": "Password spray across protocols with lockout-safe timing"},
+    {"name": "cme_sam", "description": "Dump SAM hashes via SMB"},
+    {"name": "cme_lsa", "description": "Dump LSA secrets via SMB"},
+    {"name": "cme_ntds", "description": "Dump NTDS.dit via DRSUAPI or VSS"},
+    {"name": "cme_spider", "description": "Spider SMB shares for sensitive files (regex pattern matching)"},
+    {"name": "cme_creds", "description": "Query CME credential database for previously found creds"},
+    {"name": "cme_modules", "description": "List and run CME modules (mimikatz, petitpotam, zerologon, etc.)"}
+  ],
+  "env": {"CME_PATH": "/usr/bin/crackmapexec", "NETEXEC_PATH": "/usr/bin/nxc"},
+  "optional": true,
+  "requires": "CrackMapExec or NetExec (pip install crackmapexec or pipx install netexec)"
+}

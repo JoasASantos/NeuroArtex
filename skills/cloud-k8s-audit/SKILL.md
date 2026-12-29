@@ -1,4 +1,5 @@
 ---
+mcps: nmap
 name: cloud-k8s-audit
 description: "Invoke this skill when the task is an authorized configuration audit of Kubernetes, containers or a cloud account: RBAC and least privilege, exposure of Secrets, ConfigMaps and the API server, pod and container posture (capabilities, hostPath, mounted sockets, seccomp, AppArmor), network policies, and cloud metadata service settings (IMDSv1 or IMDSv2)."
 ---

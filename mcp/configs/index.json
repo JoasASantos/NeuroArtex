@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "description": "NeuroArtex MCP Server Configurations for Pentest & RE Tools",
   "configs": [
     {"name": "radare2", "file": "radare2-mcp.json", "category": "reverse_engineering", "required_binary": "radare2"},
@@ -14,18 +14,36 @@
     {"name": "playwright", "file": "playwright-mcp.json", "category": "web", "required_binary": null},
     {"name": "waf-evasion", "file": "waf-evasion-mcp.json", "category": "evasion", "required_binary": null},
     {"name": "bloodhound", "file": "bloodhound-mcp.json", "category": "active_directory", "required_binary": null},
-    {"name": "cobalt-strike", "file": "cobalt-strike-mcp.json", "category": "c2", "required_binary": null}
+    {"name": "cobalt-strike", "file": "cobalt-strike-mcp.json", "category": "c2", "required_binary": null},
+    {"name": "hashcat", "file": "hashcat-mcp.json", "category": "cracking", "required_binary": "hashcat"},
+    {"name": "john", "file": "john-mcp.json", "category": "cracking", "required_binary": "john"},
+    {"name": "responder", "file": "responder-mcp.json", "category": "network", "required_binary": null},
+    {"name": "impacket", "file": "impacket-mcp.json", "category": "exploitation", "required_binary": null},
+    {"name": "crackmapexec", "file": "crackmapexec-mcp.json", "category": "network", "required_binary": null},
+    {"name": "ffuf", "file": "ffuf-mcp.json", "category": "web", "required_binary": "ffuf"},
+    {"name": "gobuster", "file": "gobuster-mcp.json", "category": "web", "required_binary": "gobuster"},
+    {"name": "subfinder", "file": "subfinder-mcp.json", "category": "recon", "required_binary": "subfinder"},
+    {"name": "httpx", "file": "httpx-mcp.json", "category": "recon", "required_binary": "httpx"},
+    {"name": "amass", "file": "amass-mcp.json", "category": "recon", "required_binary": "amass"},
+    {"name": "nikto", "file": "nikto-mcp.json", "category": "web", "required_binary": "nikto"},
+    {"name": "wpscan", "file": "wpscan-mcp.json", "category": "web", "required_binary": "wpscan"},
+    {"name": "zaproxy", "file": "zaproxy-mcp.json", "category": "web", "required_binary": null},
+    {"name": "feroxbuster", "file": "feroxbuster-mcp.json", "category": "web", "required_binary": "feroxbuster"},
+    {"name": "dirsearch", "file": "dirsearch-mcp.json", "category": "web", "required_binary": null},
+    {"name": "wireshark", "file": "wireshark-mcp.json", "category": "network", "required_binary": "tshark"}
   ],
   "categories": {
     "reverse_engineering": "Binary analysis and reverse engineering tools",
     "dynamic_analysis": "Runtime instrumentation and hooking",
-    "network": "Network scanning and enumeration",
-    "web": "Web application testing",
+    "network": "Network scanning, enumeration, and traffic analysis",
+    "web": "Web application testing and content discovery",
     "vulnerability_scanning": "Automated vulnerability detection",
-    "exploitation": "Exploitation frameworks",
+    "exploitation": "Exploitation frameworks and protocol toolkits",
     "mobile": "Mobile device and app testing",
     "evasion": "WAF bypass and evasion",
     "active_directory": "Active Directory attack tools",
-    "c2": "Command and Control frameworks"
+    "c2": "Command and Control frameworks",
+    "cracking": "Password cracking and hash analysis",
+    "recon": "Reconnaissance, subdomain discovery, and attack surface mapping"
   }
 }

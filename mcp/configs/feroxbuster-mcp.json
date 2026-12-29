@@ -1,0 +1,16 @@
+{
+  "name": "feroxbuster",
+  "description": "Feroxbuster — fast recursive content discovery with auto-filtering, auto-tune, and backup file detection",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.web.feroxbuster_mcp"],
+  "tools": [
+    {"name": "ferox_scan", "description": "Recursive directory and file brute-force with auto-calibration"},
+    {"name": "ferox_resume", "description": "Resume interrupted scan from state file"},
+    {"name": "ferox_filter", "description": "Filter results by status code, word count, line count, size, or regex"},
+    {"name": "ferox_extract", "description": "Extract links from page bodies during scanning"},
+    {"name": "ferox_results", "description": "Parse feroxbuster JSON output for findings"}
+  ],
+  "env": {"FEROXBUSTER_PATH": "/usr/bin/feroxbuster"},
+  "optional": true
+}

@@ -1,4 +1,5 @@
 ---
+mcps: bloodhound impacket
 name: ad-acl-delegation-abuse
 description: Escalate inside the domain with the rights you already hold — abusable ACLs (GenericAll, GenericWrite, WriteDacl, WriteOwner, AddMember, ForceChangePassword, AllExtendedRights), shadow credentials, unconstrained/constrained/resource-based Kerberos delegation with S4U2Self and S4U2Proxy, GPO abuse, LAPS and gMSA password reads, DACL abuse on OUs and the domain head, and SCCM/Exchange privilege paths. Use after BloodHound shows an edge from an identity you control.
 ---

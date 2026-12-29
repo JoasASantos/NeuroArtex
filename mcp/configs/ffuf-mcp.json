@@ -1,0 +1,19 @@
+{
+  "name": "ffuf",
+  "description": "ffuf — fast web fuzzer for directory, parameter, vhost, and header fuzzing with filtering",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.web.ffuf_mcp"],
+  "tools": [
+    {"name": "ffuf_dir", "description": "Directory and file brute-force with wordlist and extensions"},
+    {"name": "ffuf_vhost", "description": "Virtual host discovery by fuzzing Host header"},
+    {"name": "ffuf_param", "description": "GET/POST parameter discovery and fuzzing"},
+    {"name": "ffuf_header", "description": "Fuzz HTTP headers for hidden behavior"},
+    {"name": "ffuf_subdomain", "description": "Subdomain discovery via DNS fuzzing"},
+    {"name": "ffuf_custom", "description": "Custom fuzzing with multiple FUZZ keywords and match/filter rules"},
+    {"name": "ffuf_recursive", "description": "Recursive directory discovery with depth limit"},
+    {"name": "ffuf_results", "description": "Parse ffuf JSON output and filter results"}
+  ],
+  "env": {"FFUF_PATH": "/usr/bin/ffuf"},
+  "optional": true
+}

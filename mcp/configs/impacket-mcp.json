@@ -1,0 +1,29 @@
+{
+  "name": "impacket",
+  "description": "Impacket — Python network protocol toolkit: SMB, LDAP, Kerberos, MSSQL, WMI, DCOM, secretsdump, relay attacks",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.network.impacket_mcp"],
+  "tools": [
+    {"name": "impacket_secretsdump", "description": "Dump SAM, LSA secrets, cached creds, NTDS.dit via DRSUAPI or VSS"},
+    {"name": "impacket_psexec", "description": "Remote command execution via SMB service creation"},
+    {"name": "impacket_wmiexec", "description": "Semi-interactive shell via WMI"},
+    {"name": "impacket_smbexec", "description": "Remote command execution via SMB"},
+    {"name": "impacket_atexec", "description": "Execute commands via Task Scheduler"},
+    {"name": "impacket_dcomexec", "description": "Execute commands via DCOM (MMC20, ShellWindows, ShellBrowserWindow)"},
+    {"name": "impacket_ntlmrelayx", "description": "NTLM relay attack — relay captured auth to SMB, LDAP, HTTP, MSSQL"},
+    {"name": "impacket_getST", "description": "Request Kerberos service ticket (S4U2Self, S4U2Proxy, constrained delegation)"},
+    {"name": "impacket_getTGT", "description": "Request TGT with password, hash, or certificate"},
+    {"name": "impacket_kerberoast", "description": "Request SPN service tickets for offline cracking"},
+    {"name": "impacket_asreproast", "description": "AS-REP roast accounts without pre-authentication"},
+    {"name": "impacket_smbclient", "description": "Interactive SMB client for file operations"},
+    {"name": "impacket_mssqlclient", "description": "MSSQL client with xp_cmdshell, file read/write"},
+    {"name": "impacket_ldapdomaindump", "description": "Dump LDAP domain info (users, groups, computers, GPOs)"},
+    {"name": "impacket_rpcdump", "description": "Dump RPC endpoint mapper"},
+    {"name": "impacket_lookupsid", "description": "Brute-force SID lookups for user enumeration"},
+    {"name": "impacket_certipy", "description": "AD Certificate Services exploitation (find, request, auth, shadow)"}
+  ],
+  "env": {"IMPACKET_PATH": "/usr/local/bin"},
+  "optional": true,
+  "requires": "Impacket (pip install impacket)"
+}

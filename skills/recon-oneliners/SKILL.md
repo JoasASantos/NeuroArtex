@@ -1,4 +1,5 @@
 ---
+mcps: subfinder httpx amass nmap
 name: recon-oneliners
 description: "Invoke this skill for fast authorized recon: curated one-liners and pipelines for subdomain/DNS enumeration, HTTP probing, port scanning, URL/JS collection, parameter discovery, content fuzzing, TLS/certificate recon, cloud storage checks, OSINT and screenshots, with safe defaults and rate limits."
 ---

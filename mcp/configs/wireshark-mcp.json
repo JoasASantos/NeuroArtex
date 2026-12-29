@@ -1,0 +1,21 @@
+{
+  "name": "wireshark",
+  "description": "TShark (Wireshark CLI) — packet capture, protocol analysis, extraction, and traffic statistics",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.network.tshark_mcp"],
+  "tools": [
+    {"name": "tshark_capture", "description": "Capture packets on interface with display/capture filter and duration limit"},
+    {"name": "tshark_read", "description": "Read and analyze PCAP file with display filter"},
+    {"name": "tshark_stats", "description": "Protocol hierarchy, endpoint, and conversation statistics from PCAP"},
+    {"name": "tshark_follow", "description": "Follow TCP/UDP/HTTP stream from PCAP"},
+    {"name": "tshark_extract", "description": "Extract files, credentials, URLs, or DNS queries from PCAP"},
+    {"name": "tshark_fields", "description": "Export specific protocol fields as CSV/JSON"},
+    {"name": "tshark_decrypt", "description": "Decrypt TLS traffic with SSLKEYLOGFILE or private key"},
+    {"name": "tshark_interfaces", "description": "List available capture interfaces"},
+    {"name": "tshark_credentials", "description": "Extract cleartext credentials (HTTP Basic, FTP, Telnet, SMTP) from PCAP"}
+  ],
+  "env": {"TSHARK_PATH": "/usr/bin/tshark"},
+  "optional": true,
+  "requires": "TShark (part of Wireshark) — requires root/sudo or capture group membership"
+}

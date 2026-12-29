@@ -1,0 +1,20 @@
+{
+  "name": "hashcat",
+  "description": "Hashcat password cracking — GPU-accelerated hash cracking, rule-based attacks, mask attacks, combinator",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.cracking.hashcat_mcp"],
+  "tools": [
+    {"name": "hashcat_crack", "description": "Run hash cracking with specified attack mode (dictionary, brute-force, mask, combinator, rule-based)"},
+    {"name": "hashcat_benchmark", "description": "Benchmark GPU performance for a given hash type"},
+    {"name": "hashcat_show", "description": "Show already cracked hashes from potfile"},
+    {"name": "hashcat_identify", "description": "Identify hash type from hash string"},
+    {"name": "hashcat_status", "description": "Get status of running cracking session"},
+    {"name": "hashcat_restore", "description": "Restore a paused cracking session"},
+    {"name": "hashcat_rules", "description": "List available rule files for rule-based attacks"},
+    {"name": "hashcat_masks", "description": "Generate or list mask patterns for brute-force"},
+    {"name": "hashcat_potfile", "description": "Search potfile for previously cracked hashes"}
+  ],
+  "env": {"HASHCAT_PATH": "/usr/bin/hashcat"},
+  "optional": true
+}

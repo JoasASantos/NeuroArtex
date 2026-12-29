@@ -1,0 +1,17 @@
+{
+  "name": "nikto",
+  "description": "Nikto — web server scanner for misconfigurations, dangerous files, outdated software, and known vulnerabilities",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.web.nikto_mcp"],
+  "tools": [
+    {"name": "nikto_scan", "description": "Full web server scan with tuning options (file upload, misconfig, injection, etc.)"},
+    {"name": "nikto_ssl", "description": "SSL/TLS configuration and certificate analysis"},
+    {"name": "nikto_headers", "description": "Analyze HTTP security headers (HSTS, CSP, X-Frame, etc.)"},
+    {"name": "nikto_plugins", "description": "List available scan plugins and their descriptions"},
+    {"name": "nikto_evasion", "description": "Scan with IDS evasion techniques (encoding, path mutation)"},
+    {"name": "nikto_report", "description": "Export scan results as HTML, CSV, XML, or JSON"}
+  ],
+  "env": {"NIKTO_PATH": "/usr/bin/nikto"},
+  "optional": true
+}

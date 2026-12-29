@@ -1,0 +1,21 @@
+{
+  "name": "john",
+  "description": "John the Ripper — CPU/GPU password cracking, format detection, wordlist and incremental modes",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.cracking.john_mcp"],
+  "tools": [
+    {"name": "john_crack", "description": "Crack hashes with wordlist, incremental, or single mode"},
+    {"name": "john_show", "description": "Show cracked passwords from john.pot"},
+    {"name": "john_format", "description": "Detect hash format from input file or string"},
+    {"name": "john_list_formats", "description": "List all supported hash formats"},
+    {"name": "john_rules", "description": "List or apply mangling rules to wordlists"},
+    {"name": "john_status", "description": "Get status of running cracking session"},
+    {"name": "john_restore", "description": "Restore interrupted cracking session"},
+    {"name": "john2hashcat", "description": "Convert john format hashes to hashcat format"},
+    {"name": "unshadow", "description": "Combine /etc/passwd and /etc/shadow for cracking"},
+    {"name": "zip2john", "description": "Extract hashes from ZIP, RAR, PDF, SSH keys, KeePass, Office docs"}
+  ],
+  "env": {"JOHN_PATH": "/usr/bin/john"},
+  "optional": true
+}

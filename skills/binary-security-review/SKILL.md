@@ -1,4 +1,5 @@
 ---
+mcps: radare2 ghidra
 name: binary-security-review
 description: "Invoke this skill when the task is an authorized security review of a compiled program or library: compiler hardening (PIE, NX, RELRO, stack canaries, FORTIFY, CFG), static and dynamic analysis method, memory safety and input parsing weaknesses, and reproducible proof of a defect. Use ghidra or rea for the analysis itself."
 ---

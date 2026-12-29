@@ -1,0 +1,16 @@
+{
+  "name": "dirsearch",
+  "description": "Dirsearch — web path scanner with extension brute-force, recursion, and smart response filtering",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.web.dirsearch_mcp"],
+  "tools": [
+    {"name": "dirsearch_scan", "description": "Scan target URL for directories and files with extension list"},
+    {"name": "dirsearch_recursive", "description": "Recursive scan with depth control and exclusion patterns"},
+    {"name": "dirsearch_raw", "description": "Scan with raw HTTP request file for custom headers/cookies"},
+    {"name": "dirsearch_report", "description": "Export scan results as plain text, JSON, CSV, XML, or Markdown"},
+    {"name": "dirsearch_replay", "description": "Replay interesting findings through a proxy (Burp/ZAP)"}
+  ],
+  "env": {"DIRSEARCH_PATH": "/usr/bin/dirsearch"},
+  "optional": true
+}

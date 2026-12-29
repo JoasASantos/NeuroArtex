@@ -1,4 +1,5 @@
 ---
+mcps: bloodhound impacket hashcat john
 name: ad-credential-access
 description: Obtain the first (or next) set of domain credentials — password spraying within the lockout policy, AS-REP roasting, Kerberoasting (standard and targeted), LLMNR/NBT-NS/mDNS/WPAD poisoning, pre-created computer accounts, SYSVOL/GPP and share-hosted secrets, credential reuse across hosts, and offline cracking strategy. Use whenever the engagement needs a credential it does not yet have, or a new password/hash must be recovered to move forward.
 ---

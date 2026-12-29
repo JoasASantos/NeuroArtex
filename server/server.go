@@ -3534,6 +3534,33 @@ func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 		enc := json.NewEncoder(w)
 		enc.SetIndent("", "  ")
 		_ = enc.Encode(out)
+	case "pdf":
+		if !report.TypstAvailable() {
+			writeErr(w, 501, "typst is not installed on this server; install it with: cargo install typst-cli")
+			return
+		}
+		cfg := report.PDFConfig{
+			CompanyName:    r.URL.Query().Get("company"),
+			AssessorName:   r.URL.Query().Get("assessor"),
+			DateRange:      r.URL.Query().Get("dates"),
+			Classification: r.URL.Query().Get("classification"),
+			Version:        r.URL.Query().Get("version"),
+		}
+		tmpDir := filepath.Join(stage, "pdf-"+stamp)
+		pdfPath, err := report.GeneratePDF(fs, cfg, tmpDir)
+		if err != nil {
+			writeErr(w, 500, "PDF generation failed: "+err.Error())
+			return
+		}
+		defer os.RemoveAll(tmpDir)
+		file, err := os.Open(pdfPath)
+		if err != nil {
+			writeErr(w, 500, err.Error())
+			return
+		}
+		defer file.Close()
+		setDownload("application/pdf", "pentest-report-"+stamp+".pdf")
+		http.ServeContent(w, r, "pentest-report.pdf", now, file)
 	default:
 		writeErr(w, 400, "bad format: "+format)
 	}

@@ -1,4 +1,5 @@
 ---
+mcps: radare2 ghidra
 name: reverse-engineering-playbook
 description: "Invoke this skill for authorized reverse engineering and binary/package analysis: native binaries (ELF/PE/Mach-O), APK/IPA, WASM, Electron/JS bundles, firmware, protocol/serialization recovery, behavior tracing and patch diffing. Includes a practical prompt library in references/ and routes to the rea, ghidra and patch-diff skills."
 ---

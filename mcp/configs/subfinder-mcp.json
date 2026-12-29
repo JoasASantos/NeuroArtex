@@ -1,0 +1,16 @@
+{
+  "name": "subfinder",
+  "description": "Subfinder — fast passive subdomain discovery using certificate transparency, DNS, search engines, and APIs",
+  "transport": "stdio",
+  "command": "python3",
+  "args": ["-m", "tools.recon.subfinder_mcp"],
+  "tools": [
+    {"name": "subfinder_enum", "description": "Enumerate subdomains for target domain using all configured sources"},
+    {"name": "subfinder_sources", "description": "List available enumeration sources and their status"},
+    {"name": "subfinder_config", "description": "Configure API keys for premium sources (SecurityTrails, Shodan, etc.)"},
+    {"name": "subfinder_recursive", "description": "Recursive subdomain enumeration on discovered subdomains"},
+    {"name": "subfinder_filter", "description": "Filter and deduplicate subdomain results"}
+  ],
+  "env": {"SUBFINDER_PATH": "/usr/bin/subfinder"},
+  "optional": true
+}
