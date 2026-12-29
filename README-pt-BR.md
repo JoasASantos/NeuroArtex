@@ -6,7 +6,7 @@
 
 **Plataforma Autonoma de Red Team & Teste de Penetracao**
 
-*Evolucao do ARTEX — orquestracao C2, arsenal customizado, workers com IA inteligente, automacao de kill chain e integracao multi-agente*
+*Fork aprimorado do ARTEX — 20 tools extras no Worker, integracao C2, 65 skills ofensivas, 29 configs MCP, relatorios PDF*
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](https://go.dev)
@@ -20,155 +20,136 @@
 
 ## Visao Geral
 
-NeuroArtex e uma plataforma autonoma de pentest e red team de proxima geracao, evoluida do [ARTEX](https://github.com/Autumn-27/ARTEX). Combina um motor de teste autonomo com LLM, orquestracao de frameworks C2, gerenciamento de arsenal customizado, testes de seguranca mobile, inteligencia de modelo e integracao com agentes de IA modernos.
+NeuroArtex e um fork aprimorado do [ARTEX](https://github.com/Autumn-27/ARTEX), o motor autonomo de teste de penetracao dirigido por LLM. Ele mantem todo o fluxo de execucao do ARTEX intacto (chat → task → worker → tools → findings) e adiciona 20 tools extras ao toolset do Worker LLM, 65 skills ofensivas, 8 adaptadores de framework C2, 29 configs de ferramentas MCP, geracao de relatorios PDF e validacao automatica de findings.
+
+**O que muda do ARTEX**: 3 linhas no codigo do servidor injetam tools extras no Worker via `agent.NewWorker()`. O Worker LLM decide quando usa-los baseado no contexto. Todo o resto — motor de agentes, roteamento de modelo (llmpool/llmpolicy), rastreamento de budget, verificacao de findings, tratamento de estagnacao — funciona exatamente como no ARTEX upstream.
 
 ## Comparacao de Plataformas
 
 | Recurso | ARTEX | NeuroSploit | NeuroArtex |
 |---------|-------|-------------|------------|
-| **Motor Principal** | Pentest com LLM | Framework ofensivo baseado em agentes | Plataforma autonoma completa de red team |
-| **Frameworks C2** | — | — | 8 frameworks (CS, Sliver, Havoc, Mythic, BRC4, MSF, Empire, Adaptix) |
-| **Ops Autonomas C2** | — | — | Geracao de beacon, shellcode, dump de credenciais, privesc, mov. lateral (25 tecnicas MITRE) |
-| **Arsenal Customizado** | — | — | Importe seus artefatos, executaveis, TTPs (formato Atomic Red Team / CALDERA) |
-| **Pentest Mobile** | Basico | — | MobSF + vPhone + APKSim + REA + Frida (19 metodos) + IDA Pro |
-| **Analise Binaria** | Ghidra | — | Radare2 (18 metodos) + IDA Pro + Ghidra + objection |
-| **Sistema de Workers** | Agente unico | Agentes estaticos | Pool multi-worker com modelos IA por tipo + inteligencia |
-| **Roteamento de Modelo** | — | — | 6 estrategias + fallback chains + override em runtime |
-| **Inteligencia de Modelo** | — | — | Selecao de modelo por contexto, tracking de qualidade, sugestoes automaticas |
-| **Planejador Kill Chain** | — | — | 8 fases, 7 templates, execucao autonoma |
-| **Modo Deep** | — | — | Rodadas iterativas de ataque (5 modos), memory-aware, descoberta automatica de caminhos |
-| **Gates de Validacao** | — | — | 6 tipos de gate, deteccao de falso positivo, votacao multi-agente |
-| **Memoria Persistente** | — | — | Memoria compartilhada com PostgreSQL + motor de auto-aprendizado |
-| **Evasao de WAF** | — | — | 10 WAFs (Cloudflare, Akamai, etc.), 12 tecnicas, 10 encodings |
-| **Deteccao de Honeypot** | — | — | 8 tipos de honeypot, canary tokens, deteccao de tarpit |
-| **Automacao de Browser** | — | — | Playwright + Chrome DevTools Protocol |
-| **Bridge ADB** | — | — | 35 metodos para pentest de dispositivos Android |
-| **Caminhos de Ataque AD** | — | — | Integracao BloodHound, caminho mais curto Dijkstra, 35+ tecnicas (ADCS ESC1-ESC13) |
-| **Lab de Evasao EDR** | — | — | 6 perfis EDR, matriz de pontuacao, syscalls diretas/indiretas, ofuscacao de sleep |
-| **Stealth Engine** | — | — | Payloads evasivos para 8 WAFs, rotacao de fingerprint TLS |
-| **Prompt Shield** | — | — | Protecao contra prompt injection de alvos hostis |
+| **Motor Principal** | Pentest autonomo com LLM | Framework ofensivo baseado em agentes | Motor ARTEX + 20 tools extras no Worker |
+| **Adaptadores C2** | — | — | 8 adaptadores Python (CS, Sliver, Havoc, Mythic, BRC4, MSF, Empire, Adaptix) |
+| **C2 no Worker** | — | — | 10 tools: gerar beacons, executar comandos, upload/download, tecnicas MITRE |
+| **Stealth Engine** | — | — | Payloads evasivos para WAF (8 WAFs, 7 categorias), rotacao de fingerprint TLS |
+| **Prompt Shield** | — | — | Protege o LLM contra prompt injection de alvos hostis |
+| **Scoring EDR** | — | — | Score de evasao contra 6 plataformas EDR (base de conhecimento) |
+| **Caminhos de Ataque AD** | — | — | Import BloodHound + calculo de caminho mais curto Dijkstra |
+| **Intel de Credenciais** | — | — | Correlacao cross-service, logica de spray inteligente, deteccao de abuso ADCS |
+| **Catalogo LOLBins** | — | — | Busca de LOLBin por SO e tecnica MITRE (Windows/Linux/macOS) |
+| **Ataque Cloud** | — | — | Calculo de cadeia de privesc AWS/Azure/GCP (CLI real via skills) |
+| **Servidor OOB** | DNS/HTTP nativo | — | Estendido com LDAP/SMTP/FTP + ponte MCP Burp Suite |
+| **Relatorios PDF** | Exporta md/csv/json | — | PDF via Typst com template TCM Security |
+| **Auto-Vote** | Retest manual | — | Agenda retest automatico para findings de baixa confianca (opt-in) |
+| **Configs MCP** | — | — | 29 integracoes de ferramentas pre-configuradas |
+| **Skills** | ~40 | 533 definicoes de agentes | 65 skills + 533 agentes ofensivos |
 | **Emulacao de Adversario** | — | — | 15 perfis APT (APT28/29/41, Lazarus, Volt Typhoon, etc.) |
-| **Skills ICS/OT** | — | — | 10 skills de protocolos industriais (Modbus, OPC-UA, S7comm, etc.) |
-| **Intel de Credenciais** | — | — | Correlacao cross-service, spray inteligente (9 protocolos), abuso de cert ADCS |
-| **Manipulacao de Trafego** | — | — | Interceptacao/modificacao em tempo real, replay JWT, bypass CSRF |
-| **Pivoting Autonomo** | — | — | Descoberta de rede, alvos de alto valor, roteamento de pivot |
-| **Motor LOLBins** | — | — | Catalogo completo LOLBins/LOLBas, matching por SO, mapeamento MITRE |
-| **Container/K8s** | — | — | Escape de container, RBAC K8s, pivot pod-to-node |
-| **Privesc Cloud** | — | — | Cadeias de ataque automatizadas AWS/Azure/GCP |
-| **OOB + Burp Suite** | — | — | Servidor OOB multi-protocolo + ponte MCP Burp Suite |
-| **Setup** | Manual | Manual | Instalador automatizado + Docker + correcao automatica de erros |
+| **ICS/OT** | — | — | 10 skills de protocolos industriais (Modbus, OPC-UA, S7comm, etc.) |
+| **Temas** | 4 | — | 7 (+ NeuroArtex, Cyber Dark, Red Team) |
 
 ---
 
-## Capturas de Tela
+## Screenshots
 
 ### Dashboard
-Visao geral com tarefas ativas, achados confirmados, nos de ativos, trocas de trafego e uso de tokens LLM.
 <img src="docs/screenshots/01-dashboard.jpg" width="800" alt="Dashboard" />
 
-### Tarefas
-Gerencie engajamentos — crie tarefas, acompanhe progresso e veja achados por alvo.
-<img src="docs/screenshots/02-tasks.jpg" width="800" alt="Tarefas" />
+### Tasks
+<img src="docs/screenshots/02-tasks.jpg" width="800" alt="Tasks" />
 
-### Configuracoes de Engajamento
-Configure gates de validacao, votacao multi-agente, planejador kill chain e integracao de ferramentas.
-<img src="docs/screenshots/03-engagement-settings.jpg" width="800" alt="Configuracoes de Engajamento" />
+### Findings
+<img src="docs/screenshots/03-findings.jpg" width="800" alt="Findings" />
 
-### Gates de Validacao
-Revise e gerencie validacao de achados — deteccao de falso positivo, verificacao de exploit, confirmacao de severidade.
-<img src="docs/screenshots/04-validation-gates.jpg" width="800" alt="Gates de Validacao" />
+### C2 Command & Control Hub
+<img src="docs/screenshots/04-c2-hub.jpg" width="800" alt="C2 Hub" />
 
-### Planejador Kill Chain
-Planeje e execute engajamentos completos de cyber kill chain de forma autonoma — 8 fases do reconhecimento a limpeza.
-<img src="docs/screenshots/05-kill-chain-planner.jpg" width="800" alt="Planejador Kill Chain" />
+### Chat
+<img src="docs/screenshots/05-chat.jpg" width="800" alt="Chat" />
 
-### Modo de Execucao Deep
-Teste iterativo profundo com memoria — 5 modos (Rapido/Padrao/Profundo/Exaustivo/Customizado) e 6 estrategias.
-<img src="docs/screenshots/06-deep-mode.jpg" width="800" alt="Modo Deep" />
+### Teste OOB
+<img src="docs/screenshots/06-oob-testing.jpg" width="800" alt="Teste OOB" />
 
-### Arsenal Customizado
-Importe seus proprios artefatos, executaveis, TTPs e tecnicas — compativel com Atomic Red Team / CALDERA.
-<img src="docs/screenshots/07-custom-arsenal.jpg" width="800" alt="Arsenal Customizado" />
+### Lab de Evasao EDR
+<img src="docs/screenshots/07-edr-evasion.jpg" width="800" alt="Lab de Evasao EDR" />
 
-### Cadeias de Ataque
-Cadeias de ataque multi-step pre-construidas com visualizacao em cards e grafo.
-<img src="docs/screenshots/08-attack-chains.jpg" width="800" alt="Cadeias de Ataque" />
+### Catalogo LOLBins
+<img src="docs/screenshots/08-lolbins.jpg" width="800" alt="Catalogo LOLBins" />
 
-### Automacao de Browser e DevTools
-Automacao de browser com Playwright e integracao Chrome DevTools Protocol para pentest web.
-<img src="docs/screenshots/09-browser-automation.jpg" width="800" alt="Automacao de Browser" />
+### Biblioteca de Skills
+<img src="docs/screenshots/09-skills.jpg" width="800" alt="Biblioteca de Skills" />
 
-### Configuracao e Roteamento de Modelo
-Selecao multi-modelo, estrategias de roteamento, fallback chains e gerenciamento de provedores.
-<img src="docs/screenshots/10-model-routing.jpg" width="800" alt="Roteamento de Modelo" />
+---
 
-### Inteligencia de Modelo
-Selecao de modelo por IA com override em runtime — consciente do contexto, tracking de qualidade, otimizacao de custo.
-<img src="docs/screenshots/11-model-intelligence.jpg" width="800" alt="Inteligencia de Modelo" />
+## Como Funciona
 
-### Sessoes de Workers
-Sessoes de trabalho ativas com checkpoints, historico e capacidade de retomada.
-<img src="docs/screenshots/12-worker-sessions.jpg" width="800" alt="Sessoes de Workers" />
+NeuroArtex injeta **20 tools extras** no Worker LLM do ARTEX em `server/task_llm.go:893`:
 
-### Analise Binaria
-Engenharia reversa com console Radare2, IDA Pro, Ghidra, Binary Ninja, Hopper e objection.
-<img src="docs/screenshots/13-binary-analysis.jpg" width="800" alt="Analise Binaria" />
+```go
+wk := agent.NewWorker(workerRuntime, "task-router", s.m.dir, tx, window,
+    s.agentMaxTurns("worker"), s.neuroArtexExtraTools()...)
+```
 
-### Instrumentacao Frida
-Instrumentacao dinamica para Android e iOS — bypass de SSL pinning, bypass de deteccao root, extracao de criptografia e mais.
-<img src="docs/screenshots/14-frida-hooks.jpg" width="800" alt="Hooks Frida" />
+O Worker LLM ve esses tools junto com os ~50 tools nativos do ARTEX e **decide autonomamente** quando usa-los baseado no contexto da task.
 
-### Gerador de Relatorios
-Gere relatorios profissionais de pentest em PDF por alvo usando templates Typst — branding customizavel, bilingue (EN/PT-BR).
-<img src="docs/screenshots/15-report-generator.jpg" width="800" alt="Gerador de Relatorios" />
+### 20 Tools Extras no Worker
 
-### Gerenciamento de Orcamento
-Defina limites de gasto por engajamento — pause ou use fallback para modelos mais baratos quando o orcamento se esgotar.
-<img src="docs/screenshots/16-budget-management.jpg" width="800" alt="Gerenciamento de Orcamento" />
+| Tool | O que faz | Requer |
+|------|-----------|--------|
+| `neuroartex_shield_scan` | Detecta prompt injection no output de ferramentas | Nada (Go) |
+| `neuroartex_stealth_request` | Constroi request HTTP com impersonacao de fingerprint TLS | Nada (Go) |
+| `neuroartex_evasive_payloads` | Gera payloads XSS/SQLi/CMDi/SSRF/XXE/SSTI com bypass de WAF | Nada (Go) |
+| `neuroartex_edr_check` | Pontua tecnicas de evasao contra 6 plataformas EDR | Nada (Go) |
+| `neuroartex_oob_listener` | Aloca URL OOB (HTTP/DNS) para testes blind | ARTEX_OOB_PUBLIC_URL |
+| `neuroartex_adversary_profile` | Carrega TTPs de 15 grupos APT | Nada (skills) |
+| `neuroartex_ics_skill` | Carrega skills de protocolos ICS/OT | Nada (skills) |
+| `neuroartex_lolbin_lookup` | Busca LOLBin por SO e proposito | Nada (Go) |
+| `neuroartex_credential_correlate` | Analise de credenciais cross-service | Nada (Go) |
+| `neuroartex_skill` | Carregador generico para todas as 65 categorias de skills | Nada (skills) |
+| `neuroartex_c2_status` | Verifica conectividade do framework C2 | C2 configurado |
+| `neuroartex_c2_sessions` | Lista sessoes/beacons ativos do C2 | C2 configurado |
+| `neuroartex_c2_execute` | Executa comando via sessao C2 | C2 + sessao ativa |
+| `neuroartex_c2_generate` | Gera beacon/implant pelo C2 | C2 configurado |
+| `neuroartex_c2_upload` | Upload de arquivo para alvo via C2 | C2 + sessao ativa |
+| `neuroartex_c2_download` | Download de arquivo do alvo via C2 | C2 + sessao ativa |
+| `neuroartex_install_tool` | Instala ferramenta em runtime (apt/pip) | Runtime Docker |
+| `neuroartex_check_tools` | Verifica quais ferramentas estao disponiveis | Nada |
+| `neuroartex_operation_plan` | Gera plano operacional (7 fases) | Nada |
+| `neuroartex_execute_technique` | Executa tecnica MITRE via C2 | C2 + sessao ativa |
 
-### Fabrica de Payloads
-Geracao de payloads polimorficos com cadeias de encoding multi-camada (SGN, XOR, AES, RC4) — 8 formatos de saida.
-<img src="docs/screenshots/17-payload-factory.jpg" width="800" alt="Fabrica de Payloads" />
+## Adaptadores C2
 
-### Laboratorio de Evasao de EDR
-Teste tecnicas de evasao contra 6 plataformas EDR (CrowdStrike, SentinelOne, Defender, Elastic, Carbon Black, Cortex XDR).
-<img src="docs/screenshots/18-edr-evasion.jpg" width="800" alt="Laboratorio de Evasao de EDR" />
+8 adaptadores Python em `c2/adapters/`:
 
-### Motor de Caminhos de Ataque AD
-Analise de caminhos de ataque Active Directory — integracao BloodHound, caminho mais curto Dijkstra, 35+ tecnicas.
-<img src="docs/screenshots/19-ad-attack-path.jpg" width="800" alt="Motor de Caminhos AD" />
+| Framework | Protocolo | Adaptador |
+|-----------|-----------|-----------|
+| Cobalt Strike | Aggressor/REST | `cobaltstrike.py` |
+| Sliver | gRPC + mTLS | `sliver.py` |
+| Havoc | WebSocket | `havoc.py` |
+| Mythic | GraphQL | `mythic.py` |
+| Brute Ratel C4 | REST API | `bruteratel.py` |
+| Metasploit | MSFRPC | `metasploit.py` |
+| Empire | REST API | `empire.py` |
+| Adaptix C2 | REST API | `adaptix.py` |
 
-### Inteligencia de Credenciais
-Correlacao de credenciais cross-service, spray inteligente com lockout awareness (9 protocolos), abuso de certificados ADCS.
-<img src="docs/screenshots/20-credential-intelligence.jpg" width="800" alt="Inteligencia de Credenciais" />
+## Geracao de Relatorio PDF
 
-### Fuzzer de API
-Fuzzing de API consciente de schema com valores limites, confusao de tipos e deteccao de mass assignment.
-<img src="docs/screenshots/21-api-fuzzer.jpg" width="800" alt="Fuzzer de API" />
+Gera relatorios profissionais de pentest via [Typst](https://typst.app/) com estrutura baseada no [TCM Security Sample Report](https://github.com/hmaverickadams/TCM-Security-Sample-Pentest-Report).
 
-### Manipulacao de Trafego
-Interceptacao e modificacao de requests/responses em tempo real — replay de JWT, bypass de CSRF, fixacao de sessao.
-<img src="docs/screenshots/22-traffic-manipulation.jpg" width="800" alt="Manipulacao de Trafego" />
+API: `GET /api/findings/export?format=pdf&company=...&assessor=...`
 
-### Pivoting Autonomo
-Descoberta automatica de rede, identificacao de alvos de alto valor e roteamento de caminho de pivot.
-<img src="docs/screenshots/23-autonomous-pivoting.jpg" width="800" alt="Pivoting Autonomo" />
+## Auto-Vote para Validacao de Findings
 
-### Motor LOLBins / LOLBas
-Catalogo de binarios Living Off the Land com matching automatico por SO e versao — mapeamento MITRE ATT&CK.
-<img src="docs/screenshots/24-lolbins-catalog.jpg" width="800" alt="Motor LOLBins" />
+Re-verificacao automatica de findings de baixa confianca (opt-in via Settings → `neuroartex_auto_vote` = `true`). Usa o sistema nativo de retest do ARTEX.
 
-### Superficie de Ataque Container & Kubernetes
-Vetores de escape de container (CVEs, montagens privilegiadas, abuso de cgroup), enumeracao K8s RBAC, pivot pod-to-node.
-<img src="docs/screenshots/25-container-k8s.jpg" width="800" alt="Container & K8s" />
+## Skills (65 Categorias)
 
-### Escalacao de Privilegios Cloud
-Cadeias de ataque automatizadas para AWS, Azure e GCP — S3→Lambda→IAM takeover, SSRF→IMDSv1→roubo de credenciais.
-<img src="docs/screenshots/26-cloud-privesc.jpg" width="800" alt="Escalacao de Privilegios Cloud" />
+Skills sao arquivos markdown que o Worker LLM le e executa via Bash com comandos reais — AD, Web, Cloud, Mobile, Exploit Dev, Red Team Ops, C2 Ops, Pos-Exploracao, 15 perfis APT, 10 protocolos ICS/OT, e mais.
 
-### Testes Out-of-Band & Burp Suite MCP
-Servidor OOB callback para deteccao de injecao cega (HTTP, DNS, LDAP, SMTP) com integracao Burp Suite MCP.
-<img src="docs/screenshots/27-oob-burp.jpg" width="800" alt="OOB & Burp Suite" />
+## Configs MCP (29 Ferramentas)
+
+Nmap, Nuclei, Nikto, WPScan, ZAProxy, Feroxbuster, FFuf, Gobuster, Dirsearch, SQLMap, Metasploit, Burp Suite, Subfinder, Amass, Httpx, BloodHound, CrackMapExec, Impacket, Responder, Hashcat, John, Radare2, Frida, Ghidra, Cobalt Strike, ADB, Playwright, Wireshark, WAF Evasion.
+
+Auto-detectar: `./scripts/setup-mcps.sh`
 
 ---
 
@@ -191,19 +172,10 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
-### A Partir do Codigo Fonte
+## Baseado Em
 
-```bash
-# Backend
-go build -o neuroartex ./cmd/artex
-go build -o neuroartex-mcp ./cmd/neuroartex-mcp-server
-
-# Frontend
-cd web && npm install && npm run build
-
-# Iniciar
-./neuroartex -data ./data -key ./keys -config ./config.json
-```
+- [ARTEX](https://github.com/Autumn-27/ARTEX) — Motor autonomo de pentest
+- [NeuroSploit](https://github.com/JoasASantos/NeuroSploit) — 533 definicoes de agentes ofensivos
 
 ## Licenca
 
