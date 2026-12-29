@@ -60,23 +60,8 @@ NeuroArtex is an enhanced fork of [ARTEX](https://github.com/Autumn-27/ARTEX), t
 ### Findings
 <img src="docs/screenshots/03-findings.jpg" width="800" alt="Findings" />
 
-### C2 Command & Control Hub
-<img src="docs/screenshots/04-c2-hub.jpg" width="800" alt="C2 Hub" />
-
 ### Chat
 <img src="docs/screenshots/05-chat.jpg" width="800" alt="Chat" />
-
-### OOB Testing
-<img src="docs/screenshots/06-oob-testing.jpg" width="800" alt="OOB Testing" />
-
-### EDR Evasion Lab
-<img src="docs/screenshots/07-edr-evasion.jpg" width="800" alt="EDR Evasion Lab" />
-
-### LOLBins Catalog
-<img src="docs/screenshots/08-lolbins.jpg" width="800" alt="LOLBins Catalog" />
-
-### Skills Library
-<img src="docs/screenshots/09-skills.jpg" width="800" alt="Skills Library" />
 
 ---
 
