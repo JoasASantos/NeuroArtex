@@ -6,7 +6,7 @@
 
 **Autonomous Red Team & Penetration Testing Platform**
 
-*Enhanced fork of ARTEX — 20 extra Worker tools, C2 integration, 65 offensive skills, 29 MCP configs, PDF reports*
+*Enhanced fork of ARTEX — 21 extra Worker tools, risk assessment engine, C2 management API, 65 offensive skills, 29 MCP configs, PDF reports*
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](https://go.dev)
@@ -20,15 +20,23 @@
 
 ## Overview
 
-NeuroArtex is an enhanced fork of [ARTEX](https://github.com/Autumn-27/ARTEX), the LLM-driven autonomous penetration testing engine. It keeps ARTEX's entire execution flow intact (chat → task → worker → tools → findings) and adds 20 extra tools to the Worker LLM's toolset, 65 offensive skills, 8 C2 framework adapters, 29 MCP tool configs, PDF report generation, and automatic finding validation.
+NeuroArtex is an enhanced fork of [ARTEX](https://github.com/Autumn-27/ARTEX), the LLM-driven autonomous penetration testing engine. It keeps ARTEX's entire execution flow intact (chat → task → worker → tools → findings) and adds:
 
-**What changes from ARTEX**: 3 lines in the server code inject extra tools into the Worker via `agent.NewWorker()`. The Worker LLM decides when to use them based on context. Everything else — the agent engine, model routing (llmpool/llmpolicy), budget tracking, finding verification, stagnation handling — works exactly as in upstream ARTEX.
+- **Risk Assessment Engine** (ported from ARTEX Ultra): `guard/risk.go` evaluates every tool call against honeypot databases, threat indicators, and Sigma detection rules — blocking, pausing, or restricting calls based on risk level
+- **21 extra Worker tools** for C2, evasion, reconnaissance, and honeypot detection
+- **C2 Management API**: 6 real HTTP endpoints to manage C2 frameworks from the UI
+- **WAF/Honeypot detection**: Passive classification of Cloudflare, AWS WAF, Akamai, Imperva, ModSecurity, SafeLine, Alibaba Cloud WAF + 13 honeypot product fingerprints
+- **65 offensive skills**, 8 C2 adapters, 29 MCP configs, PDF reports, auto-vote validation
+
+**What changes from ARTEX**: The guard chain gains a `RiskAssessor` that assesses every tool call before execution. The Worker gains 21 extra tools via `agent.NewWorker()`. The server gains 6 C2 management API endpoints. Everything else — the agent engine, model routing (llmpool/llmpolicy), budget tracking, finding verification, stagnation handling — works exactly as in upstream ARTEX.
 
 ## Platform Comparison
 
 | Feature | ARTEX | NeuroSploit | NeuroArtex |
 |---------|-------|-------------|------------|
-| **Core Engine** | LLM-driven autonomous pentest | Agent-based offensive framework | ARTEX engine + 20 extra Worker tools |
+| **Core Engine** | LLM-driven autonomous pentest | Agent-based offensive framework | ARTEX engine + risk assessment + 21 Worker tools |
+| **Risk Engine** | — | — | RiskEvaluator in guard chain: honeypots, IOCs, Sigma rules, WAF detection |
+| **C2 Management** | — | — | 6 API endpoints: add/remove/test C2, list sessions |
 | **C2 Adapters** | — | — | 8 Python adapters (CS, Sliver, Havoc, Mythic, BRC4, MSF, Empire, Adaptix) |
 | **C2 in Worker** | — | — | 10 tools: generate beacons, execute commands, upload/download, MITRE techniques |
 | **Stealth Engine** | — | — | WAF-evasive payloads (8 WAFs, 7 categories), TLS fingerprint rotation |
@@ -67,7 +75,7 @@ NeuroArtex is an enhanced fork of [ARTEX](https://github.com/Autumn-27/ARTEX), t
 
 ## How It Works
 
-NeuroArtex injects **20 extra tools** into the ARTEX Worker LLM at `server/task_llm.go:893`:
+NeuroArtex injects **21 extra tools** into the ARTEX Worker LLM at `server/task_llm.go:893`:
 
 ```go
 wk := agent.NewWorker(workerRuntime, "task-router", s.m.dir, tx, window,
@@ -76,7 +84,32 @@ wk := agent.NewWorker(workerRuntime, "task-router", s.m.dir, tx, window,
 
 The Worker LLM sees these tools alongside ARTEX's built-in ~50 tools and **decides autonomously** when to use them based on the task context.
 
-### 20 Extra Worker Tools
+### Risk Assessment Engine (guard chain)
+
+Every tool call now passes through a `RiskEvaluator` before execution:
+
+1. **Honeypot check**: Targets are matched against assets flagged as honeypots in the DB (`db/security_honeypot.go`)
+2. **Threat indicator matching**: Domain/IP/URL IOCs from `sec_threat_indicators` table are checked
+3. **Sigma rule matching**: Active detection rules (CommandLine|contains) are evaluated against shell commands
+4. **WAF classification**: HTTP responses are passively classified against 7 WAF vendors (`security/policy/waf.go`)
+5. **Risk verdicts**: `block` (Critical), `pause` → human approval (High), `restrict` → read-only (Medium), `allow` (Low/Info)
+
+This is wired into `guard/guard.go:preToolUse` → runs on **every** tool call, not just NeuroArtex tools.
+
+### C2 Management API
+
+6 real HTTP endpoints registered in `server/server.go`:
+
+| Endpoint | Method | What it does |
+|----------|--------|-------------|
+| `/api/neuroartex/c2` | GET | List configured C2 frameworks (tokens masked) |
+| `/api/neuroartex/c2` | POST | Add/update a C2 adapter |
+| `/api/neuroartex/c2/{name}` | DELETE | Remove a C2 adapter |
+| `/api/neuroartex/c2/{name}/test` | POST | Test C2 connectivity (calls Python adapter) |
+| `/api/neuroartex/c2/{name}/sessions` | GET | List active sessions/beacons |
+| `/api/neuroartex/settings` | GET | NeuroArtex-specific settings |
+
+### 21 Extra Worker Tools
 
 | Tool | What it does | Requires |
 |------|-------------|----------|
@@ -100,6 +133,7 @@ The Worker LLM sees these tools alongside ARTEX's built-in ~50 tools and **decid
 | `neuroartex_check_tools` | Check which tools are available | Nothing |
 | `neuroartex_operation_plan` | Generate operational plan (7 phases) | Nothing |
 | `neuroartex_execute_technique` | Execute MITRE technique via C2 | C2 + active session |
+| `neuroartex_honeypot_detect` | Detect honeypots, decoys, canary tokens in target responses | Nothing (Go) |
 
 ## C2 Framework Adapters
 

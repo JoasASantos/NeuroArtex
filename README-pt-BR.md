@@ -6,7 +6,7 @@
 
 **Plataforma Autonoma de Red Team & Teste de Penetracao**
 
-*Fork aprimorado do ARTEX — 20 tools extras no Worker, integracao C2, 65 skills ofensivas, 29 configs MCP, relatorios PDF*
+*Fork aprimorado do ARTEX — 21 tools extras, engine de avaliacao de risco, API de gerenciamento C2, 65 skills ofensivas, 29 configs MCP, relatorios PDF*
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](https://go.dev)
@@ -20,9 +20,15 @@
 
 ## Visao Geral
 
-NeuroArtex e um fork aprimorado do [ARTEX](https://github.com/Autumn-27/ARTEX), o motor autonomo de teste de penetracao dirigido por LLM. Ele mantem todo o fluxo de execucao do ARTEX intacto (chat → task → worker → tools → findings) e adiciona 20 tools extras ao toolset do Worker LLM, 65 skills ofensivas, 8 adaptadores de framework C2, 29 configs de ferramentas MCP, geracao de relatorios PDF e validacao automatica de findings.
+NeuroArtex e um fork aprimorado do [ARTEX](https://github.com/Autumn-27/ARTEX), o motor autonomo de teste de penetracao dirigido por LLM. Ele mantem todo o fluxo de execucao do ARTEX intacto e adiciona:
 
-**O que muda do ARTEX**: 3 linhas no codigo do servidor injetam tools extras no Worker via `agent.NewWorker()`. O Worker LLM decide quando usa-los baseado no contexto. Todo o resto — motor de agentes, roteamento de modelo (llmpool/llmpolicy), rastreamento de budget, verificacao de findings, tratamento de estagnacao — funciona exatamente como no ARTEX upstream.
+- **Engine de Avaliacao de Risco** (portado do ARTEX Ultra): `guard/risk.go` avalia cada chamada de tool contra banco de honeypots, indicadores de ameaca e regras Sigma — bloqueando, pausando ou restringindo chamadas baseado no nivel de risco
+- **21 tools extras** no Worker para C2, evasao, reconhecimento e deteccao de honeypots
+- **API de Gerenciamento C2**: 6 endpoints HTTP reais para gerenciar frameworks C2 pela UI
+- **Deteccao de WAF/Honeypot**: Classificacao passiva de Cloudflare, AWS WAF, Akamai, Imperva, ModSecurity, SafeLine, Alibaba Cloud WAF + 13 fingerprints de produtos honeypot
+- **65 skills ofensivas**, 8 adaptadores C2, 29 configs MCP, relatorios PDF, validacao auto-vote
+
+**O que muda do ARTEX**: A cadeia guard ganha um `RiskAssessor` que avalia cada chamada de tool antes da execucao. O Worker ganha 21 tools extras via `agent.NewWorker()`. O servidor ganha 6 endpoints de API para gerenciamento C2. Todo o resto — motor de agentes, roteamento de modelo (llmpool/llmpolicy), rastreamento de budget, verificacao de findings, tratamento de estagnacao — funciona exatamente como no ARTEX upstream.
 
 ## Comparacao de Plataformas
 
