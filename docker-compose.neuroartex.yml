@@ -1,11 +1,11 @@
-version: '3.8'
-
 services:
   neuroartex:
     build:
       context: .
       dockerfile: Dockerfile.neuroartex
     container_name: neuroartex
+    init: true
+    stop_grace_period: 30s
     ports:
       - "8787:8787"
       - "3333:3333"
@@ -19,13 +19,15 @@ services:
       - ARTEX_PG_USER=neuroartex
       - ARTEX_PG_PASSWORD=neuroartex
       - ARTEX_PG_SSLMODE=disable
-      - AUTOPENTEST_API=http://localhost:8787
+      - ARTEX_JWT_KEY_DIR=/app/keys
+      - AUTOPENTEST_API=http://127.0.0.1:8787
       - NEXT_PUBLIC_API_URL=http://localhost:8787
     depends_on:
       postgres:
         condition: service_healthy
     volumes:
       - neuroartex-data:/app/data
+      - neuroartex-keys:/app/keys
       - neuroartex-reports:/app/reports
     networks:
       - neuroartex-net
@@ -53,6 +55,7 @@ services:
 
 volumes:
   neuroartex-data:
+  neuroartex-keys:
   neuroartex-reports:
   postgres-data:
 

@@ -339,17 +339,9 @@ print(','.join(modules))
         fi
     fi
 
-    # Run migrations
-    if [ -d "$NEUROARTEX_DIR/memory/migrations" ]; then
-        log "Running database migrations..."
-        for migration in "$NEUROARTEX_DIR"/memory/migrations/*.sql; do
-            if [ -f "$migration" ]; then
-                psql -d "$DB_NAME" -f "$migration" >> "$LOG_FILE" 2>&1 && \
-                    success "Migration: $(basename "$migration")" || \
-                    warn "Migration may have already been applied: $(basename "$migration")"
-            fi
-        done
-    fi
+    # Schema and versioned migrations are embedded in the Go binary and applied
+    # automatically by the backend on startup (db.Open); no psql loop is needed.
+    log "Migrations are applied automatically by the backend on startup"
 }
 
 # ============================================

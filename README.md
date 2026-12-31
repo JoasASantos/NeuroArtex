@@ -299,7 +299,7 @@ Agent definitions from [NeuroSploit](https://github.com/JoasASantos/NeuroSploit)
 ```bash
 git clone https://github.com/JoasASantos/NeuroArtex.git
 cd NeuroArtex
-docker compose -f docker-compose.neuroartex.yml up -d
+docker compose -f docker-compose.neuroartex.yml up -d --build
 ```
 
 Open the web UI at `http://localhost:3333` (API on `http://localhost:8787`). The container reads `ARTEX_PG_*` and listens on `ARTEX_ADDR` (`0.0.0.0:8787` in Compose).
