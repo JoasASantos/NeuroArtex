@@ -3,13 +3,9 @@ set -e
 
 echo "Starting NeuroArtex..."
 
-# Run migrations if postgres is available
-if command -v psql &>/dev/null && [ -n "$DB_HOST" ]; then
-    echo "Running database migrations..."
-    for f in /app/memory/migrations/*.sql; do
-        psql "postgresql://${DB_USER:-neuroartex}:${DB_PASS:-neuroartex}@${DB_HOST:-localhost}:${DB_PORT:-5432}/${DB_NAME:-neuroartex}" -f "$f" 2>/dev/null || true
-    done
-fi
+# Schema and versioned migrations are embedded in the Go binary and applied
+# automatically by the backend on startup (db.Open). There is no psql migration
+# loop here: the backend is the single source of truth for the schema.
 
 # Check installed tools
 echo "Checking tools..."
@@ -21,17 +17,22 @@ for tool in nmap nuclei sqlmap hydra radare2 frida masscan ffuf gobuster subfind
     fi
 done
 
+# The backend must listen on all interfaces so the frontend (same container)
+# and any port-mapped clients can reach it.
+BACKEND_ADDR="${ARTEX_ADDR:-0.0.0.0:8787}"
+
 # Start backend
-/app/neuroartex &
+/app/neuroartex --addr "$BACKEND_ADDR" &
 BACKEND_PID=$!
 
-# Start frontend
+# Start frontend. Its Next.js rewrite proxies /api/* to AUTOPENTEST_API
+# (defaults to the in-container backend on 8787).
 cd /app/web && NODE_ENV=production npx next start -p 3333 &
 FRONTEND_PID=$!
 
 echo ""
 echo "NeuroArtex is running!"
-echo "  Backend:  http://localhost:8080"
+echo "  Backend:  http://localhost:$BACKEND_ADDR"
 echo "  Frontend: http://localhost:3333"
 echo ""
 

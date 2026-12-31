@@ -3,8 +3,8 @@ WORKDIR /build
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -o /neuroartex ./cmd/server/main.go && \
-    CGO_ENABLED=0 go build -o /neuroartex-mcp ./cmd/neuroartex-mcp-server/main.go
+RUN CGO_ENABLED=0 go build -o /neuroartex ./cmd/artex && \
+    CGO_ENABLED=0 go build -o /neuroartex-mcp ./cmd/neuroartex-mcp-server
 
 FROM node:22-bookworm AS web-builder
 WORKDIR /web
@@ -52,20 +52,18 @@ COPY --from=go-builder /neuroartex-mcp /app/neuroartex-mcp
 COPY --from=web-builder /web/.next /app/web/.next
 COPY --from=web-builder /web/node_modules /app/web/node_modules
 COPY --from=web-builder /web/package.json /app/web/package.json
+COPY --from=web-builder /web/next.config.mjs /app/web/next.config.mjs
+COPY --from=web-builder /web/public /app/web/public
 
-# Copy source for Python tools, skills, agents, MCP configs
+# Copy source for Python tools, skills, agents, MCP configs. Schema and the
+# versioned migrations are embedded into the Go binary, so there is no
+# runtime migrations directory to copy here.
 COPY tools/ /app/tools/
 COPY skills/ /app/skills/
 COPY agents_md/ /app/agents_md/
 COPY mcp/ /app/mcp/
 COPY c2/ /app/c2/
 COPY config.example.json /app/config.json
-COPY deep/ /app/deep/
-COPY gates/ /app/gates/
-COPY voting/ /app/voting/
-COPY planner/ /app/planner/
-COPY memory/ /app/memory/
-COPY learning/ /app/learning/
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \

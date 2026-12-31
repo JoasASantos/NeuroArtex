@@ -16,6 +16,7 @@ from adapters.mythic import MythicAdapter
 from adapters.metasploit import MetasploitAdapter
 from adapters.empire import EmpireAdapter
 from adapters.bruteratel import BruteRatelAdapter
+from adapters.native import NativeAdapter
 
 ADAPTER_CLASSES = {
     "sliver": SliverAdapter,
@@ -34,6 +35,12 @@ ADAPTER_CLASSES = {
     "empire": EmpireAdapter,
     "bruteratel": BruteRatelAdapter,
     "brc4": BruteRatelAdapter,
+    "native": NativeAdapter,
+    "artex": NativeAdapter,
+    "artex-native": NativeAdapter,
+    "artex_native": NativeAdapter,
+    "neuroartex": NativeAdapter,
+    "beacon": NativeAdapter,
 }
 
 

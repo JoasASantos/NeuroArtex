@@ -452,7 +452,7 @@ verify_installation() {
     echo ""
     echo -e "  Start the platform:"
     echo -e "    ${CYAN}cd $NEUROARTEX_DIR${NC}"
-    echo -e "    ${CYAN}go run cmd/server/main.go${NC}        # Backend"
+    echo -e "    ${CYAN}go run ./cmd/artex${NC}              # Backend"
     echo -e "    ${CYAN}cd web && npm run dev${NC}             # Frontend"
     echo ""
     echo -e "  Or with Docker:"

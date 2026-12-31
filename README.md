@@ -6,7 +6,7 @@
 
 **Autonomous Red Team & Penetration Testing Platform**
 
-*Enhanced fork of ARTEX — 21 extra Worker tools, risk assessment engine, C2 management API, 65 offensive skills, 29 MCP configs, PDF reports*
+*Enhanced fork of ARTEX — 24 extra Worker tools, risk assessment engine, native C2 hub + beacon, custom arsenal, attack chains, 65 offensive skills, 29 MCP configs, PDF reports*
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](https://go.dev)
@@ -23,29 +23,33 @@
 NeuroArtex is an enhanced fork of [ARTEX](https://github.com/Autumn-27/ARTEX), the LLM-driven autonomous penetration testing engine. It keeps ARTEX's entire execution flow intact (chat → task → worker → tools → findings) and adds:
 
 - **Risk Assessment Engine** (ported from ARTEX Ultra): `guard/risk.go` evaluates every tool call against honeypot databases, threat indicators, and Sigma detection rules — blocking, pausing, or restricting calls based on risk level
-- **21 extra Worker tools** for C2, evasion, reconnaissance, and honeypot detection
-- **C2 Management API**: 6 real HTTP endpoints to manage C2 frameworks from the UI
+- **24 extra Worker tools** (13 capability + 11 C2) for C2, AD/cloud execution, evasion, reconnaissance, and honeypot detection
+- **C2 Hub**: native fileless beacon plus 8 external adapters, managed from a real UI (adapters, profiles, sessions, tasks, upload/download, kill)
+- **Custom Arsenal & Attack Chains**: upload and deploy your own payloads/artifacts from C2 sessions, and browse the multi-stage chain library
+- **Real AD path & cloud chain execution**: the new `neuroartex_ad_path` and `neuroartex_cloud_chain` tools run each step's command on a live native C2 beacon and return per-step output and exit codes
 - **WAF/Honeypot detection**: Passive classification of Cloudflare, AWS WAF, Akamai, Imperva, ModSecurity, SafeLine, Alibaba Cloud WAF + 13 honeypot product fingerprints
-- **65 offensive skills**, 8 C2 adapters, 29 MCP configs, PDF reports, auto-vote validation
+- **65 offensive skills**, 8 external C2 adapters + native beacon, 29 MCP configs, PDF reports, auto-vote validation
 
-**What changes from ARTEX**: The guard chain gains a `RiskAssessor` that assesses every tool call before execution. The Worker gains 21 extra tools via `agent.NewWorker()`. The server gains 6 C2 management API endpoints. Everything else — the agent engine, model routing (llmpool/llmpolicy), budget tracking, finding verification, stagnation handling — works exactly as in upstream ARTEX.
+**What changes from ARTEX**: The guard chain gains a `RiskAssessor` that assesses every tool call before execution. The Worker gains 24 extra tools via `agent.NewWorker()`. The server adds the C2 hub (native beacon, sessions, profiles, task queue, custom arsenal, chains), real AD/cloud execution through live beacons, and full UI pages for them. Everything else — the agent engine, model routing (llmpool/llmpolicy), budget tracking, finding verification, stagnation handling — works exactly as in upstream ARTEX.
 
 ## Platform Comparison
 
 | Feature | ARTEX | NeuroSploit | NeuroArtex |
 |---------|-------|-------------|------------|
-| **Core Engine** | LLM-driven autonomous pentest | Agent-based offensive framework | ARTEX engine + risk assessment + 21 Worker tools |
+| **Core Engine** | LLM-driven autonomous pentest | Agent-based offensive framework | ARTEX engine + risk assessment + 24 Worker tools |
 | **Risk Engine** | — | — | RiskEvaluator in guard chain: honeypots, IOCs, Sigma rules, WAF detection |
-| **C2 Management** | — | — | 6 API endpoints: add/remove/test C2, list sessions |
-| **C2 Adapters** | — | — | 8 Python adapters (CS, Sliver, Havoc, Mythic, BRC4, MSF, Empire, Adaptix) |
-| **C2 in Worker** | — | — | 10 tools: generate beacons, execute commands, upload/download, MITRE techniques |
+| **C2 Management** | — | — | C2 Hub UI + API: adapters, profiles, native beacon, sessions, tasks, upload/download, kill |
+| **C2 Adapters** | — | — | 8 external Python adapters (CS, Sliver, Havoc, Mythic, BRC4, MSF, Empire, Adaptix) + native fileless beacon |
+| **C2 in Worker** | — | — | 11 tools: generate beacons, execute commands, upload/download, arsenal, MITRE techniques |
 | **Stealth Engine** | — | — | WAF-evasive payloads (8 WAFs, 7 categories), TLS fingerprint rotation |
 | **Prompt Shield** | — | — | Protects LLM from prompt injection in hostile target output |
 | **EDR Scoring** | — | — | Evasion score against 6 EDR platforms (knowledge base, not runtime bypass) |
-| **AD Attack Paths** | — | — | BloodHound import + Dijkstra shortest-path computation |
+| **AD Attack Paths** | — | — | BloodHound import + Dijkstra shortest path, executable step-by-step on a live C2 beacon via `neuroartex_ad_path` |
 | **Credential Intel** | — | — | Cross-service correlation, smart spray logic, ADCS cert abuse detection |
 | **LOLBins Catalog** | — | — | Windows/Linux/macOS LOLBin lookup by OS and MITRE technique |
-| **Cloud Attack** | — | — | AWS/Azure/GCP privesc chain computation (real CLI via skills) |
+| **Cloud Attack** | — | — | AWS/Azure/GCP privesc chain computation + real CLI execution on a beacon via `neuroartex_cloud_chain` |
+| **Custom Arsenal** | — | — | Upload, hash, tag, download and deploy your own artifacts from C2 sessions |
+| **Attack Chains** | — | — | Searchable multi-stage chain library shipped with the skills |
 | **OOB Server** | Built-in DNS/HTTP | — | Extended with LDAP/SMTP/FTP + Burp Suite MCP bridge |
 | **PDF Reports** | md/csv/json export | — | Typst-based PDF with TCM Security template structure |
 | **Auto-Vote** | Manual retest | — | Auto-schedule retest for low-confidence findings (opt-in) |
@@ -71,11 +75,23 @@ NeuroArtex is an enhanced fork of [ARTEX](https://github.com/Autumn-27/ARTEX), t
 ### Chat
 <img src="docs/screenshots/05-chat.jpg" width="800" alt="Chat" />
 
+### C2 Hub
+<img src="docs/screenshots/06-c2-hub.jpg" width="800" alt="C2 Hub" />
+
+### C2 Sessions
+<img src="docs/screenshots/07-c2-sessions.jpg" width="800" alt="C2 Sessions" />
+
+### Custom Arsenal
+<img src="docs/screenshots/08-arsenal.jpg" width="800" alt="Custom Arsenal" />
+
+### Attack Chains
+<img src="docs/screenshots/09-chains.jpg" width="800" alt="Attack Chains" />
+
 ---
 
 ## How It Works
 
-NeuroArtex injects **21 extra tools** into the ARTEX Worker LLM at `server/task_llm.go:893`:
+NeuroArtex injects **24 extra tools** into the ARTEX Worker LLM at `server/task_llm.go:893`:
 
 ```go
 wk := agent.NewWorker(workerRuntime, "task-router", s.m.dir, tx, window,
@@ -96,20 +112,30 @@ Every tool call now passes through a `RiskEvaluator` before execution:
 
 This is wired into `guard/guard.go:preToolUse` → runs on **every** tool call, not just NeuroArtex tools.
 
-### C2 Management API
+### C2 Hub, Custom Arsenal & Attack Chains API
 
-6 real HTTP endpoints registered in `server/server.go`:
+The C2 hub is implemented in `server/neuroartex_c2_api.go` and `server/neuroartex_native_c2.go`:
 
 | Endpoint | Method | What it does |
 |----------|--------|-------------|
-| `/api/neuroartex/c2` | GET | List configured C2 frameworks (tokens masked) |
-| `/api/neuroartex/c2` | POST | Add/update a C2 adapter |
+| `/api/neuroartex/c2` | GET/POST | List adapters (tokens masked) or add/update one |
 | `/api/neuroartex/c2/{name}` | DELETE | Remove a C2 adapter |
-| `/api/neuroartex/c2/{name}/test` | POST | Test C2 connectivity (calls Python adapter) |
+| `/api/neuroartex/c2/{name}/test` | POST | Test connectivity (Python adapter or native state) |
+| `/api/neuroartex/c2/{name}/profiles` | GET/POST | List or save native beacon profiles |
 | `/api/neuroartex/c2/{name}/sessions` | GET | List active sessions/beacons |
+| `/api/neuroartex/c2/{name}/execute` | POST | Queue a command and wait for the beacon result |
+| `/api/neuroartex/c2/{name}/generate` | POST | Generate a beacon payload from a profile |
+| `/api/neuroartex/c2/{name}/upload` | POST | Upload a file to a session |
+| `/api/neuroartex/c2/{name}/download` | POST | Download a file from a session |
+| `/api/neuroartex/c2/{name}/kill` | POST | Terminate a session |
+| `/api/neuroartex/c2/{name}/tasks` | GET | List queued/completed tasks |
+| `/api/neuroartex/arsenal` | GET/POST | List or upload custom arsenal artifacts |
+| `/api/neuroartex/arsenal/{id}/download` | GET | Download an artifact |
+| `/api/neuroartex/chains` | GET | Browse the attack chain library |
+| `/api/neuroartex/beacon/{enroll,checkin,result}` | POST | Native beacon endpoints (public, key/token authenticated) |
 | `/api/neuroartex/settings` | GET | NeuroArtex-specific settings |
 
-### 21 Extra Worker Tools
+### 24 Extra Worker Tools
 
 | Tool | What it does | Requires |
 |------|-------------|----------|
@@ -122,6 +148,8 @@ This is wired into `guard/guard.go:preToolUse` → runs on **every** tool call, 
 | `neuroartex_ics_skill` | Loads ICS/OT protocol assessment skills | Nothing (skills) |
 | `neuroartex_lolbin_lookup` | LOLBin catalog lookup by OS and purpose | Nothing (Go) |
 | `neuroartex_credential_correlate` | Cross-service credential analysis | Nothing (Go) |
+| `neuroartex_ad_path` | Compute an AD attack path and execute each step's command on a live C2 session | Native C2 session |
+| `neuroartex_cloud_chain` | Compute a cloud privesc chain and execute each step's CLI command on a live C2 session | Native C2 session |
 | `neuroartex_skill` | Generic loader for all 65 skill categories | Nothing (skills) |
 | `neuroartex_c2_status` | Check C2 framework connectivity | C2 configured |
 | `neuroartex_c2_sessions` | List active C2 sessions/beacons | C2 configured |
@@ -129,6 +157,7 @@ This is wired into `guard/guard.go:preToolUse` → runs on **every** tool call, 
 | `neuroartex_c2_generate` | Generate beacon/implant through C2 | C2 configured |
 | `neuroartex_c2_upload` | Upload file to target via C2 | C2 + active session |
 | `neuroartex_c2_download` | Download file from target via C2 | C2 + active session |
+| `neuroartex_arsenal` | List or deploy custom arsenal artifacts on a C2 session | C2 + active session |
 | `neuroartex_install_tool` | Install tool at runtime (apt/pip) | Docker runtime |
 | `neuroartex_check_tools` | Check which tools are available | Nothing |
 | `neuroartex_operation_plan` | Generate operational plan (7 phases) | Nothing |
@@ -137,10 +166,11 @@ This is wired into `guard/guard.go:preToolUse` → runs on **every** tool call, 
 
 ## C2 Framework Adapters
 
-8 Python adapters in `c2/adapters/` — called by the C2 tools via `exec.Command("python3", ...)`:
+9 adapters in `c2/adapters/` — 8 external Python adapters plus the built-in native beacon:
 
 | Framework | Protocol | Adapter |
 |-----------|----------|---------|
+| Native beacon (built-in) | HTTP/HTTPS fileless | `native.py` + `native_beacon_template.py` |
 | Cobalt Strike | Aggressor/REST | `cobaltstrike.py` |
 | Sliver | gRPC + mTLS | `sliver.py` |
 | Havoc | WebSocket | `havoc.py` |
@@ -150,7 +180,14 @@ This is wired into `guard/guard.go:preToolUse` → runs on **every** tool call, 
 | Empire | REST API | `empire.py` |
 | Adaptix C2 | REST API | `adaptix.py` |
 
-Configure in `c2/c2-config.json` with framework URL and API key. The Worker uses C2 tools when the engagement requires post-exploitation, persistence, or lateral movement.
+Configure in `c2/c2-config.json` with framework URL and API key, or create a `native` adapter in the C2 Hub UI. Native state (profiles, sessions, queued tasks, results) lives in `<c2-config-dir>/native` or `ARTEX_C2_NATIVE_DIR`.
+
+### Native Beacon Flow
+
+1. Create a profile in **C2 Hub → Profiles & beacon**, generate the beacon from the UI or `neuroartex_c2_generate`.
+2. Run the generated beacon on the target; it enrolls with the profile's `beacon_key` and checks in.
+3. Sessions appear in **C2 Sessions**; commands, uploads and downloads are queued as tasks and picked up at check-in.
+4. `neuroartex_ad_path` and `neuroartex_cloud_chain` use the same queue to run real attack-path/chain steps and return per-step output and exit codes.
 
 ## PDF Report Generation
 
@@ -265,6 +302,8 @@ cd NeuroArtex
 docker compose -f docker-compose.neuroartex.yml up -d
 ```
 
+Open the web UI at `http://localhost:3333` (API on `http://localhost:8787`). The container reads `ARTEX_PG_*` and listens on `ARTEX_ADDR` (`0.0.0.0:8787` in Compose).
+
 ### Automated Setup
 
 ```bash
@@ -293,7 +332,7 @@ cd web && npm install && npm run build
 Copy `config.example.json` to `config.json`:
 
 - **database** — PostgreSQL connection
-- **c2** — C2 framework connections (see `c2/c2-config.json`)
+- **c2** — C2 framework connections (see `c2/c2-config.json`); native C2 state can be redirected with `ARTEX_C2_NATIVE_DIR`
 - **subscription** — MCP server settings and external agent providers
 
 ARTEX's native model routing, budget, and all other settings work as documented upstream.
@@ -312,8 +351,8 @@ NeuroArtex/
 │   ├── finding_autovote.go     # Auto-vote system
 │   └── neuroartex_scheduler_hook.go  # OnFinding hook
 ├── integration/                # Worker tools bridge + C2 bridge
-│   ├── tools_bridge.go         # 10 capability tools as actool.CoreTool
-│   ├── tools_c2_bridge.go      # 10 C2 tools
+│   ├── tools_bridge.go         # 13 capability tools as actool.CoreTool
+│   ├── tools_c2_bridge.go      # 11 C2 tools
 │   ├── offensive.go            # Capability registry
 │   └── enhanced.go             # Shield + stealth integration
 ├── shield/                     # Prompt injection detection (15 tests)
@@ -322,11 +361,12 @@ NeuroArtex/
 ├── adpath/                     # AD attack path (BloodHound + Dijkstra)
 ├── credint/                    # Credential intelligence
 ├── lolbins/                    # LOLBins catalog
-├── cloudattack/                # Cloud privesc chains
+├── cloudattack/                # Cloud privesc chains (configured + executable)
+├── execx/                      # Executor interface used by AD/cloud execution
 ├── oob/                        # OOB callback server (HTTP/DNS/LDAP/SMTP)
 ├── burp/                       # Burp Suite MCP bridge
 ├── report/                     # PDF generation (pdf.go + Typst templates)
-├── c2/adapters/                # 8 C2 Python adapters
+├── c2/adapters/                # 8 external C2 adapters + native beacon
 ├── skills/                     # 65 offensive skill categories
 ├── agents_md/                  # 533 agent definitions (from NeuroSploit)
 ├── mcp/configs/                # 29 pre-configured MCP tool integrations
